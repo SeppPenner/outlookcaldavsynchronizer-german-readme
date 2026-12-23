@@ -128,269 +128,269 @@ Es wird empfohlen, auf das neueste .NET-Framework zu aktualisieren. Die minimal 
 #### 4.7.1 ####
 - Erschienen am 17.08.2026
 - Fehlerbehebungen
-	- Behebung leerer Adresszeichenketten in der Teilnehmerzuordnung, Github-Issue #478,#479, Sourceforge-Ticket 2181,2179.
+	- Leere Adressen bei der Teilnehmerzuordnung korrigiert, GitHub-Issues #478 und #479, SourceForge-Tickets #2181 und #2179.
 
 #### 4.7.0 ####
 - Erschienen am 10.08.2026
-- Security Fixes
-	- XML-Parsing gehärtet, um XML External Entity (XXE) Injection zu verhindern.
+- Sicherheitskorrekturen
+	- XML-Verarbeitung gehärtet, um XXE-Angriffe (XML External Entity Injection) zu verhindern.
 - Neue Features
-	- Update der NuGet-Pakete.
+	- NuGet-Pakete aktualisiert.
 	- Postassl-Profil hinzugefügt.
 - Fehlerbehebungen
-	- Anzeigenamen korrekt in Anführungszeichen setzen, wenn ein Teilnehmer oder Organisator in E-Mail-Adresssyntax an Outlook übergeben wird.
+	- Anzeigenamen werden korrekt in Anführungszeichen gesetzt, wenn Teilnehmer oder Organisatoren in E-Mail-Adresssyntax an Outlook übergeben werden.
 
 #### 4.6.0 ####
 - Erschienen am 04.06.2025
 - Neue Features
-	- Update der NuGet-Pakete.
+	- NuGet-Pakete aktualisiert.
 	- Aruba-Profil hinzugefügt.
 
 #### 4.5.0 ####
 - Erschienen am 26.12.2024
 - Neue Features
-	- Update der NuGet-Pakete.
-	- Verwenden der Unicolour-Bibliothek für den Farbvergleich und entfernen des ColorMine-Pakets.
-	- Die JSON-Webseite verwenden, um nach einer neuen Version zu suchen.
+	- NuGet-Pakete aktualisiert.
+	- Farbvergleich auf die Bibliothek Unicolour umgestellt und das Paket ColorMine entfernt.
+	- Neue Versionen werden über eine JSON-Seite abgefragt.
 
 #### 4.4.1 ####
 - Erschienen am 06.04.2023
 - Fehlerbehebungen
-	- Behebung des Regressionsfehlers Github-Issue #388, wiederkehrende Ereignisse und Aufgaben mit COUNT!=0, Sourceforge-Ticket 1770.
+	- Regression bei wiederkehrenden Ereignissen und Aufgaben mit COUNT!=0 behoben, GitHub-Issue #388, SourceForge-Ticket #1770.
 
 #### 4.4.0 ####
 - Erschienen am 21.03.2023
 - Neue Features
-	- Implementierung von PKCE für Swisscom Oauth2 Anfragen.
+	- PKCE für OAuth2-Anfragen an Swisscom implementiert.
 	- NuGet-Pakete aktualisiert.
-	- mailbox.org Logo aktualisiert.
-	- Optimierung des vCardStandardReader/Writer und Verwenden von LINQ.
-	- Implementierung eines neuen RemoveInvalidXmlCharacterStreamReader für die Option "Accept invalid chars" in der Server-Antwort.
+	- Logo von mailbox.org aktualisiert.
+	- vCardStandardReader/Writer optimiert und auf LINQ umgestellt.
+	- Neuen RemoveInvalidXmlCharacterStreamReader für die Option "Akzeptiere ungültige Zeichen in Serverantwort" implementiert.
 - Fehlerbehebungen
-	- Tippfehler korrigiert und Übersetzung für den Dialog "Profilfenster schließen" hinzugefügt.
-	- Leere Foto-URI ignorieren, Sourceforge-Ticket 1822.
-	- Erzwingen grundlegender Authentifizierung als Standard für neue Profile, mit CredentialCache gibt es Probleme mit akzentuierten Zeichen in Passwörtern, Issue 1774, Github-Issue #363.
-	- Passwort und Salt nicht serialisieren für Profile, bei denen UseAccountPassword aktiviert ist, Github-Issue #364.
-	- ProxyPassword nicht serialisieren, wenn DefaultProxy aktiviert ist.
-	- Abfangen möglicher Ausnahmen beim Zugriff auf MAPI-Ordner beim Abrufen von ItemCount, sollte das Laden von Profilen beheben, wenn auf Ordner nicht zugegriffen werden kann, Github-Issue #310,#381.
-	- NoEndDate explizit auf true gesetzt für wiederkehrende Ereignisse und Aufgaben, Github-Issue #334.
-	- Entfernen ungültiger XML-Zeichen aus Termin-, Aufgaben- und vcard-kodierten Zeichenketten.
+	- Tippfehler korrigiert und Übersetzung für den Dialog zum Schließen des Profilfensters hinzugefügt.
+	- Leere Foto-URIs werden ignoriert, SourceForge-Ticket #1822.
+	- Basic-Authentifizierung wird für neue Profile standardmäßig erzwungen, da es mit CredentialCache Probleme mit Akzentzeichen in Passwörtern gibt, Ticket #1774, GitHub-Issue #363.
+	- Passwort und Salt werden bei Profilen mit aktiviertem UseAccountPassword nicht mehr serialisiert, GitHub-Issue #364.
+	- ProxyPassword wird nicht mehr serialisiert, wenn DefaultProxy aktiviert ist.
+	- Mögliche Ausnahmen beim Zugriff auf MAPI-Ordner während der Abfrage von ItemCount werden abgefangen. Profile sollten sich dadurch auch laden lassen, wenn auf Ordner nicht zugegriffen werden kann, GitHub-Issues #310 und #381.
+	- NoEndDate wird für wiederkehrende Ereignisse und Aufgaben explizit auf true gesetzt, GitHub-Issue #334.
+	- Ungültige XML-Zeichen werden aus kodierten Termin-, Aufgaben- und vCard-Zeichenketten entfernt.
 
 #### 4.3.0 ####
 - Erschienen am 05.07.2022
-- Security Fixes
-	- NuGet-Pakete aktualisiert. (behebt eine Sicherheitslücke in Newtonsoft.Json).
+- Sicherheitskorrekturen
+	- NuGet-Pakete aktualisiert (behebt eine Sicherheitslücke in Newtonsoft.Json).
 - Neue Features
-	- Übersetzung für vereinfachtes Chinesisch hinzugefügt (中国) [zh-CN]. Danke an Liu Yihua (yihuajack)
-	- Profiltyp unterm Strich eingefügt.
+	- Übersetzung für vereinfachtes Chinesisch (中国) [zh-CN] hinzugefügt. Danke an Liu Yihua (yihuajack).
+	- Profiltyp für untermStrich hinzugefügt.
 - Fehlerbehebungen
-	- PasswordBox ausblenden, wenn UsaAccountPassword aktiviert ist, um die Profilerstellung im ServerSettings Dialog zu verbessern.
-	- Korrektur von Tippfehlern in der fr-FR Übersetzung.
-	- Fix der WebDavSync-Einstellung in der Profilauswahl nach einem Ordnerwechsel.
+	- PasswordBox wird ausgeblendet, wenn UseAccountPassword aktiviert ist, um das Anlegen von Profilen im Dialog ServerSettings zu verbessern.
+	- Tippfehler in der französischen Übersetzung (fr-FR) korrigiert.
+	- WebDavSync-Einstellung in der Profilauswahl nach einem Ordnerwechsel korrigiert.
 
 #### 4.2.0 ####
 - Erschienen am 02.03.2022
-- Neue Features
-	- Aktualisierung des NuGet-Pakets für log4net, CVE-2018-1285, Github issue #343.
+- Sicherheitskorrekturen
+	- NuGet-Paket für log4net aktualisiert, CVE-2018-1285, GitHub-Issue #343.
 - Fehlerbehebungen
- 	- Behandlung des Schließens von OptionsWindow korrigiert.
- 	- Alle Telefonnummern zurücksetzen, nicht nur die Hauptnummern, Github issue #342.
- 	- Validierung das Swisscom-Profils und Überprüfung, ob der Kontaktordner ausgewählt ist.
- 	- Standardmäßig wird CardDAV für das Google-Massenprofil verwendet, da die native API geändert wurde und aktualisiert werden muss.
- 	- Behebung der Autodiscovery und Ignorieren des 400-Fehlers bei der Abfrage der Google CardDAV-Adressbuchressource.
- - Bekannte Probleme
- 	- Google Contact API wurde geändert und wird daher nicht mehr unterstützt. Bitte verwende inzwischen CardDAV anstelle der nativen Google API.
+	- Verhalten beim Schließen des Optionsfensters korrigiert.
+	- Es werden alle Telefonnummern zurückgesetzt, nicht nur die Hauptnummern, GitHub-Issue #342.
+	- Das Swisscom-Profil wird validiert und es wird geprüft, ob ein Kontaktordner ausgewählt ist.
+	- Beim Anlegen mehrerer Google-Profile wird standardmäßig CardDAV verwendet, da sich die native API geändert hat und die Anbindung aktualisiert werden muss.
+	- Automatische Erkennung korrigiert und Fehler 400 bei der Abfrage der Google-CardDAV-Adressbuchressource wird ignoriert.
+- Bekannte Probleme
+	- Die Google Contacts API hat sich geändert und wird daher nicht mehr unterstützt. Bitte verwenden Sie vorerst CardDAV anstelle der nativen Google-API.
 
 #### 4.1.0 ####
 - Erschienen am 12.05.2021
 - Neue Features
-	- Neue Adressbuch-Profilbehandlung für Profiltyp Swisscom.
-	- Verwenden der Google OAuth-Bibliothek zur Authentifizierung im Swisscom-Profil.
-	- Aktualisierung der Google NuGet-Bibliotheken.
+	- Neue Behandlung von Adressbuchprofilen für den Profiltyp Swisscom.
+	- Google-OAuth-Bibliothek wird für die Authentifizierung im Swisscom-Profil verwendet.
+	- Google-NuGet-Bibliotheken aktualisiert.
 - Fehlerbehebungen
-	- Festlegen der CurrentUICulture beim Start von CompontentContainer, um Probleme zu vermeiden, bei denen die Lokalisierung in einigen Dialogfeldern nicht funktioniert hat, z. Github-Issue 241.
-	- Verbesserungen an der naive Behandlung von Zeichenfolgen in der vcard-Parser-Bibliothek. Behobene Leistungsprobleme beim Synchronisieren großer Bilder, Github-Issue 299.
+	- CurrentUICulture wird beim Start des ComponentContainer gesetzt, um Probleme mit fehlender Lokalisierung in einigen Dialogen zu vermeiden, z. B. GitHub-Issue #241.
+	- Naive Behandlung von Zeichenketten in der vCard-Parser-Bibliothek verbessert. Das behebt Leistungsprobleme beim Synchronisieren großer Bilder, GitHub-Issue #299.
 
 #### 4.0.0 ####
 - Erschienen am 30.11.2020
-- **WARNUNG**: Diese Version ist ein größeres Upgrade und benötigt als Mindestanforderung .NET Framework 4.8. Das automatische Upgrade funktioniert nicht, wenn nur .NET Framework 4.6.1 installiert ist. In diesem Fall bitte manuell installieren und aktualisieren!
+- **WARNUNG**: Diese Version ist ein größeres Upgrade und setzt mindestens .NET Framework 4.8 voraus. Das automatische Upgrade funktioniert nicht, wenn nur .NET Framework 4.6.1 installiert ist. Installieren und aktualisieren Sie in diesem Fall manuell!
 - Neue Features
 	- Unterstützung für .NET Framework 4.8.
 	- Unterstützung für TLS 1.3.
-	- Die Google Task-API wurde aktualisiert.
-	- Die NuGet-Bibliotheken wurden aktualisiert.
-	- Der Fuago-Kontakt für Outlook Sync für OX wurde hinzugefügt. Wenden Sie sich an [OSfO@fuago.io] (mailto: OSfO@fuago.io).
+	- Google Task API aktualisiert.
+	- NuGet-Bibliotheken aktualisiert.
+	- Fuago als Kontakt für Outlook Sync für OX hinzugefügt, Kontakt: [OSfO@fuago.io](mailto:OSfO@fuago.io).
 - Fehlerbehebungen
-	- Die Synchronisierung für leere Aufgabenlisten und die Suche nach versteckten Aufgaben (für abgeschlossene Aufgaben erforderlich) wurden behoben. Das Ticket Nr. 1377 und das Problem Nr. 280 wurden behoben.
-	- PostBuildEvent gefixt, dass auch setup.exe signiert wird.
-	- Microsoft.Bcl.Build-Referenz wurde entfernt.
-	- Zu Paketreferenzen und VS 2019 migriert.
+	- Synchronisation leerer Aufgabenlisten korrigiert und Prüfung auf ausgeblendete Aufgaben ergänzt (für erledigte Aufgaben erforderlich), Ticket #1377 und GitHub-Issue #280.
+	- PostBuildEvent korrigiert, sodass auch setup.exe signiert wird.
+	- Referenz auf Microsoft.Bcl.Build entfernt.
+	- Auf Paketreferenzen und VS 2019 umgestellt.
 
 #### 3.8.2 ####
 - Erschienen am 30.06.2020
 - Fehlerbehebungen
-	- Korrektur der Schaltflächenbreite "Neue Version installieren" für nicht englische Gebietsschemas.
-	- Korrektur der Assembly-Info-Version für das OAuth.Swisscom-Projekt und Verknüpfung mit CalDavSynchronizer-Dateien.
+	- Breite der Schaltfläche "Installiere neue Version" für nicht englische Sprachen korrigiert.
+	- Assembly-Info-Version für das Projekt OAuth.Swisscom korrigiert und mit den CalDavSynchronizer-Dateien verknüpft.
 
 #### 3.8.1 ####
 - Erschienen am 24.06.2020
 - Fehlerbehebungen
-	- HOTFIX: JavaScript-Fehler während swisscom oauth unterdrücken.
+	- HOTFIX: JavaScript-Fehler während der OAuth-Anmeldung bei Swisscom werden unterdrückt.
 
 #### 3.8.0 ####
 
 - Erschienen am 09.04.2020
 - Neue Features
-	- Unterstützung für externe Mitglieder mit E-Mail und CN in iCloud-Gruppen für die Zuordnung von Verteilungslisten.
+	- Bei der Zuordnung von Verteilerlisten werden nun auch externe Mitglieder mit E-Mail und CN in iCloud-Gruppen unterstützt.
 - Fehlerbehebungen
 	- Google API und andere NuGet-Pakete aktualisiert.
-	- Verwenden von Utc für aVersion LastModification-Zeitstempel im Cache, um eine vollständige Neusynchronisierung zu vermeiden, wenn sich die Windows-Zeitzone ändert, Ticket Nr. 1266.
-	- Codesignaturzertifikat aktualisiert.
+	- Zeitstempel für aVersion LastModification werden im Cache in UTC gespeichert, um eine vollständige Neusynchronisation bei einer Änderung der Windows-Zeitzone zu vermeiden, Ticket #1266.
+	- Zertifikat für die Codesignatur aktualisiert.
 
 #### 3.7.0 ####
 
 - Erschienen am 14.11.2019
 - Neue Features
-	- Unterstützung für Ressourcen mit urn: uuid-Werten und EMAIL-Eigenschaft zu Teilnehmern hinzugefügt.
-	- Bericht zur Suche nach Principal-Eigenschaften hinzugefügt, um die Ressourcen-ID aus dem Anzeigenamen zu ermitteln.
-	- Unterstützung für X-KIND und X-MEMBER in vCard für Kontaktgruppen hinzugefügt, Ticket Nr. 1267.
+	- Unterstützung für Ressourcen mit urn:uuid-Werten und der Eigenschaft EMAIL bei Teilnehmern hinzugefügt.
+	- principal-property-search-Report hinzugefügt, um die Ressourcen-ID anhand des Anzeigenamens zu ermitteln.
+	- Unterstützung für X-KIND und X-MEMBER in vCards für Kontaktgruppen hinzugefügt, Ticket #1267.
 - Fehlerbehebungen
-	- Die Zuordnung abgeschlossener Aufgaben wurde korrigiert, wenn PercentComplete nicht gesetzt ist. Tickets Nr. 1211 und Nr. 1273.
-	- Der Titel des Importprofilfensters wurde korrigiert. Ticket Nr. 1235.
+	- Zuordnung erledigter Aufgaben korrigiert, wenn PercentComplete nicht gesetzt ist, Tickets #1211 und #1273.
+	- Titel des Fensters für den Profilimport korrigiert, Ticket #1235.
 
 #### 3.6.2 ####
 
 - Erschienen am 26.06.2019
 - Fehlerbehebungen
-	- Legt den Autorisierungsheader manuell fest, wenn forceBasicAuthentication aktiviert ist, um Probleme mit einigen Serverkonfigurationen zu beheben, die andernfalls mit 401 fehlschlagen.
+	- Der Authorization-Header wird manuell gesetzt, wenn forceBasicAuthentication aktiviert ist. Das behebt Probleme mit Serverkonfigurationen, die sonst mit 401 fehlschlagen.
 	- WebResourcUrls auf https aktualisiert.
-	- Aktualisieren des AboutForm-Layouts und des LicenseInfo-Texts.
-	- Korrektur globaler Optionen für den Integrationstest.
+	- Layout des Über-Dialogs und Lizenztext aktualisiert.
+	- Globale Optionen für den Integrationstest korrigiert.
 
 #### 3.6.1 ####
 - Erschienen am 23.04.2019
 - Fehlerbehebungen
-	- Google-Kontakte-Synchronisierung aufgrund geänderter nativer API gefixt.
-	- Aktualisierung der Google API NuGet-Pakete.
-	- Angepasste Google-Integrationstests.
+	- Synchronisation der Google-Kontakte nach Änderung der nativen API korrigiert.
+	- NuGet-Pakete der Google-API aktualisiert.
+	- Google-Integrationstests angepasst.
 
 #### 3.6.0 ####
 - Erschienen am 10.04.2019
 - Neue Features
-	- Zuordnung für Outlook-Kontakte AssistantName, Gatte und ManagerName zu vCard X-ASSISTANT, X-SPOUSE und X-MANAGER hinzugefügt.
-	- Aktualisiertes Profillogo von mailbox.org.
-	- Aktualisierte NuGet-Pakete.
+	- Zuordnung der Outlook-Kontaktfelder AssistantName, Spouse und ManagerName zu X-ASSISTANT, X-SPOUSE und X-MANAGER in vCards hinzugefügt.
+	- Profillogo von mailbox.org aktualisiert.
+	- NuGet-Pakete aktualisiert.
 - Fehlerbehebungen
-	- Übernimmt die vorhandene Farbe aus der vorhandenen Kategorie anstelle des Wörterbuchs, um eine KeyNotFoundException zu verhindern. Github-Issue #251.
-	- Reduzierung der Höhe des Optionsfensters zur Verbesserung der Anzeige für kleinere Bildschirmgrößen.
+	- Die Farbe wird aus der bestehenden Kategorie statt aus dem Dictionary übernommen, um eine KeyNotFoundException zu verhindern, GitHub-Issue #251.
+	- Höhe des Optionsfensters reduziert, um die Darstellung auf kleineren Bildschirmen zu verbessern.
 
 #### 3.5.0 ####
 - Erschienen am 26.02.2019
 - Neue Features
-	- Hinzufügen des Profiltyps für EGroupware.
-	- Hinzufügen des Profiltyps für FastMail.
-	- Mapping der formatierten Beschreibung aus dem Google Kalender.
-	- Ausführen des Serverzugriffs für die Kontaktsynchronisierung im Hintergrund.
-	- Entfernen der allgemeinen Option "Ungültige Einstellungen korrigieren".
+	- Profiltyp für EGroupware hinzugefügt.
+	- Profiltyp für FastMail hinzugefügt.
+	- Formatierte Beschreibungen aus dem Google Kalender werden zugeordnet.
+	- Serverzugriffe für die Kontaktsynchronisation werden im Hintergrund ausgeführt.
+	- Allgemeine Option "Ungültige Einstellungen korrigieren" entfernt.
 - Fehlerbehebungen
-	- Verbesserung der GetOwner und überprüfen der Organiser-Eigenschaft, wenn die Besitzereigenschaft nicht gefunden wurde (Workaround für OpenX-change).
-	- Verbessertes SOGo-Profil und Hinzufügen von VLIST-Verteilerlisten zu den Standardprofileinstellungen.
-	- Verbesserte Massenprofilerstellung und Einstellung des korrekten Synchronisationsmodus sowie Aktualisierung der E-Mail- und Planungseinstellungen des Servers.
-	- Für RECURRENCE-ID wurde derselbe Werttyp und die gleiche Tzid wie für DTSTART verwendet, um mit RFC 5545 kompatibel zu sein.
-	- Die Erzeugung von originalOutlookDatesWithExceptions wurde korrigiert. Verwendet immer die Zielzeitzone.
+	- GetOwner verbessert. Wird keine Eigentümer-Eigenschaft gefunden, wird auch die Organisator-Eigenschaft geprüft (Workaround für Open-Xchange).
+	- SOGo-Profil verbessert und Zuordnung von VLIST-Verteilerlisten zu den Standardeinstellungen des Profils hinzugefügt.
+	- Anlegen mehrerer Profile verbessert: Der richtige Synchronisationsmodus wird gesetzt und E-Mail-Adresse und Meeting-Einstellungen des Servers werden aktualisiert.
+	- Für RECURRENCE-ID werden derselbe Werttyp und dieselbe TZID wie für DTSTART verwendet, um RFC 5545 zu entsprechen.
+	- Erzeugung von originalOutlookDatesWithExceptions korrigiert. Es wird immer die Zielzeitzone verwendet.
 
 #### 3.4.0 ####
 - Erschienen am 13.01.2019
 - Neue Features
-	- Unterstützung für Kalender-Proxy für automatische Erkennung (Kalender-Proxy-Lesezugriff, Kalender-Proxy-Schreibzugriff), Feature-Request 103 hinzugefügt.
-	- Zugriffsrechte in der Auswahlauswahl für die automatische Erkennung anzeigen.
-	- Option hinzugefügt, um den Organiser für die Serveridentität festzulegen.
-	- Erkennung der Server-E-Mail-Adresse wurde hinzugefügt und als Standard für freigegebene schreibbare Kalender festgelegt.
-	- Verbesserte Tooltips in SelectResourceForm und Anzeige von Ressourcen-URI und Farbwerten als Tooltip.
-	- Swisscom-Profileinrichtung wurde aktualisiert.
-	- Konfigurationsoption für die Kontaktzuordnung hinzugefügt, um Jubiläumsdaten zu Kontakten zuzuordnen. Unterstützt die Eigenschaften ANNIVERSARY, X-ANNIVERSARY und X-MS-ANNIVERSARY und schreibt ANNIVERSARY.
-	- Option hinzugefügt, um Aufgabenerinnerungen als absoluten DATE-TIME-Wert zuzuordnen, was für IOS erforderlich ist, Feature-Request 105.
-	- Brasilianisches Portugiesisch-Übersetzungen hinzugefügt. Danke an Flávio Zarur Lucarelli!
+	- Calendar-Proxy-Unterstützung für die automatische Erkennung hinzugefügt (calendar-proxy-read-for, calendar-proxy-write-for), Feature-Request 103.
+	- Zugriffsrechte werden bei der Ressourcenauswahl der automatischen Erkennung angezeigt.
+	- Option hinzugefügt, um den Organisator im Namen der Serveridentität zu setzen.
+	- Erkennung der Server-E-Mail-Adresse hinzugefügt. "Handle im Namen der Serveridentität" ist nun Standard für freigegebene Kalender mit Schreibzugriff.
+	- Tooltips in SelectResourceForm verbessert. Ressourcen-URI und Farbwerte werden nun als Tooltip angezeigt.
+	- Einrichtung des Swisscom-Profils aktualisiert.
+	- Option zur Kontaktzuordnung hinzugefügt, um Jahrestage zu synchronisieren. Gelesen werden die Eigenschaften ANNIVERSARY, X-ANNIVERSARY und X-MS-ANNIVERSARY, geschrieben wird ANNIVERSARY.
+	- Option hinzugefügt, um Aufgabenerinnerungen als absoluten DATE-TIME-Wert zuzuordnen (für iOS erforderlich), Feature-Request 105.
+	- Übersetzung für brasilianisches Portugiesisch hinzugefügt. Danke an Flávio Zarur Lucarelli!
 - Fehlerbehebungen
-	- Leere PHOTO-Eigenschaften in vCards ignorieren.
-	- Wenn in QueryOutlookFolderByGetTableStrategy keine Langzeit-Wert verfügbar ist, greife auf die kurzfristige ENTRYID zurück, um ArgumentException in row.BinaryToString() zu vermeiden.
-	- Fehler beim Löschen von Entitäten protokollieren.
-	- Fehler in GetCurrentUserPrincipalUrl behoben. Wählt nur den Href-Knoten aus.
-	- Fehler in den Aufgabenerinnerungen relativ zum DUE-Datum behoben.
-	- Fehler in der Benutzeroberfläche und Übersetzungen behoben.
+	- Leere PHOTO-Eigenschaften in vCards werden ignoriert.
+	- Ist in QueryOutlookFolderByGetTableStrategy keine Langzeit-ENTRYID verfügbar, wird die Kurzzeit-ENTRYID verwendet, um eine ArgumentException in row.BinaryToString() zu vermeiden.
+	- Fehler beim Löschen von Entitäten werden protokolliert.
+	- GetCurrentUserPrincipalUrl korrigiert. Es wird nur der href-Knoten ausgewählt.
+	- Aufgabenerinnerungen relativ zum DUE-Datum korrigiert.
+	- Tippfehler in der Benutzeroberfläche und Übersetzungen korrigiert.
 
 #### 3.3.0 ####
 - Erschienen am 09.12.2018
 - Neue Features
-	- Open-Xchange-Profiltyp hinzugefügt.
-	- ICloud Calendar-Profiltyp hinzugefügt.
+	- Profiltyp für Open-Xchange hinzugefügt.
+	- Profiltyp für iCloud Kalender hinzugefügt.
 - Fehlerbehebungen
-	- Ignorieren von Alarmen, bei denen sich ACTION von DISPLAY unterscheidet, um E-Mail-Alarme nicht als Outlook-Erinnerungen zu synchronisieren, Ticket # 978.
-	- Erzwingen, dass der Organiser der Ausnahme mit dem Ereignisorganisator identisch ist, um SameOrganizerForAllComponentsException zu vermeiden. Github-Issues 240 und 244.
-	- Using-Block in try/catch verschoben, um Fehler mit SaveAndReload von leeren AppointmentItems zu vermeiden.
-	- Verbesserte Deserialisierung von SOGo-VLISTs.
-	- Begrenzung der CalDav-Ressourcen auf 255 Zeichen.
+	- Alarme, deren ACTION nicht DISPLAY ist, werden ignoriert, damit E-Mail-Alarme nicht als Outlook-Erinnerungen synchronisiert werden, Ticket #978.
+	- Der Organisator einer Ausnahme muss nun mit dem Organisator des Ereignisses übereinstimmen, um eine SameOrganizerForAllComponentsException zu vermeiden, GitHub-Issues #240 und #244.
+	- using-Block in Create in den try/catch-Block verschoben, um Probleme mit SaveAndReload bei neuen leeren AppointmentItems zu vermeiden.
+	- Deserialisierung von SOGo-VLISTs verbessert.
+	- Namen von CalDAV-Ressourcen auf 255 Zeichen begrenzt.
 
 #### 3.2.1 ####
 - Erschienen am 11.09.2018
 - Fehlerbehebungen
-	- Setzen des Default BusyStatus auf Free für AllDay-Ereignisse, ohne dass TRANSP gesetzt ist, Ticket #951.
-	- Setzen des Vergleichs von WebResourceName auf Case-Sensitiv, vermeiden von Problemen mit DavMail-URIs.
-	- Fehler in Unit Tests behoben.
-	- Verbesserte Integrationstests.
-	- Überprüfung der Internetverbindung asynchron, um das Blockieren bei DNS-Problemen zu vermeiden, Ticket #968.
+	- BusyStatus wird für ganztägige Ereignisse ohne TRANSP standardmäßig auf "Frei" gesetzt, Ticket #951.
+	- WebResourceName wird unter Beachtung der Groß-/Kleinschreibung verglichen, um Probleme mit DavMail-URIs zu vermeiden.
+	- Unit-Tests korrigiert.
+	- Integrationstests verbessert.
+	- Die Internetverbindung wird asynchron geprüft, um Blockaden bei DNS-Problemen zu vermeiden, Ticket #968.
 
 #### 3.2.0 ####
 - Erschienen am 17.05.2018
 - Neue Features
 	- Französische und italienische Übersetzungen hinzugefügt.
-	- NuGet-Pakete wurden aktualisiert.
+	- NuGet-Pakete aktualisiert.
 - Fehlerbehebungen
-	- Doppelte Kategorien wurden entfernt (Ticket #881).
-	- Nicht nur COMExceptions in OutlookUtility-Funktionen abfangen, siehe Issue 229.
-	- Tippfehler in deutscher Übersetzung behoben.
+	- Doppelte Kategorien werden entfernt (Ticket #881).
+	- In OutlookUtility-Funktionen werden nicht nur COMExceptions abgefangen, GitHub-Issue #229.
+	- Tippfehler in der deutschen Übersetzung korrigiert.
 
 #### 3.1.1 ####
 - Erschienen am 02.05.2018
 - Fehlerbehebungen
-	- E-Mail aus Empfänger CN entfernt. Sollte Teilnehmer mit Name (E-Mail) <E-Mail> vermeiden.
-	- Escapen des Backslashes, DDay.iCal workaround. Ticket #810, Issue 226.
+	- E-Mail-Adresse aus dem CN des Empfängers entfernt. Das sollte Teilnehmer der Form Name (E-Mail) <E-Mail> vermeiden.
+	- Backslashes werden maskiert (Workaround für DDay.iCal), Ticket #810, GitHub-Issue #226.
 
 #### 3.1.0 ####
 - Erschienen am 25.03.2018
 - Neue Features
-	- Zuordnung von tentative zu TRANSP: OPAQUE statt TRANSPARENT, Feature-Request 94.
-	- Ereigniszuordnungskonfiguration hinzugefügt, um öffentliche Outlook-Ereignisse der Standardsichtbarkeit statt der öffentlichen zuzuordnen, Feature-Request 98. Festlegen dieser Option als Standard für Google-Profile.
+	- Der Status "Mit Vorbehalt" wird TRANSP:OPAQUE statt TRANSPARENT zugeordnet, Feature-Request 94.
+	- Option zur Terminzuordnung hinzugefügt, um öffentliche Outlook-Termine der Standardsichtbarkeit statt PUBLIC zuzuordnen, Feature-Request 98. Für Google-Profile ist diese Option standardmäßig aktiviert.
 - Fehlerbehebungen
-	- Korrektur der Übersetzung für die OL2007-Symbolleiste, Ticket #821.
-	- Einige russische und deutsche Übersetzungen wurden aktualisiert.
-	- Fehler in Integrationstests behoben.
-	- Die Auswahl von Berichten in der Listenansicht wurde korrigiert.
-	- Fehler beim Parsen von Berichtsnamen für große Sequenznummern behoben.
-	- Ticket 842: Alle Seiten des Google Task Service lesen.
-	- Wiederholen ohne Sync-Token, wenn Sync-Token ungültig ist.
-	- Die Zuordnung der Wochentags-Wiederholungsregel mit FREQ=DAILY;BYDAY=MO,TU,WE,TH,FR wurde korrigiert, Ticket #847.
+	- Übersetzung der Symbolleiste für Outlook 2007 korrigiert, Ticket #821.
+	- Einige russische und deutsche Übersetzungen aktualisiert.
+	- Integrationstests korrigiert.
+	- Auswahl von Reports in der Listenansicht korrigiert.
+	- Parsen von Reportnamen bei großen Sequenznummern korrigiert.
+	- Ticket #842: Es werden alle Seiten des Google Task Service gelesen.
+	- Ist das Sync-Token ungültig, wird die Abfrage ohne Sync-Token wiederholt.
+	- Zuordnung der Wiederholungsregel für Wochentage mit FREQ=DAILY;BYDAY=MO,TU,WE,TH,FR korrigiert, Ticket #847.
 
 #### 3.0.0 ####
 - Erschienen am 10.02.2018
-- **WARNUNG**: Diese Version ist ein bedeutendes Upgrade und erfordert .NET Framework 4.6.1 als Mindestanforderung. Das automatische Upgrade funktioniert nicht, wenn Sie nur noch .NET Framework 4.5 installiert haben. Installieren und aktualisieren Sie in diesem Fall manuell!
+- **WARNUNG**: Diese Version ist ein größeres Upgrade und setzt mindestens .NET Framework 4.6.1 voraus. Das automatische Upgrade funktioniert nicht, wenn nur .NET Framework 4.5 installiert ist. Installieren und aktualisieren Sie in diesem Fall manuell!
 
 - Neue Features
-	- Upgrade auf .NET Framework 4.6.1.
-	- Lokalisierungsunterstützung hinzugefügt.
-	- Deutsche und russische Übersetzungen hinzugefügt (Weitere folgen und Hilfe erwünscht, kontaktiere uns!)
-	- Allgemeine Option zum Umschalten der Sprache der Benutzeroberfläche hinzugefügt (zum Neustart von Outlook ist ein Effekt erforderlich).
-	- UI-Neugestaltung für allgemeine Optionen mit WPF TabControl.
-	- Verbesserte Erreichbarkeit durch Hinzufügen von Schlüsselwörtern zum Menüband.
+	- Umstellung auf .NET Framework 4.6.1.
+	- Unterstützung für Lokalisierung hinzugefügt.
+	- Deutsche und russische Übersetzungen hinzugefügt (weitere folgen, Hilfe ist willkommen, kontaktieren Sie uns!).
+	- Allgemeine Option zum Wechseln der Sprache der Benutzeroberfläche hinzugefügt (wird erst nach einem Neustart von Outlook wirksam).
+	- Allgemeine Optionen mit einem WPF TabControl neu gestaltet.
+	- Barrierefreiheit durch Tastaturkürzel (Keytips) im Menüband verbessert.
 	- Profiltyp für Swisscom hinzugefügt.
-	- Google API und andere NuGet-Pakete wurden aktualisiert.
-	- Sortierung von Synchronisierungsberichten.
+	- Google-API und andere NuGet-Pakete aktualisiert.
+	- Synchronisationsreports werden sortiert.
 - Fehlerbehebungen
 	- Viele Tippfehler behoben.
-	- Einige Inkonsistenzen der Benutzeroberfläche und der Inhalt, der an Bildschirmprobleme angepasst wurde, wurden behoben.
-	- Verbesserte Log-Protokollierung.
-	- Verbesserter Profilstatus.
-	- Verbesserte Integrationstests.
+	- Einige Inkonsistenzen der Benutzeroberfläche und Probleme mit der Anpassung an die Bildschirmgröße behoben.
+	- Protokollierung verbessert.
+	- Profilstatus verbessert.
+	- Integrationstests verbessert.
 
 #### 2.27.0 ####
 - Erschienen am 23.12.2017
