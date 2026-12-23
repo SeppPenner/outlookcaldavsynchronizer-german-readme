@@ -21,9 +21,13 @@ Outlook CalDav Synchronizer ist eine freie und Open-Source-Software (FOSS). Sie 
 
 [![paypal](https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=PWA2N6P5WRSJJ&lc=US).
 
+### Recall.ai - Kalenderintegrations-API für Meeting-Aufzeichnungen ###
+
+Wenn Sie Tools entwickeln, die Meeting-Aufzeichnungen automatisieren und Daten aus Kalenderereignissen verwenden, sehen Sie sich die [kostenlose Kalenderintegrations-API von Recall.ai](https://www.recall.ai/product/calendar-integration-api?utm_source=github&utm_medium=sponsorship&utm_campaign=aluxnimm-outlookcaldavsynchronizer) an. Sie verbindet sich mit Google Calendar und Outlook, um Meeting-Bots für Zoom, Google Meet, Microsoft Teams und weitere Dienste zu planen, und verknüpft Transkripte und Teilnehmerdaten mit Kalenderereignissen.
+
 ### Zusammenarbeit mit Nextcloud ###
 
-Neue Zusammenarbeit mit Nextcloud, siehe [https://nextcloud.com/blog/nextcloud-offers-caldav-synchronizer-for-outlook-users/](https://nextcloud.com/blog/nextcloud-offers-caldav-synchronizer-for-outlook-users/).
+Zu unserer Zusammenarbeit mit Nextcloud siehe [https://nextcloud.com/blog/nextcloud-offers-caldav-synchronizer-for-outlook-users/](https://nextcloud.com/blog/nextcloud-offers-caldav-synchronizer-for-outlook-users/).
 
 Für eine mögliche Unternehmensunterstützung (Enterprise-Kunden) kontaktieren Sie uns bitte [hier](https://caldavsynchronizer.org/enterprise/contact/)!
 
@@ -120,6 +124,16 @@ Ab Version 2.9.0 ist das Standardinstallationsverzeichnis `ProgramFilesDir\CalDa
 Es wird empfohlen, auf das neueste .NET-Framework zu aktualisieren. Die minimal erforderliche Version ist .NET 4.8, die unter Windows XP, Windows 8 und Windows Vista nicht unterstützt wird. Wenn Sie Outlook CalDav Synchronizer für Windows XP benötigen, können Sie von [hier](https://sourceforge.net/projects/outlookcaldavsynchronizerxp/) einen Backport auf .Net 4.0 herunterladen, danke, [Salvatore Isaja](https://sourceforge.net/u/salvois/profile/) für die großartige Arbeit!
 
 ### Änderungsprotokoll ###
+
+#### 4.7.0 ####
+- Erschienen am 10.08.2026
+- Security Fixes
+	- XML-Parsing gehärtet, um XML External Entity (XXE) Injection zu verhindern.
+- Neue Features
+	- Update der NuGet-Pakete.
+	- Postassl-Profil hinzugefügt.
+- Fehlerbehebungen
+	- Anzeigenamen korrekt in Anführungszeichen setzen, wenn ein Teilnehmer oder Organisator in E-Mail-Adresssyntax an Outlook übergeben wird.
 
 #### 4.6.0 ####
 - Erschienen am 04.06.2025
