@@ -2,7 +2,7 @@
 
 > Dies ist die deutsche Übersetzung der [README](https://github.com/aluxnimm/outlookcaldavsynchronizer/blob/master/README.md) des Projekts [aluxnimm/outlookcaldavsynchronizer](https://github.com/aluxnimm/outlookcaldavsynchronizer).
 
-Outlook-Plugin, welches Ereignisse, Aufgaben und Kontakte zwischen Outlook und Google, SOGo, Horde oder einem anderen CalDAV- oder CardDAV-Server synchronisiert. Unterstützte Outlook-Versionen sind 2021, 2019, 2016, 2013, 2010 und 2007 sowie Office 365 für Desktop.
+Outlook-Plugin, das Ereignisse, Aufgaben und Kontakte zwischen Outlook und Google, SOGo, Horde oder jedem anderen CalDAV- oder CardDAV-Server synchronisiert. Unterstützt werden Outlook 2021, 2019, 2016, 2013, 2010 und 2007 sowie Office 365 für Desktop.
 
 ### Projekt-Homepage ###
 [http://caldavsynchronizer.org](http://caldavsynchronizer.org)
@@ -15,25 +15,25 @@ Outlook-Plugin, welches Ereignisse, Aufgaben und Kontakte zwischen Outlook und G
 - [Gerhard Zehetbauer](https://sourceforge.net/u/nertsch/profile/)
 - [Alexander Nimmervoll](https://sourceforge.net/u/nimm/profile/)
 
-Dieses Projekt wurde 2015 zunächst als Masterarbeit an der [Technischen Universität Wien](http://www.technikum-wien.at) im Studiengang Software Engineering gestartet und wird jetzt von Generalize-IT Solutions OG, FN 466962i, 1210 Wien, Österreich betrieben.
+Das Projekt begann 2015 als Masterarbeit im Studiengang Software Engineering an der [Fachhochschule Technikum Wien](http://www.technikum-wien.at) und wird heute von Generalize-IT Solutions OG, FN 466962i, 1210 Wien, Österreich betrieben.
 
-Outlook CalDav Synchronizer ist eine freie und Open-Source-Software (FOSS). Sie können das Projekt jedoch unterstützen, indem Sie bei Sourceforge oder direkt bei PayPal spenden.
+Outlook CalDav Synchronizer ist freie und quelloffene Software (FOSS). Sie können das Projekt trotzdem mit einer Spende über SourceForge oder direkt über PayPal unterstützen.
 
-[![paypal](https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=PWA2N6P5WRSJJ&lc=US).
+[![paypal](https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=PWA2N6P5WRSJJ&lc=US)
 
-### Recall.ai - Kalenderintegrations-API für Meeting-Aufzeichnungen ###
+### Recall.ai - Kalender-API für Meeting-Aufzeichnungen ###
 
-Wenn Sie Tools entwickeln, die Meeting-Aufzeichnungen automatisieren und Daten aus Kalenderereignissen verwenden, sehen Sie sich die [kostenlose Kalenderintegrations-API von Recall.ai](https://www.recall.ai/product/calendar-integration-api?utm_source=github&utm_medium=sponsorship&utm_campaign=aluxnimm-outlookcaldavsynchronizer) an. Sie verbindet sich mit Google Calendar und Outlook, um Meeting-Bots für Zoom, Google Meet, Microsoft Teams und weitere Dienste zu planen, und verknüpft Transkripte und Teilnehmerdaten mit Kalenderereignissen.
+Wenn Sie Tools entwickeln, die Meetings automatisch aufzeichnen und dafür Kalenderdaten nutzen, sehen Sie sich die [kostenlose Calendar Integration API von Recall.ai](https://www.recall.ai/product/calendar-integration-api?utm_source=github&utm_medium=sponsorship&utm_campaign=aluxnimm-outlookcaldavsynchronizer) an. Sie bindet Google Calendar und Outlook an, plant Meeting-Bots für Zoom, Google Meet, Microsoft Teams und weitere Dienste und verknüpft Transkripte und Teilnehmerdaten mit den Kalenderereignissen.
 
 ### Zusammenarbeit mit Nextcloud ###
 
-Zu unserer Zusammenarbeit mit Nextcloud siehe [https://nextcloud.com/blog/nextcloud-offers-caldav-synchronizer-for-outlook-users/](https://nextcloud.com/blog/nextcloud-offers-caldav-synchronizer-for-outlook-users/).
+Informationen zu unserer Zusammenarbeit mit Nextcloud finden Sie unter [https://nextcloud.com/blog/nextcloud-offers-caldav-synchronizer-for-outlook-users/](https://nextcloud.com/blog/nextcloud-offers-caldav-synchronizer-for-outlook-users/).
 
-Für eine mögliche Unternehmensunterstützung (Enterprise-Kunden) kontaktieren Sie uns bitte [hier](https://caldavsynchronizer.org/enterprise/contact/)!
+Wenn Sie Support für Unternehmen benötigen, kontaktieren Sie uns bitte [hier](https://caldavsynchronizer.org/enterprise/contact/)!
 
-### Empfohlener Android DAV-Client ###
+### Empfohlener DAV-Client für Android ###
 
-Wir arbeiten eng zusammen und testen die Interopabilität mit DAVx⁵ für Android. Siehe [https://www.davx5.com](https://www.davx5.com), wir können es wirklich weiterempfehlen! Zusammen mit DAVx⁵ haben wir jetzt experimentelle Unterstützung für die Farbgebung nach Ereignissen eingebaut, indem die Farbe der Outlook-Kategorie dem Attribut COLOR des Ereignisses zugeordnet wird.
+Wir arbeiten eng mit den Entwicklern von DAVx⁵ für Android zusammen und testen die Interoperabilität, siehe [https://www.davx5.com](https://www.davx5.com). Wir können die App wirklich empfehlen! Gemeinsam mit DAVx⁵ unterstützen wir nun experimentell Farben für einzelne Ereignisse. Dabei wird die Farbe der Outlook-Kategorie dem Attribut COLOR des Ereignisses zugeordnet.
 
 ### Getestete CalDAV-Server ###
 
@@ -73,36 +73,36 @@ Wir arbeiten eng zusammen und testen die Interopabilität mit DAVx⁵ für Andro
 
 ### Features ###
 
-- Open Source AGPL, das einzige kostenlose Outlook CalDav-Plugin
+- Open Source (AGPL), das einzige kostenlose CalDAV-Plugin für Outlook
 - Zwei-Wege-Synchronisation
-- Unterstützung für Lokalisierung
-- SSL / TLS-Unterstützung, Unterstützung für selbstsignierte Zertifikate und Authentifizierung von Clientzertifikaten
-- Manuelle Proxy-Konfigurationsunterstützung für NTLM oder Basic-Auth-Proxys
+- Mehrsprachige Oberfläche
+- Unterstützung für SSL/TLS, selbstsignierte Zertifikate und Authentifizierung mit Clientzertifikaten
+- Manuelle Proxy-Konfiguration für Proxys mit NTLM oder Basic Auth
 - Automatische Erkennung von Kalendern und Adressbüchern
-- Konfigurierbarer Synchronisationsbereich
-- Synchronisieren Sie mehrere Kalender pro Profil
-- Synchronisieren Sie Erinnerungen, Kategorien, Wiederholungen mit Ausnahmen, Wichtigkeit, Transparenz
-- Synchronisieren Sie Organizer und Teilnehmer und den eigenen Antwortstatus
-- Task-Unterstützung
-- Google native Kontakte-API-Unterstützung mit Zuordnung von Google-Kontaktgruppen zu Outlook-Kategorien.
-- Unterstützung für Google-Tasklisten (Synchronisierung über Google Task Api mit Outlook-Aufgabenordnern)
+- Einstellbarer Synchronisationszeitraum
+- Synchronisation mehrerer Kalender pro Profil
+- Synchronisation von Erinnerungen, Kategorien, Wiederholungen mit Ausnahmen, Wichtigkeit und Transparenz
+- Synchronisation von Organisator, Teilnehmern und dem eigenen Antwortstatus
+- Unterstützung für Aufgaben
+- Unterstützung für die native Google Contacts API mit Zuordnung von Google-Kontaktgruppen zu Outlook-Kategorien
+- Unterstützung für Google-Aufgabenlisten (Synchronisation mit Outlook-Aufgabenordnern über die Google Task API)
 - CardDAV-Unterstützung zum Synchronisieren von Kontakten
-- Ordnen Sie Outlook-Verteilungslisten Kontaktgruppen im SOGo VLIST-, KIND: GROUP- oder iCloud-Gruppenformat zu
+- Zuordnung von Outlook-Verteilerlisten zu Kontaktgruppen im Format SOGo VLIST, KIND:GROUP oder iCloud-Gruppe
 - Zeitgesteuerte Synchronisation
 - Änderungsgesteuerte Synchronisation
 - Manuell ausgelöste Synchronisation
-- Unterstützung für die Synchronisierung der WebDAV-Sammlung (RFC 6578)
-- Kategoriefilterung (CalDAV-Kalender / -Tasks mit Outlook-Kategorien synchronisieren)
-- Ordnen Sie die CalDAV-Serverfarben den Outlook-Kategorienfarben zu
-- Zeigt Berichte über die letzten Synchronisierungsläufe und den Status an
+- Unterstützung für WebDAV Collection Sync (RFC 6578)
+- Kategoriefilter (CalDAV-Kalender/-Aufgaben mit Outlook-Kategorien synchronisieren)
+- Zuordnung der Farben des CalDAV-Servers zu Outlook-Kategoriefarben
+- Reports und Status der letzten Synchronisationsläufe
 - Taskleistensymbol mit Benachrichtigungen
-- Massenerstellung mehrerer Profile
-- Verwenden Sie die Servereinstellungen aus dem Outlook IMAP / POP3-Kontoprofil
-- Ordnen Sie die Windows- den Standard-IANA / Olson-Zeitzonen zu
-- Konfigurierbare Zuordnung von benutzerdefinierten Eigenschaften von Outlook
-- Erstellen Sie DAV-Serverkalender / Adressbücher mit MKCOL
-- Zuordnen von Outlook-formatierten RTF-Objekten zu HTML-Beschreibungen über das Attribut X-ALT-DESC
-- Unterstützung für RFC7986-Farbverarbeitung für Ereignisse, Zuordnung der Farbe der Outlook-Kategorie zum Attribut COLOR
+- Anlegen mehrerer Profile auf einmal
+- Übernahme der Servereinstellungen aus dem IMAP/POP3-Konto in Outlook
+- Zuordnung von Windows-Zeitzonen zu IANA/Olson-Zeitzonen
+- Konfigurierbare Zuordnung benutzerdefinierter Outlook-Eigenschaften
+- Anlegen von Kalendern und Adressbüchern auf dem DAV-Server mit MKCOL
+- Zuordnung des formatierten RTF-Texts aus Outlook zur HTML-Beschreibung über das Attribut X-ALT-DESC
+- Unterstützung für Farben pro Ereignis nach RFC 7986, Zuordnung der Outlook-Kategoriefarbe zum Attribut COLOR
 
 ### Verwendete Bibliotheken ###
 
@@ -112,16 +112,17 @@ Wir arbeiten eng zusammen und testen die Interopabilität mit DAVx⁵ für Andro
 -  [NodaTime](http://nodatime.org/)
 -  [Unicolour](https://github.com/waacton/Unicolour)
 
-### Installationsanweisungen ###
+### Installationsanleitung ###
 
-**WARNUNG**: Ab Release 4.0.0 ist .NET Framework 4.8 die Mindestanforderung.
+**WARNUNG**: Ab Version 4.0.0 wird mindestens .NET Framework 4.8 benötigt.
 
-Laden Sie die `OutlookCalDavSynchronizer-<Version>.zip`-Datei herunter, entpacken Sie sie in ein beliebiges Verzeichnis und starten Sie die Datei setup.exe. Sie können den Standardinstallationspfad ändern, aber Sie müssen ein Verzeichnis auf dem `C:\` -Laufwerk verwenden. Wenn sich das Installationsprogramm über die fehlenden Visual Studio 2010-Tools für Office Runtime beschwert, installieren Sie es manuell über [Microsoft Download-Link](https://www.microsoft.com/en-us/download/details.aspx?id=105671).
-Sie sollten auch manuell auf die neuesten Visual Studio 2010 Tools für Office Runtime (Version 10.0.60912) aktualisieren, wenn Sie eine ältere Version installiert haben, da einige COMExceptions behoben wurden.
+Laden Sie die Datei `OutlookCalDavSynchronizer-<Version>.zip` herunter, entpacken Sie sie in ein beliebiges Verzeichnis und starten Sie setup.exe. Sie können den Installationspfad ändern, er muss aber auf Laufwerk `C:\` liegen.
+Meldet das Installationsprogramm, dass die Visual Studio 2010 Tools for Office Runtime fehlt, installieren Sie sie manuell über diesen [Microsoft-Download-Link](https://www.microsoft.com/en-us/download/details.aspx?id=105671).
+Ist bereits eine ältere Version installiert, sollten Sie ebenfalls manuell auf die neueste Visual Studio 2010 Tools for Office Runtime (Version 10.0.60912) aktualisieren, da darin einige COMExceptions behoben wurden.
 
-Ab Version 2.9.0 ist das Standardinstallationsverzeichnis `ProgramFilesDir\CalDavSynchronizer\` und das Installationsprogramm speichert das Verzeichnis für die nächsten Updates. Die Installationsoption für die Installation von Jeder anstelle des aktuellen Benutzers funktioniert jetzt für Outlook 2010 und höher, wenn Sie das Add-In für alle Benutzer auf dem aktuellen Computer installieren möchten. Für Outlook 2007 können Sie das Add-In nur für den aktuellen Benutzer installieren.
+Ab Version 2.9.0 wird standardmäßig nach `ProgramFilesDir\CalDavSynchronizer\` installiert, und das Installationsprogramm merkt sich das gewählte Verzeichnis für künftige Updates. Ab Outlook 2010 können Sie das Add-in nun auch für alle Benutzer des Computers statt nur für den aktuellen Benutzer installieren. Unter Outlook 2007 ist die Installation nur für den aktuellen Benutzer möglich.
 
-Es wird empfohlen, auf das neueste .NET-Framework zu aktualisieren. Die minimal erforderliche Version ist .NET 4.8, die unter Windows XP, Windows 8 und Windows Vista nicht unterstützt wird. Wenn Sie Outlook CalDav Synchronizer für Windows XP benötigen, können Sie von [hier](https://sourceforge.net/projects/outlookcaldavsynchronizerxp/) einen Backport auf .Net 4.0 herunterladen, danke, [Salvatore Isaja](https://sourceforge.net/u/salvois/profile/) für die großartige Arbeit!
+Wir empfehlen, das neueste .NET Framework zu installieren. Mindestens erforderlich ist .NET 4.8, das unter Windows XP, Windows 8 und Windows Vista nicht unterstützt wird. Wenn Sie Outlook CalDav Synchronizer unter Windows XP benötigen, können Sie [hier](https://sourceforge.net/projects/outlookcaldavsynchronizerxp/) einen Backport auf .NET 4.0 aus einem Fork des Projekts herunterladen. Danke an [Salvatore Isaja](https://sourceforge.net/u/salvois/profile/) für die großartige Arbeit!
 
 ### Änderungsprotokoll ###
 
