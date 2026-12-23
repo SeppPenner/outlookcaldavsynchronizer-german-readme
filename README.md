@@ -1699,34 +1699,38 @@ Mit der Schaltfläche **Status** im Menüband von CalDav Synchronizer oder per D
 
 ## Fehlerbehebung ##
 
-Optionen und Statusinformationen werden normalerweise im folgenden Ordner gespeichert:
+Optionen und Statusinformationen werden normalerweise in folgendem Ordner gespeichert:
 
     C:\Users\<Your Username>\AppData\Local\CalDavSychronizer
-Wenn Sie "Daten in Roaming-Ordner speichern" aktiviert haben, wird der Speicherort in den folgenden Ordner geändert:
+
+Wenn Sie "Speichere Daten im Roaming Profilordner" aktiviert haben, liegen sie stattdessen hier:
 
     C:\Users\<Your Username>\AppData\Roaming\CalDavSychronizer
 
-Es gibt eine `options_<Ihr Outlook-Profil>.xml`-Datei, in der die Optionen für jedes Outlook-Profil gespeichert werden. Für jedes Synchronisationsprofil gibt es einen Unterordner mit Statusinformationen, die nach der ersten Synchronisierung in einer Datei `relations.xml` gespeichert sind. Wenn Sie diesen Ordner löschen, wird eine neue Anfangssynchronisierung durchgeführt. Im Dialogfeld "Synchronisationsprofile" ist in jedem Profil ein Kontextmenü (rechte Maustaste) verfügbar, mit dem das Cache-Verzeichnis geöffnet und die Datei `relations.xml` gelesen werden kann.
+Für jedes Outlook-Profil gibt es eine Datei `options_<Ihr Outlook-Profil>.xml` mit den Optionen.
+Für jedes Synchronisationsprofil gibt es einen Unterordner. Darin werden nach der Erstsynchronisation die Statusinformationen in der Datei `relations.xml` gespeichert. Wenn Sie diesen Ordner löschen, wird eine neue Erstsynchronisation durchgeführt. Im Dialog "Synchronisationsprofile" können Sie über das Kontextmenü eines Profils (rechte Maustaste) das Cache-Verzeichnis öffnen und die Datei `relations.xml` ansehen.
 
-Jeder Synchronisationsversuch wird in der `log.txt`-Datei protokolliert. Dort finden Sie Informationen zur Dauer der Synchronisierung und die Anzahl der hinzugefügten, gelöschten oder geänderten Ereignisse. Fehler und Ausnahmen werden ebenfalls protokolliert. Sie können die Protokolldatei in **Allgemeine Optionen** anzeigen und löschen. Dort können Sie auch den Log-Level von `INFO` in `DEBUG` ändern.
+Jeder Synchronisationsversuch wird in der Datei `log.txt` protokolliert. Dort finden Sie die Dauer der Synchronisation und die Anzahl der hinzugefügten, gelöschten und geänderten Ereignisse sowie alle Fehler und Ausnahmen. In den **Allgemeinen Optionen** können Sie die Protokolldatei anzeigen und löschen und den Log-Level von `INFO` auf `DEBUG` ändern.
 
-### Debugging und weitere Konfigurationsoptionen ###
+### Fehlersuche und weitere Konfigurationsoptionen ###
 
-Im Installationsverzeichnis (Die Standardeinstellung ist `'C:\Program Files (x86)\CalDavSynchronizer'`) finden Sie die App-Konfigurationsdatei
+Im Installationsverzeichnis (standardmäßig `'C:\Program Files (x86)\CalDavSynchronizer'`) finden Sie die Konfigurationsdatei der Anwendung:
 
     CalDavSynchronizer.dll.config
-In dieser XML-Datei können Sie Timeout-Parameter und Konfigurationsoptionen im Abschnitt `appSettings` konfigurieren. Nach dem Ändern der Parameter müssen Sie Outlook neu starten.
 
-- **wpfRenderModeSoftwareOnly**: Deaktivieren Sie mit true die Hardwarebeschleunigung und verwenden Sie nur Software-Rendering. Nützlich bei Problemen mit WPF und dem Grafikkartentreiber.
+In dieser XML-Datei können Sie im Abschnitt `appSettings` Timeouts und weitere Optionen einstellen.
+Nach einer Änderung müssen Sie Outlook neu starten.
 
-Sie können auch die Standardeinstellungen für einige der allgemeinen Optionen wie CheckForNewVersions, StoreAppDatainRoamingFolder, IncludeCustomMessageClasses und SSL-/TLS-Optionen ändern. Diese Optionen sind für die Bereitstellung für alle Nutzer nützlich, da allgemeine Optionen pro Benutzer in der HKCU-Registrierungsstruktur gespeichert werden.
+- **wpfRenderModeSoftwareOnly**: Der Wert true schaltet die Hardwarebeschleunigung ab, sodass nur noch Software-Rendering verwendet wird. Das hilft bei Problemen zwischen WPF und dem Grafikkartentreiber.
 
-Im Abschnitt `system.net` können Sie Proxy-Einstellungen definieren, z. Verwendung von NTLM-Anmeldeinformationen
+Außerdem können Sie die Standardwerte einiger allgemeiner Optionen wie CheckForNewVersions, StoreAppDatainRoamingFolder, IncludeCustomMessageClasses und der SSL/TLS-Optionen ändern. Das ist bei einer Bereitstellung für alle Benutzer nützlich, da die allgemeinen Optionen pro Benutzer in der Registry unter HKCU gespeichert werden.
+
+Im Abschnitt `system.net` können Sie Proxy-Einstellungen festlegen, z. B. die Verwendung von NTLM-Anmeldedaten:
 
     <defaultProxy useDefaultCredentials="true">
     </defaultProxy>
 
-In diesem Abschnitt können Sie auch UnsafeHeaderParsing zulassen, wenn der Server ungültige http-Header sendet.
+Dort können Sie auch UnsafeHeaderParsing erlauben, falls der Server ungültige HTTP-Header sendet:
 
     <system.net>
     	<settings>
@@ -1735,20 +1739,20 @@ In diesem Abschnitt können Sie auch UnsafeHeaderParsing zulassen, wenn der Serv
     	</settings>
     </system.net>
 
-Diese Einstellung kann ab Version 2.10.0 auch in den allgemeinen Optionen aktiviert werden.
+Ab Version 2.10.0 lässt sich diese Einstellung auch in den allgemeinen Optionen aktivieren.
 
-Im Abschnitt `log4net` können Sie die Protokollebene für das Hauptprotokoll festlegen (jetzt auch in den allgemeinen Optionen möglich). Für den Caldav-Datenzugriff kann der Wert für die Ebene DEBUG oder INFO sein, z. B.:
+Im Abschnitt `log4net` legen Sie den Log-Level für das Hauptprotokoll (inzwischen auch in den allgemeinen Optionen möglich) und für den CalDAV-Datenzugriff fest. Möglich sind DEBUG und INFO, z. B.:
 
 	<root>
       <level value="DEBUG" />
       <appender-ref ref="MainLogAppender" />
     </root>
-    
+
 ### Häufige Netzwerkfehler ###
 
 - System.Net.Http.HttpRequestException: Der Antwortstatuscode gibt keinen Erfolg an: '401' ('Unauthorized').
-	- Falscher Benutzername und/oder Passwort angegeben.
-- System.Net.Http.HttpRequestException: Beim Senden der Anfrage ist ein Fehler aufgetreten. ---> System.Net.WebException: Die zugrunde liegende Verbindung wurde geschlossen: Eine Verbindung, von der erwartet wurde, dass sie am Leben bleibt, wurde vom Server geschlossen.
-	- Der Server hat KeepAlive deaktiviert. Benutzen Sie *"Verbindung nach jeder Anfrage schließen"* in den **Netzwerk- und Proxy-Optionen**.
-- System.Net.Http.HttpRequestException: Beim Senden der Anfrage ist ein Fehler aufgetreten. ---> System.Net.WebException: Der Server hat eine Protokollverletzung begangen. Section=ResponseStatusLine
-	- Der Server sendet ungültige Header. Aktivieren Sie die allgemeine Option **Aktiviere useUnsafeHeaderParsing** oder die auskommentierte Option **useUnsafeHeaderparsing** in der App-Konfigurationsdatei, siehe **Debugging und weitere Konfigurationsoptionen** oben.
+	- Benutzername und/oder Passwort sind falsch.
+- System.Net.Http.HttpRequestException: Fehler beim Senden der Anforderung. ---> System.Net.WebException: Die zugrunde liegende Verbindung wurde geschlossen: Eine Verbindung, deren Aufrechterhaltung erwartet wurde, ist vom Server geschlossen worden.
+	- Keep-Alive ist auf dem Server deaktiviert. Verwenden Sie *"Schließe Verbindung nach jeder Anfrage"* in den **Netzwerk- und Proxy-Optionen**.
+- System.Net.Http.HttpRequestException: Fehler beim Senden der Anforderung. ---> System.Net.WebException: Der Server hat eine Protokollverletzung ausgeführt. Section=ResponseStatusLine
+	- Der Server sendet ungültige Header. Aktivieren Sie die allgemeine Option **Aktiviere useUnsafeHeaderParsing** oder die auskommentierte Option **useUnsafeHeaderparsing** in der Konfigurationsdatei der Anwendung, siehe **Fehlersuche und weitere Konfigurationsoptionen** oben.
