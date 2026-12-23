@@ -1373,316 +1373,329 @@ Wir empfehlen, das neueste .NET Framework zu installieren. Mindestens erforderli
 
 ## Benutzerdokumentation ##
 
-Nach der Installation des Plugins wird in Outlook ein neues Menüband mit dem Namen 'Caldav Synchronizer' mit 6 Menüelementen hinzugefügt.
-- Jetzt synchronisieren
+Nach der Installation des Plugins gibt es in Outlook ein neues Menüband namens 'CalDav Synchronizer' mit 6 Einträgen:
+
+- Synchronisiere jetzt
 - Synchronisationsprofile
 - Allgemeine Optionen
 - Über
-- Berichte
+- Reports
 - Status
 
-Zur Erleichterung der Zugänglichkeit unterstützt das Menüband auch Tastentipps, die über die ALT-Taste gefolgt von CDS und SN, SP, GO, AB, RE bzw. ST für die 6 Elemente verfügbar sind.
+Für eine bessere Barrierefreiheit unterstützt das Menüband auch Tastaturkürzel (Keytips). Drücken Sie die ALT-Taste, dann CDS und anschließend SN, SP, GO, AB, RE oder ST für den jeweiligen der 6 Einträge.
 
-Verwenden Sie das Dialogfeld "Synchronisationsprofile", um verschiedene Synchronisationsprofile zu konfigurieren. Jedes Profil ist für die Synchronisierung eines Outlook-Kalender-/Aufgaben- oder Kontaktordners mit einem Remoteordner eines CalDAV-/CardDAV-Servers verantwortlich.
+Im Dialog "Synchronisationsprofile" richten Sie Ihre Synchronisationsprofile ein. Jedes Profil synchronisiert einen Kalender-, Aufgaben- oder Kontaktordner in Outlook mit einem Ordner auf einem CalDAV-/CardDAV-Server.
 
-Ab Version 2.15.0 sind die erweiterten Konfigurationseinstellungen standardmäßig ausgeblendet. Sie können sie aktivieren, indem Sie auf *Erweiterte Einstellungen anzeigen* klicken, und sie wieder deaktivieren, indem Sie auf *Erweiterte Einstellungen ausblenden* klicken. Das Standardverhalten kann auch als allgemeine Option konfiguriert werden, siehe unten.
+Ab Version 2.15.0 sind die erweiterten Einstellungen standardmäßig ausgeblendet. Mit *Zeige erweiterte Einstellungen* blenden Sie sie ein, mit *Verberge erweiterte Einstellungen* wieder aus. Das Standardverhalten lässt sich auch in den allgemeinen Optionen festlegen, siehe unten.
 
-Die Symbolleiste im linken oberen Teil bietet die folgenden Optionen:
+Die Symbolleiste oben links bietet folgende Funktionen:
 
-- **Neues Profil hinzufügen** fügt ein neues leeres Profil hinzu
-- **Mehrere Profile hinzufügen** Massenprofilerstellung, um mehrere Profile gleichzeitig hinzuzufügen und den Ordner für jede erkannte Serverressource (Kalender, Adressbuch und Aufgabe) auszuwählen.
-- **Ausgewähltes Profil löschen** löscht das aktuelle Profil
-- **Ausgewähltes Profil kopieren** kopiert das aktuelle Profil in ein neues
-- **Ausgewähltes Profil nach oben verschieben** Reihenfolge in der Baumansicht ändern *(nur in den erweiterten Einstellungen)*
-- **Ausgewähltes Profil nach unten verschieben** Reihenfolge in der Baumansicht ändern *(nur in den erweiterten Einstellungen)*
-- **Datenverzeichnis des ausgewählten Profils öffnen** Verzeichnis mit zwischengespeicherter Beziehungsdatei zum Debuggen im Explorer anzeigen *(nur in den erweiterten Einstellungen)*
-- **Cache löschen** Den Sync-Cache löschen und mit dem nächsten Sync-Lauf eine neue Anfangssynchronisierung starten.
-- **Alle Knoten erweitern** Alle Knoten in der Strukturansicht erweitern, standardmäßig aktiviert, können aber in den allgemeinen Optionen *geändert werden (nur in den erweiterten Einstellungen)*
-- **Alle Knoten ausblenden** Alle Knoten in der Baumansicht *ausblenden (nur in den erweiterten Einstellungen)*
-- **Profile in Datei exportieren** und
-- **Profile aus Datei importieren** Siehe Profilimport / -export
+- **Füge Profil hinzu** legt ein neues, leeres Profil an.
+- **Füge mehrere Profile hinzu** legt mehrere Profile auf einmal an. Für jede erkannte Serverressource (Kalender, Adressbuch, Aufgaben) können Sie den Ordner auswählen.
+- **Lösche ausgewähltes Profil** löscht das aktuelle Profil.
+- **Kopiere ausgewähltes Profil** kopiert das aktuelle Profil in ein neues.
+- **Verschiebe ausgewähltes Profil nach oben** ändert die Reihenfolge in der Baumansicht. *(nur in den erweiterten Einstellungen)*
+- **Verschiebe ausgewähltes Profil nach unten** ändert die Reihenfolge in der Baumansicht. *(nur in den erweiterten Einstellungen)*
+- **Öffne Datenverzeichnis des ausgewählten Profils** öffnet zur Fehlersuche das Verzeichnis mit der zwischengespeicherten Relations-Datei im Explorer. *(nur in den erweiterten Einstellungen)*
+- **Lösche das Sync Cache des ausgewählten Profils** löscht den Sync-Cache. Beim nächsten Synchronisationslauf beginnt eine neue Erstsynchronisation.
+- **Alles aufklappen** klappt alle Knoten in der Baumansicht auf. Das ist standardmäßig aktiviert und lässt sich in den allgemeinen Optionen ändern. *(nur in den erweiterten Einstellungen)*
+- **Alles einklappen** klappt alle Knoten in der Baumansicht ein. *(nur in den erweiterten Einstellungen)*
+- **Exportiere Profile in Datei** und
+- **Importiere Profile aus Datei** siehe Abschnitt "Profile importieren und exportieren".
 
-Beim Hinzufügen eines neuen Profils können Sie zwischen einem generischen CalDAV-/ CardDAV-, einem Google-Profil zur Vereinfachung der Google-Profilerstellung und vordefinierten CalDAV-/CardDAV-Profilen für iCloud Calendar und Kontakte, SOGo, Fruux, Posteo, Yandex, GMX, Sarenet, Sehenswürdigkeiten, Cosy Cloud, Nextcloud, mailbox.org, Open-Xchange, EasyProject, Web.de, SmarterMail, Mail.de, Kolab, Swisscom-Adressbücher, EGroupware und FastMail auwählen, bei denen bereits die DAV-URL für die automatische Erkennung eingetragen ist.
+Beim Hinzufügen eines Profils haben Sie die Wahl zwischen einem generischen CalDAV-/CardDAV-Profil, einem Google-Profil, das die Einrichtung für Google vereinfacht, und vordefinierten CalDAV-/CardDAV-Profilen. Bei den vordefinierten Profilen ist die DAV-URL für die automatische Erkennung bereits eingetragen. Es gibt sie für iCloud Kalender und Kontakte, SOGo, Fruux, Posteo, Yandex, GMX, Sarenet, Landmarks, Cozy Cloud, Nextcloud, mailbox.org, Open-Xchange, EasyProject, Web.de, SmarterMail, Mail.de, Kolab, Swisscom-Adressbücher, EGroupware und FastMail.
 
-Die folgenden Eigenschaften müssen für ein neues generisches Profil festgelegt werden:
+Für ein neues generisches Profil müssen folgende Eigenschaften gesetzt werden:
 
 - *Profilname*: Ein beliebiger Name für das Profil, der in der Baumansicht angezeigt wird.
 - *Outlook-Einstellungen*:
-- **Outlook-Ordner:** Outlook-Ordner, der für die Synchronisierung verwendet werden soll. Sie können einen Kalender, einen Kontakt oder einen Aufgabenordner auswählen. Je nach Ordnertyp muss der entsprechende Serverressourcentyp in den Servereinstellungen verwendet werden.
-- **Elemente sofort nach Änderung synchronisieren** Einen Teil-Synchronisationslauf sofort nach dem Erstellen, Ändern oder Löschen eines Elements in Outlook auslösen (mit einer Verzögerung von 10 Sekunden).
-- *Server Einstellungen*:
-- **DAV-URL:** URL des entfernten CalDAV- oder CardDAV-Servers. Sie sollten hier aus Sicherheitsgründen eine HTTPS-Verbindung verwenden! Die URL muss mit einem **/** enden, z. **https://myserver.com/**
-- Wenn Sie nur über ein selbstsigniertes Zertifikat verfügen, fügen Sie das selbstsignierte Zertifikat den vertrauenswürdigen Stammzertifizierungsstellen des lokalen Computers hinzu. Sie können das Zertifikat importieren, indem Sie die MMC als Administrator ausführen. Wenn dies fehlschlägt, siehe Abschnitt *'Erweiterte Optionen'*
-- **Benutzername:** Benutzername, um eine Verbindung zum CalDAV-Server herzustellen
-- **Passwort:** Passwort für die Verbindung. Das Passwort wird verschlüsselt in der Konfigurationsdatei der Option gespeichert.
-- **IMAP / POP3-Kontokennwort verwenden** Anstelle des Kennworts können Sie das IMAP / Pop3-Kennwort aus dem Outlook-Konto verwenden, das dem Ordner zugeordnet ist. Das Kennwort wird aus dem Windows-Registrierungseintrag des Outlook-Profils abgerufen. *(nur in erweiterten Einstellungen)*
-- **WebDAV-Synchronisierung verwenden** WebDAV-Sync ist eine Protokollerweiterung, die in RFC 6578 definiert ist und nicht von allen Servern unterstützt wird. Test- oder Discovery-Einstellungen prüfen, ob dies unterstützt wird. Diese Option kann die Erkennung von Serveränderungen erheblich beschleunigen, schließt jedoch die Verwendung des Zeitbereichsfilters aus. *(nur in erweiterten Einstellungen)*
-- **E-Mail-Adresse:** E-Mail-Adresse des Kalenderbesitzers, die als Remote-Identität für den CalDAV-Server verwendet wird, zur Identifizierung des tatsächlichen Organisators von Meetings und als Organisator anstelle der Outlook-Identität, wenn die Planungsoption *Für Serveridentität handelt* aktiviert ist. Falls verfügbar, wird die E-Mail-Adresse während der *Test- oder Erkennungseinstellungen* automatisch erkannt. Wenn die DAV-URL leer ist, kann die E-Mail-Adresse auch für die automatische Erkennung über DNS-Lookups verwendet werden, siehe Abschnitt Automatische Erkennung.
-- **DAV-Ressource erstellen** Sie können Server-DAV-Ressourcen (Kalender oder Adressbücher) hinzufügen. Sie können den Anzeigenamen der Ressource konfigurieren und festlegen, ob die URL mit einer zufälligen Zeichenfolge oder dem Anzeigenamen erstellt werden soll. Bei Kalendern können Sie auch die Serverkalenderfarbe ändern. *(nur in erweiterten Einstellungen)*
+	- **Outlook-Ordner:** Der Outlook-Ordner, der synchronisiert werden soll. Sie können einen Kalender-, Kontakt- oder Aufgabenordner auswählen. In den Servereinstellungen muss eine Serverressource des passenden Typs eingetragen sein.
+	- **Synchronisiere Objekte sofort nach Veränderung in Outlook** Startet eine Teilsynchronisation, sobald ein Element in Outlook erstellt, geändert oder gelöscht wird (mit 10 Sekunden Verzögerung).
+- *Servereinstellungen*:
+	- **DAV-URL:** URL des CalDAV- oder CardDAV-Servers. Aus Sicherheitsgründen sollten Sie hier eine HTTPS-Verbindung verwenden! Die URL muss mit einem **/** enden, z. B. **https://myserver.com/**
+	- Wenn Sie nur ein selbstsigniertes Zertifikat haben, fügen Sie es auf dem lokalen Computer den vertrauenswürdigen Stammzertifizierungsstellen hinzu. Importieren können Sie es, indem Sie die MMC als Administrator ausführen. Falls das nicht klappt, siehe Abschnitt *'Allgemeine Optionen und SSL-Einstellungen'*.
+	- **Benutzername:** Benutzername für die Verbindung zum CalDAV-Server.
+	- **Passwort:** Passwort für die Verbindung. Es wird verschlüsselt in der Konfigurationsdatei gespeichert.
+	- **Verwende IMAP/POP3 Account Passwort** Statt ein Passwort einzugeben, können Sie das IMAP/POP3-Passwort des Outlook-Kontos verwenden, das dem Ordner zugeordnet ist. Es wird aus dem Eintrag des Outlook-Profils in der Windows-Registry gelesen. *(nur in den erweiterten Einstellungen)*
+	- **Verwende WebDAV Collection Sync** WebDAV-Sync ist eine in RFC 6578 definierte Protokollerweiterung, die nicht jeder Server unterstützt. *Teste oder suche Einstellungen* prüft, ob sie verfügbar ist. Die Option kann die Erkennung von Änderungen auf dem Server erheblich beschleunigen, lässt sich aber nicht mit dem Zeitfilter kombinieren. *(nur in den erweiterten Einstellungen)*
+	- **E-Mail-Adresse:** E-Mail-Adresse des Kalenderbesitzers. Sie dient als Identität auf dem CalDAV-Server und wird benötigt, um den tatsächlichen Organisator von Besprechungen zu erkennen. Ist die Meeting-Einstellung *Handle im Namen der Serveridentität* aktiviert, wird sie anstelle der Outlook-Identität als Organisator verwendet. Falls verfügbar, wird die Adresse bei *Teste oder suche Einstellungen* automatisch ermittelt. Ist die DAV-URL leer, kann die E-Mail-Adresse auch für die automatische Erkennung per DNS-Abfrage verwendet werden, siehe Abschnitt "Automatische Erkennung".
+	- **Erstelle DAV Ressource** Legt Ressourcen (Kalender oder Adressbücher) auf dem DAV-Server an. Sie können den Anzeigenamen festlegen und wählen, ob die URL aus einer zufälligen Zeichenfolge oder aus dem Anzeigenamen gebildet wird. Bei Kalendern lässt sich auch die Kalenderfarbe auf dem Server ändern. *(nur in den erweiterten Einstellungen)*
 
 - *Sync-Einstellungen*:
-	- Synchronisationseinstellungen
-- **Outlook -> Server (Replikat):** Alles von Outlook zum Server synchronisieren (one way).
-- **Outlook <- Server (Replikat):** Alles vom Server nach Outlook synchronisieren (one way).
-- **Outlook -> Server (Merge):** Synchronisiert alles von Outlook auf den Server, ändert jedoch keine auf dem Server erstellten Ereignisse.
-- **Outlook <- Server (Merge):** Synchronisiert alles vom Server mit Outlook, ändert jedoch keine in Outlook erstellten Ereignisse.
-- **Outlook <-> Server (bidirektional):** Bidirektionale Synchronisierung zwischen Outlook und dem Server mit einer der folgenden Konfliktlösungen.
-- Konfliktlösung (wird nur im bidirektionalen Synchronisationsmodus verwendet und ist nur in den *erweiterten Einstellungen verfügbar*)
-- **Outlook gewinnt:** Wenn seit dem letzten Snyc ein Ereignis in Outlook und auf dem Server geändert wurde, wird die Outlook-Version verwendet. Wenn ein Ereignis in Outlook geändert und seit dem letzten Snyc auf dem Server gelöscht wurde, wird auch die Outlook-Version verwendet. Wenn ein Ereignis in Outlook gelöscht und auf dem Server geändert wird, wird es auch auf dem Server gelöscht.
-- **Server gewinnt:** Wenn seit dem letzten Snyc ein Ereignis in Outlook und auf dem Server geändert wurde, verwendet es die Serverversion. Wenn ein Ereignis in Outlook geändert und seit dem letzten Snyc auf dem Server gelöscht wird, wird es auch in Outlook gelöscht. Wenn ein Ereignis in Outlook gelöscht und auf dem Server geändert wird, wird es in Outlook neu erstellt.
-- **Automatisch:** Wenn das Ereignis in Outlook und auf dem Server seit dem letzten Snyc geändert wurde, verwendet es die zuletzt aktualisierte Version. Wenn ein Ereignis in Outlook geändert und seit dem letzten Snyc auf dem Server gelöscht wird, wird es auch in Outlook gelöscht. Wenn ein Ereignis in Outlook gelöscht und auf dem Server geändert wird, wird es auch auf dem Server gelöscht.
-- **Synchronisationsintervall (Minuten):** Wählen Sie das Synchronisationsintervall in Minuten aus. Wenn Sie die Option "Nur manuell" auswählen, wird keine automatische Synchronisierung durchgeführt. Sie können jedoch den Menüpunkt "Jetzt synchronisieren" verwenden
-- **Synchronisation in Abschnitten** und durchführen
-- **Chunk-Größe** Durchführen der CalDAV- / CardDAV-Synchronisierung in Chunks mit konfigurierbarer Chunk-Größe, um OutOfMemoryEceptions zu vermeiden, die standardmäßig aktiviert sind, da der Speicherverbrauch bei großen Ressourcen geringer ist. *(nur in erweiterten Einstellungen)*
-- **Verwenden Sie den Zeitbereichsfilter** und
-- **Synchronisationszeit vergangene (Tage)** und
-- **Zukünftige Synchronisierungszeit (Tage)** *(nur in den erweiterten Einstellungen)* Aus Leistungsgründen ist es sinnvoll, nur eine bestimmte Zeitspanne eines großen Kalenders zu synchronisieren. Insbesondere vergangene Ereignisse sind normalerweise nicht erforderlich, um nach einer bestimmten Zeit zu synchronisieren. Beachten Sie jedoch, dass Outlook und Google sowie einige andere CalDAV-Server die Schnittmenge mit dem Zeitbereich für wiederkehrende Ereignisse unterschiedlich berechnen, was zu doppelten oder gelöschten Ereignissen führen kann. Es wird daher empfohlen, einen Zeitbereich auszuwählen, der größer als das größte Intervall Ihrer wiederkehrenden Ereignisse ist (z. B. 1 Jahr für Geburtstage). Sie können den Zeitbereichsfilter nicht zusammen mit der Synchronisierung der WebDAV-Sammlung verwenden.
+	- Synchronisationsmodus
+		- **Outlook -> Server (Replizieren):** Synchronisiert alles von Outlook auf den Server (Einweg).
+		- **Outlook <- Server (Replizieren):** Synchronisiert alles vom Server nach Outlook (Einweg).
+		- **Outlook -> Server (Zusammenführen):** Synchronisiert alles von Outlook auf den Server, ändert aber keine Ereignisse, die auf dem Server erstellt wurden.
+		- **Outlook <- Server (Zusammenführen):** Synchronisiert alles vom Server nach Outlook, ändert aber keine Ereignisse, die in Outlook erstellt wurden.
+		- **Outlook <-> Server (Zwei-Wege):** Synchronisiert in beide Richtungen und löst Konflikte nach einer der folgenden Regeln.
+	- Konfliktverarbeitung (nur bei Zwei-Wege-Synchronisation und nur in den *erweiterten Einstellungen* verfügbar)
+		- **Outlook gewinnt:** Wurde ein Ereignis seit der letzten Synchronisation in Outlook und auf dem Server geändert, gilt die Outlook-Version. Wurde es in Outlook geändert und auf dem Server gelöscht, gilt ebenfalls die Outlook-Version. Wurde es in Outlook gelöscht und auf dem Server geändert, wird es auch auf dem Server gelöscht.
+		- **Server gewinnt:** Wurde ein Ereignis seit der letzten Synchronisation in Outlook und auf dem Server geändert, gilt die Serverversion. Wurde es in Outlook geändert und auf dem Server gelöscht, wird es auch in Outlook gelöscht. Wurde es in Outlook gelöscht und auf dem Server geändert, wird es in Outlook neu erstellt.
+		- **Automatisch:** Wurde ein Ereignis seit der letzten Synchronisation in Outlook und auf dem Server geändert, gilt die zuletzt geänderte Version. Wurde es in Outlook geändert und auf dem Server gelöscht, wird es auch in Outlook gelöscht. Wurde es in Outlook gelöscht und auf dem Server geändert, wird es auch auf dem Server gelöscht.
+	- **Synchronisationsintervall (in Minuten):** Legt fest, in welchem Abstand synchronisiert wird. Bei "Nur manuell" findet keine automatische Synchronisation statt, Sie können aber jederzeit den Menüpunkt "Synchronisiere jetzt" verwenden.
+	- **Führe Synchronisation in Blöcken durch** und
+	- **Blockgröße** Führt die CalDAV-/CardDAV-Synchronisation in Blöcken mit einstellbarer Größe aus, um OutOfMemoryExceptions zu vermeiden. Das ist standardmäßig aktiviert, da große Ressourcen so weniger Speicher benötigen. *(nur in den erweiterten Einstellungen)*
+	- **Verwende Zeitfilter** und
+	- **Synchronisationszeitspanne in die Vergangenheit (in Tagen)** und
+	- **Synchronisationszeitspanne in die Zukunft (in Tagen)** *(nur in den erweiterten Einstellungen)* Bei großen Kalendern ist es aus Leistungsgründen sinnvoll, nur einen bestimmten Zeitraum zu synchronisieren, denn länger zurückliegende Ereignisse werden meist nicht mehr benötigt. Beachten Sie aber, dass Outlook, Google und einige andere CalDAV-Server bei wiederkehrenden Ereignissen unterschiedlich berechnen, welche in den Zeitraum fallen. Das kann zu doppelten oder gelöschten Ereignissen führen. Wählen Sie daher einen Zeitraum, der größer ist als das größte Intervall Ihrer wiederkehrenden Ereignisse (z. B. 1 Jahr für Geburtstage). Der Zeitfilter lässt sich nicht zusammen mit WebDAV Collection Sync verwenden.
 
-- **Aktiviertes Kontrollkästchen in der Baumansicht** Wenn deaktiviert, wird das aktuelle Profil nicht mehr synchronisiert, ohne dass das Profil gelöscht werden muss.
+- **Kontrollkästchen "Aktiv" in der Baumansicht** Ist es deaktiviert, wird das Profil nicht mehr synchronisiert, ohne dass Sie es löschen müssen.
 
-Wenn Sie die Baumansicht des Profils erweitern, können Sie Netzwerk- und Proxyoptionen sowie Zuordnungskonfigurationsoptionen konfigurieren. *(nur in erweiterten Einstellungen)*
+Wenn Sie ein Profil in der Baumansicht aufklappen, können Sie die Netzwerk- und Proxy-Optionen sowie die Mapping-Konfiguration bearbeiten. *(nur in den erweiterten Einstellungen)*
 
-- **Netzwerk- und Proxy-Optionen**: Hier können Sie erweiterte Netzwerkoptionen und Proxy-Einstellungen konfigurieren.
-- **Verbindung nach jeder Anforderung schließen** Verwenden Sie KeepAlive nicht für Server, die diese nicht unterstützen.
-- **Präventive Authentifizierung verwenden** Senden des Authentication-Header mit jeder Anforderung, um 401-Antworten zu vermeiden und die Anforderung erneut zu senden. Deaktivieren Sie diese Option nur, wenn der Server Probleme mit der präemptiven Authentifizierung hat.
-- **Standardauthentifizierung erzwingen** Legen Sie Standardauthentifizierungsheader fest, um Probleme mit der Aushandlung oder Digestauthentifizierung bei Servern wie OS X zu vermeiden. Dies wird nur empfohlen, wenn Sie eine sichere HTTPS-Verbindung verwenden. Andernfalls werden Passwörter im Klartext gesendet.
-- **System Default Proxy verwenden** Proxy-Einstellungen aus Internet Explorer oder Konfigurationsdatei verwenden, verwendet Standardberechtigungsnachweise, falls für die NTLM-Authentifizierung verfügbar.
-- **Verwenden der manuellen Proxy-Konfiguration.** Geben Sie die Proxy-URL als http://<Ihre-Proxy-Domäne>:<Ihr-Proxy-Port> und optional Benutzername und Kennwort für die Basisauthentifizierung an.
-	
-- **Zuordnungskonfiguration**: Hier können Sie konfigurieren, welche Eigenschaften synchronisiert werden sollen.
-	- Bei Terminen können Sie auswählen, ob Sie Erinnerungen (nur kommende, alle oder keine) und den Beschreibungstext zuordnen möchten.
-	- *Exportiere HTML-Beschreibung X-ALT-DESC konvertiert aus RTF-Body* Wenn diese Option aktiviert ist, konvertieren Sie den formatierten RTF-Body eines Outlook-Termins in HTML und exportieren Sie ihn als X-ALT-DESC-Eigenschaft. Die Konvertierung von RTF in HTML ist experimentell. Inline-Bilder und einige Formatierungseigenschaften können nicht konvertiert werden! Beachten Sie, dass einige Server wie Google Calendar dieses Attribut verwerfen!
-	- *RTF-Body aus X-ALT-DESC-HTML-Beschreibung festlegen* Wenn aktiviert, konvertieren Sie die X-ALT-DESC-Beschreibung für die HTML-Eigenschaft in RTF und legen Sie den RTF-Body für Outlook-Termine fest. Die Konvertierung von HTML in RTF ist experimentell. Es können nicht alle HTML-Formatierungsoptionen konvertiert werden! Dies überschreibt auch den Klartext-Body!
-	- *Zeitzoneneinstellungen* Siehe Abschnitt Zeitzonen-Mapping unten.
-	- *Verwenden der GlobalAppointmentID für das UID-Attribut:* Verwenden Sie Outlook GlobalAppointmendID anstelle der zufälligen Guid für das UID-Attribut in neuen CalDAV-Ereignissen. Dadurch können doppelte Ereignisse von Einladungen vermieden werden.
-	- In *Datenschutzeinstellungen* können Sie konfigurieren, ob private Outlook-Termine CLASS: CONFIDENTIAL und umgekehrt zugeordnet werden sollen. Dies kann beispielsweise für Owncloud nützlich sein, wenn Sie Ihren Kalender für andere Personen freigeben und deren Anfangs- und Enddatum Ihrer privaten Termine angezeigt werden. Sie können auch alle CLASS: PUBLIC-Ereignisse privaten Outlook-Terminen zuordnen. Für Google Kalender ist es nützlich, alle öffentlichen Outlook-Ereignisse der Standardsichtbarkeit anstelle von PUBLIC zuzuordnen.
-	- In *Zeitplaneinstellungen* können Sie konfigurieren, ob Sie Teilnehmer und Organisator zuordnen möchten und ob Benachrichtigungen vom Server gesendet werden sollen. 
-	- Verwenden Sie *Keine Terminbenachrichtigungen für SOGo-Server senden* und SCHEDULE-AGENT=CLIENT für andere Server, wenn Sie Einladungen aus Outlook senden und vermeiden wollen, dass der Server auch Einladungen sendet. Beachten Sie jedoch, dass nicht alle Server (z. B. Google) die SCHEDULE-AGENT=CLIENT-Einstellung unterstützen.
-	- Verwenden Sie *Im Auftrag der Serveridentität handeln*, um die Serveridentität (E-Mail-Adresse in den Servereinstellungen des Synchronisierungsprofils) als Organisator neu erstellter Besprechungen und die Outlook-Identität festzulegen, die im Auftrag der SENT-BY-Eigenschaft agiert. Dies kann nützlich sein, wenn Outlook und Serveridentität nicht übereinstimmen, um Einladungen zu vermeiden, die von der falschen E-Mail gesendet werden, oder wenn Besprechungen in einem freigegebenen Kalender im Auftrag des Kalenderbesitzers erstellt werden.
-	- In *Outlook-Einstellungen* können Sie auch eine Filterkategorie definieren, so dass mehrere CalDAV-Kalender über die definierte Kategorie in einen Outlook-Kalender synchronisiert werden können (siehe Kategorie Filter und Farbe unten).
-	- *Bereinigen doppelter Ereignisse nach jedem Synchronisierungslauf:* Entfernt doppelte Outlook-Termine basierend auf Start-, End- und Betreff der Ereignisse nach jedem Synchronisierungslauf. Beachten Sie mögliche Performance-Probleme bei aktivierter Option.
-	- Für Kontakte können Sie konfigurieren, ob Geburtstage zugeordnet werden sollen oder nicht. Wenn Geburtstage zugeordnet werden, erstellt Outlook für jeden Kontakt mit einem definierten Geburtstag außerdem einen wiederkehrenden Termin. Ähnlich können Sie konfigurieren, ob Jubiläen zugeordnet werden sollen oder nicht.
-	- Sie können auch konfigurieren, ob Kontaktfotos zugeordnet werden sollen oder nicht. Das Zuordnen von Kontaktfotos von Outlook zum Server funktioniert in Outlook 2007 nicht. Sie können auch eine Option hinzufügen, um das Kontaktfoto in Outlook nicht zu überschreiben, wenn es auf dem Server geändert wird. Dies kann beispielsweise passieren, wenn andere mobile Clients die Auflösung reduzieren.
-	- Überschreibt FileAs in Outlook nicht, verwendet die Outlook-Einstellungen für FileAs und überschreibt die Kontakt-FileAs nicht mit dem FN vom Server.
-	- Das importierte Telefonnummernformat wird korrigiert und fügt der Ortskennzahl der Telefonnummern runde Klammern hinzu, sodass Outlook korrekte Telefonnummerndetails mit Länder- und Ortskennzahl anzeigen kann, z.B. +1 23 45678 wird auf +1 (23) 45678 abgebildet.
-	- Ordnet OutlookEmailAddress1 auf WORK anstelle von HOME zu. Aktivieren Sie diese Option, wenn Sie die Reihenfolge der E-Mail-Adresszuordnung ändern müssen.
-	- Schreibt IM-Adressen als IMPP-Attribute. Wenn aktiviert, wird IMPP anstelle von X-AIM, X-ICQ, X-JABBER usw. zum Schreiben von Instant Messenger-Adressen in vCards verwendet.
-	- Standard-IM-Protokoll. Wählen Sie das Standardprotokoll für den IM-Servicetyp aus, das beim Schreiben von vCards aus Outlook in das Chat-Adressfeld eingefügt wird. Der Standardwert ist AIM.
-	- Kartenverteilungslisten ermöglichen die Synchronisierung von Kontaktgruppen-/Verteilerlisten. Die DAV-Kontaktgruppenformate SOGo VLIST, vCards mit KIND:Gruppe oder iCloud-Gruppen sind verfügbar, siehe **Verteilerlisten** unten.
-	- Für Aufgaben (nicht für Google-Aufgabenprofile) können Sie konfigurieren, ob Sie Erinnerungen (nur anstehende, alle oder keine) zuordnen möchten, die Priorität der Aufgabe, den Beschreibungstext und ob wiederkehrende Aufgaben synchronisiert werden sollen.
-	- Sie können auch definieren, ob Aufgabenbeginn und Fälligkeitsdatum als Floating ohne Zeitzone zugeordnet werden sollen, um Probleme mit Aufgaben in verschiedenen Zeitzonen zu vermeiden.
-	- Ähnlich wie Kalender können Sie auch eine Filterkategorie definieren, so dass mehrere CalDAV-Joblisten über die definierte Kategorie in einen Outlook-Aufgabenordner synchronisiert werden können.
-	
+- **Netzwerk- und Proxy-Optionen**: Hier legen Sie erweiterte Netzwerkoptionen und Proxy-Einstellungen fest.
+	- **Schließe Verbindung nach jeder Anfrage** Schaltet Keep-Alive für Server ab, die es nicht unterstützen.
+	- **Verwende preemptive Authentifizierung** Sendet den Authentication-Header bei jeder Anfrage mit. Das vermeidet 401-Antworten und das erneute Senden der Anfrage. Deaktivieren Sie die Option nur, wenn der Server Probleme mit präemptiver Authentifizierung hat.
+	- **Erzwinge Basic Authentifizierung** Setzt Header für die Basic-Authentifizierung, um Probleme mit Aushandlung oder Digest-Authentifizierung bei Servern wie OS X zu vermeiden. Das ist nur bei einer sicheren HTTPS-Verbindung zu empfehlen, da Passwörter sonst im Klartext übertragen werden.
+	- **Verwende System Default Proxy Einstellungen** Verwendet die Proxy-Einstellungen aus dem Internet Explorer oder der Konfigurationsdatei und, falls verfügbar, die Standardanmeldedaten für die NTLM-Authentifizierung.
+	- **Verwende manuelle Proxy-Konfiguration** Geben Sie die Proxy-URL in der Form `http://<Ihre-Proxy-Domain>:<Ihr-Proxy-Port>` an, optional mit Benutzername und Passwort für die Basic-Authentifizierung.
+
+- **Mapping-Konfiguration**: Hier legen Sie fest, welche Eigenschaften synchronisiert werden.
+	- Bei Terminen können Sie wählen, ob Erinnerungen (nur zukünftige, alle oder keine) und der Beschreibungstext synchronisiert werden.
+	- *Exportiere Html Termin Beschreibung X-ALT-DESC konvertiert aus dem RTF Text in Outlook* Wandelt den formatierten RTF-Text eines Outlook-Termins in HTML um und exportiert ihn als Eigenschaft X-ALT-DESC. Die Umwandlung von RTF in HTML ist experimentell, eingebettete Bilder und einige Formatierungen gehen dabei verloren! Beachten Sie, dass manche Server wie Google Calendar dieses Attribut verwerfen!
+	- *Setze formatierte RTF Beschreibung aus X-ALT-DESC Html Beschreibung* Wandelt die HTML-Beschreibung aus X-ALT-DESC in RTF um und setzt sie als formatierten Text des Outlook-Termins. Die Umwandlung von HTML in RTF ist experimentell, nicht alle HTML-Formatierungen werden übernommen! Auch der unformatierte Beschreibungstext wird dabei überschrieben!
+	- *Zeitzoneneinstellungen* Siehe Abschnitt "Zeitzoneneinstellungen" unten.
+	- *Verwende GlobalAppointmentID für das UID Attribut* Verwendet bei neuen CalDAV-Ereignissen die GlobalAppointmentID aus Outlook statt einer zufälligen GUID als UID. Das kann doppelte Ereignisse durch Einladungen vermeiden.
+	- In den *Privatsphäre-Einstellungen* legen Sie fest, ob private Outlook-Termine CLASS:CONFIDENTIAL zugeordnet werden und umgekehrt. Das ist z. B. bei ownCloud nützlich, wenn Sie Ihren Kalender für andere freigeben und diese Beginn und Ende Ihrer privaten Termine sehen sollen. Sie können auch alle Ereignisse mit CLASS:PUBLIC privaten Outlook-Terminen zuordnen. Für Google Calendar ist es sinnvoll, alle öffentlichen Outlook-Termine der Standardsichtbarkeit statt PUBLIC zuzuordnen.
+	- In den *Meeting-Einstellungen* legen Sie fest, ob Organisator und Teilnehmer synchronisiert werden und ob der Server Benachrichtigungen verschicken soll.
+	- Verwenden Sie *Sende keine Terminbenachrichtigungen per Email (von SOGo)* für SOGo-Server und *Setze SCHEDULE-AGENT=CLIENT* für andere Server, wenn Sie Einladungen aus Outlook verschicken und der Server nicht zusätzlich Einladungen senden soll. Beachten Sie, dass nicht alle Server (z. B. Google) SCHEDULE-AGENT=CLIENT unterstützen.
+	- Mit *Handle im Namen der Serveridentität* wird die Serveridentität (E-Mail-Adresse in den Servereinstellungen des Profils) als Organisator neu erstellter Besprechungen eingetragen. Die Outlook-Identität handelt dann über die Eigenschaft SENT-BY in deren Namen. Das ist nützlich, wenn Outlook- und Serveridentität nicht übereinstimmen und Einladungen sonst von der falschen E-Mail-Adresse verschickt würden, oder wenn Besprechungen in einem freigegebenen Kalender im Namen des Besitzers erstellt werden.
+	- In den *Outlook-Einstellungen* können Sie eine Filterkategorie festlegen, um mehrere CalDAV-Kalender in einen Outlook-Kalender zu synchronisieren (siehe "Kategoriefilter und Farbe" unten).
+	- *Lösche doppelte Termineinträge nach jedem Synchronisationslauf* Entfernt nach jedem Synchronisationslauf Outlook-Termine mit gleichem Beginn, Ende und Betreff. Die Option kann die Leistung beeinträchtigen.
+	- Bei Kontakten können Sie wählen, ob Geburtstage synchronisiert werden. Ist das der Fall, legt Outlook für jeden Kontakt mit Geburtstag auch einen Serientermin an. Für Jahrestage gibt es eine entsprechende Einstellung.
+	- Auch die Synchronisation von Kontaktfotos lässt sich ein- oder ausschalten. Von Outlook zum Server funktioniert sie unter Outlook 2007 nicht. Mit einer weiteren Option verhindern Sie, dass das Foto in Outlook überschrieben wird, wenn es sich auf dem Server ändert, etwa weil mobile Clients die Auflösung verringern.
+	- *Überschreibe nicht 'Speichern unter' in Outlook* behält die Outlook-Einstellung für FileAs bei und überschreibt sie nicht mit dem FN vom Server.
+	- *Repariere Format importierter Telefonnummern* setzt die Ortsvorwahl in runde Klammern, damit Outlook Länder- und Ortsvorwahl richtig anzeigt. Aus +1 23 45678 wird z. B. +1 (23) 45678.
+	- *Synchronisiere Outlook erste Email Adresse als WORK anstelle von HOME* Aktivieren Sie diese Option, wenn Sie die Reihenfolge bei der Zuordnung der E-Mail-Adressen ändern müssen.
+	- *Schreibe IM Adressen als IMPP Attribute* Schreibt Instant-Messenger-Adressen in vCards als IMPP statt als X-AIM, X-ICQ, X-JABBER usw.
+	- *Standard IM Protokoll* Legt das Protokoll fest, das dem Chat-Adressfeld aus Outlook beim Schreiben von vCards hinzugefügt wird. Standard ist AIM.
+	- *Synchronisiere Kontaktgruppen* aktiviert die Synchronisation von Kontaktgruppen und Verteilerlisten. Als DAV-Formate stehen derzeit SOGo VLIST, vCards mit KIND:group und iCloud-Gruppen zur Verfügung, siehe **Verteilerlisten** unten.
+	- Bei Aufgaben (nicht bei Google-Aufgabenprofilen) können Sie wählen, ob Erinnerungen (nur zukünftige, alle oder keine), Priorität, Beschreibungstext und wiederkehrende Aufgaben synchronisiert werden.
+	- Außerdem können Sie festlegen, dass Beginn und Fälligkeit von Aufgaben ohne Zeitzone übertragen werden, um Probleme mit Aufgaben in verschiedenen Zeitzonen zu vermeiden.
+	- Wie bei Kalendern können Sie auch hier eine Filterkategorie festlegen, um mehrere CalDAV-Aufgabenlisten in einen Outlook-Aufgabenordner zu synchronisieren.
+
 ### Zeitzoneneinstellungen ###
 
-Outlook und Windows verwenden andere Zeitzonen als die meisten CalDAV-Server und anderen Clients. Beim Hinzufügen neuer Ereignisse auf dem Server haben Sie verschiedene Möglichkeiten, wie die Zeitzone des neu erstellten VEVENT generiert wird. In der Standardeinstellung werden die Standard-Windows-Zeitzone von Outlook (z. B. Westeuropa-Standardzeit) oder die ausgewählten Zeitzonen für den Beginn und das Ende des Termins verwendet. Da einige Server Probleme mit diesen Zeitzonen-Definitionen haben, können Sie dieses Verhalten in der Ereigniszuordnungskonfiguration mit den folgenden Optionen ändern:
+Outlook und Windows verwenden andere Zeitzonendefinitionen als die meisten CalDAV-Server und andere Clients. Für neue Ereignisse auf dem Server können Sie daher festlegen, wie die Zeitzone des VEVENT erzeugt wird. Standardmäßig wird die Windows-Zeitzone von Outlook (z. B. W. Europe Standard Time) oder die für Beginn und Ende des Termins gewählte Zeitzone verwendet. Da manche Server mit diesen Definitionen Probleme haben, können Sie das Verhalten in der Termin-Mapping-Konfiguration mit folgenden Optionen ändern:
 
-- *Erstelle Ereignisse auf dem Server in UTC* Verwendet UTC anstelle von Outlook Appointment Timezone zum Erstellen von Ereignissen auf dem CalDAV-Server. Nicht für die allgemeine Verwendung empfohlen, da Wiederholungsausnahmen über DST-Änderungen nicht zugeordnet werden können und Termine mit unterschiedlichen Start- und Endzeitzonen nicht dargestellt werden können.
-- *Erstelle Ereignisse auf dem Server in heruntergeladenen IANA-Zeitzonen* Verwendet Iana anstelle von Windows-Zeitzonen zum Erstellen von Ereignissen auf dem CalDAV-Server. Wird für Server benötigt, die keine Standard-Windows-Zeitzonen wie beispielsweise GMX akzeptieren. Zeitzonen-Definitionen werden von heruntergeladen von [http://tzurl.org.](http://tzurl.org).
-- *Verwende die IANA-Zeitzone* Verwendet diese IANA-Zeitzone für die Standardzeitzone von Outlook / Windows. Manuell ausgewählte andere Zeitzonen in Outlook-Terminen werden der ersten entsprechenden IANA-Zeitzone zugeordnet.
-- *Vollständige IANA-Zone mit historischen Daten einschließen* Verwendet die vollständige Definition der IANA-Zeitzone mit historischen Daten. Benötigt mehr Bandbreite und kann beim manuellen Import in Outlook inkompatibel sein.
+- *Erstelle Termine am Server in UTC Zeit* Verwendet beim Erstellen von Ereignissen auf dem CalDAV-Server UTC statt der Zeitzone des Outlook-Termins. Allgemein nicht zu empfehlen, da sich Wiederholungsausnahmen über Zeitumstellungen hinweg nicht zuordnen lassen und Termine mit unterschiedlichen Zeitzonen für Beginn und Ende nicht darstellbar sind.
+- *Erstelle Termine am Server mit der aktuell heruntergeladenen IANA Zeitzonendefinition* Verwendet beim Erstellen von Ereignissen auf dem CalDAV-Server IANA- statt Windows-Zeitzonen. Das ist für Server wie GMX nötig, die die nicht standardkonformen Windows-Zeitzonen ablehnen. Die Definitionen werden von [http://tzurl.org](http://tzurl.org) heruntergeladen.
+- *Verwende IANA Zeitzone* Verwendet diese IANA-Zeitzone anstelle der Standardzeitzone von Outlook/Windows. Andere, in Outlook-Terminen manuell gewählte Zeitzonen werden der ersten passenden IANA-Zeitzone zugeordnet.
+- *Inkludiere vollständige IANA Zeitzonendefinition mit historischen Daten* Verwendet die vollständige IANA-Definition mit historischen Daten. Das benötigt mehr Bandbreite und kann beim manuellen Import in Outlook inkompatibel sein.
 
-### Verwalten von Meetings und Einladungen ###
+### Besprechungen und Einladungen verwalten ###
 
-Outlook kann nur Meeting-Antworten und Einladungen im Hauptkalenderordner nachverfolgen. Wenn Sie Besprechungen von Outlook aus planen, die mit dem CalDAV-Server synchronisiert werden, haben Sie zwei Möglichkeiten, doppelte Einladungsmails für alle Teilnehmer zu vermeiden. Erstens können Sie die Option *SCHEDULE-AGENT=CLIENT* (oder *Keine Terminbenachrichtigungen (von SOGo) senden* für SOGo-Server) aktivieren und nur die Besprechungseinladungen von Outlook senden, wenn der Server diese Option unterstützt. Zweitens können Sie diese Option deaktivieren und den Server die Besprechungen nach der Synchronisierung der Besprechung planen lassen. Anschließend müssen Sie die von Outlook gesendeten Einladungs-E-Mails deaktivieren. Dies ist möglich, indem Sie das Kontrollkästchen links neben dem Namen des Teilnehmers im Besprechungsplanungsdialogfeld deaktivieren. Wenn Sie Besprechungen auf den Server in Outlook synchronisieren, wird die Option *Nutze GlobalAppointmentID für UID-Attribut* empfohlen, um doppelte Ereignisse durch Einladungen zu vermeiden.
+Outlook kann Antworten auf Besprechungen und Einladungen nur im Hauptkalender nachverfolgen. Wenn Sie in Outlook Besprechungen planen, die mit dem CalDAV-Server synchronisiert werden, haben Sie zwei Möglichkeiten, doppelte Einladungen an die Teilnehmer zu vermeiden:
 
-Wenn Sie Besprechungen in Outlook erstellen, können Sie auch *Achte auf die Namen der Serveridentität* verwenden, um die Serveridentität (E-Mail-Adresse in den Servereinstellungen des Synchronisierungsprofils) als Organisator festzulegen und die Outlook-Identität unter Berücksichtigung der SENT-BY-Eigenschaft festzulegen. Dies kann nützlich sein, wenn Outlook und Serveridentität nicht übereinstimmen, um Einladungen zu vermeiden, die von der falschen E-Mail gesendet werden oder wenn Besprechungen in einem freigegebenen Kalender im Auftrag des Kalenderbesitzers erstellt werden.
+- Sie aktivieren die Option *Setze SCHEDULE-AGENT=CLIENT* (bei SOGo-Servern *Sende keine Terminbenachrichtigungen per Email (von SOGo)*) und lassen nur Outlook die Einladungen verschicken, sofern der Server das unterstützt.
+- Oder Sie deaktivieren diese Option und lassen den Server die Einladungen nach der Synchronisation verschicken. Dann müssen Sie den Versand aus Outlook abschalten. Entfernen Sie dazu im Dialog zur Besprechungsplanung das Häkchen links neben dem Namen des Teilnehmers.
 
-Der Antwortstatus aller Teilnehmer kann von Outlook mit dem Server synchronisiert werden. Aufgrund der Einschränkungen des Outlook-Objektmodells kann jedoch nur der Status der eigenen Outlook-Identität (sofern in den Teilnehmern enthalten) vom Server mit Outlook synchronisiert werden.
+Wenn Sie in Outlook erstellte Besprechungen auf den Server synchronisieren, empfehlen wir die Option *Verwende GlobalAppointmentID für das UID Attribut*. Sie kann doppelte Ereignisse durch Einladungen vermeiden.
 
-Wenn Sie Einladungen vom CalDAV-Server und per E-Mail in Ihrer INBOX empfangen, erstellt Outlook automatisch eine vorläufige Besprechung im Hauptkalenderordner (Dies kann mit der Outlook-Option "Besprechungsanfragen und Antworten auf Besprechungsanfragen und Abfragen automatisch bearbeiten" gesteuert werden).
+Beim Erstellen von Besprechungen in Outlook können Sie außerdem *Handle im Namen der Serveridentität* verwenden. Damit wird die Serveridentität (E-Mail-Adresse in den Servereinstellungen des Profils) als Organisator eingetragen, und die Outlook-Identität handelt über die Eigenschaft SENT-BY in deren Namen. Das ist nützlich, wenn Outlook- und Serveridentität nicht übereinstimmen und Einladungen sonst von der falschen E-Mail-Adresse verschickt würden, oder wenn Besprechungen in einem freigegebenen Kalender im Namen des Besitzers erstellt werden.
 
-Um Doppelbesprechungen zu vermeiden, wird die Option *Bereinigen doppelter Ereignisse nach jedem Synchronisierungslauf* in der Ereigniszuordnungskonfiguration empfohlen.
+Von Outlook zum Server lässt sich der Antwortstatus aller Teilnehmer synchronisieren. Vom Server nach Outlook geht das wegen Einschränkungen des Outlook-Objektmodells nur für den Status der eigenen Outlook-Identität (sofern sie unter den Teilnehmern ist).
 
-### Frei-/Gebucht-Lookups ###
+Wenn Sie eine Einladung sowohl vom CalDAV-Server als auch per E-Mail in Ihrem Posteingang erhalten, legt Outlook im Hauptkalender automatisch eine Besprechung mit Vorbehalt an. (Das lässt sich in Outlook mit der Option 'Besprechungsanfragen und Antworten auf Besprechungsanfragen und Abstimmungen automatisch verarbeiten' steuern.)
 
-Sie können Frei-/Gebucht-Lookups global in den Outlook-Optionen konfigurieren.
-Wählen Sie Optionen/Kalender und dort Frei-/Gebucht-Informationen aus und verwenden Sie eine Frei-/Gebucht-URLs Ihres Servers mit einem Platzhalter wie%Name%, z. http://myserver/freebusy.php/%Name%
-Dann wird jeder Teilnehmer in der Outlook-Planungsansicht mit dieser URL aufgelöst, um eine Frei-/Gebucht-Suche nach Ihrem Server durchzuführen.
+Um doppelte Besprechungen zu vermeiden, empfehlen wir die Option *Lösche doppelte Termineinträge nach jedem Synchronisationslauf* in der Termin-Mapping-Konfiguration.
 
-### Planen von Einstellungen und Ressourcen ###
+### Frei/Gebucht-Abfragen ###
 
-Wenn Ihr Server Ressourcen unterstützt (für SOGo siehe [http://wiki.sogo.nu/ResourceConfiguration](http://wiki.sogo.nu/ResourceConfiguration)), deaktivieren Sie "set SCHEDULE-AGENT=CLIENT" in der Zuordnungskonfiguration, damit der Server die Ressourceneinladungsmails verarbeiten kann, fügen Sie die Ressourcen-E-Mail-Adresse im Outlook-Termin als Teilnehmer hinzu und wählen Sie den Typ Ressource (Haussymbol).
- 
+Frei/Gebucht-Abfragen richten Sie global in den Outlook-Optionen ein.
+Öffnen Sie dort unter Optionen/Kalender die Frei/Gebucht-Informationen und tragen Sie eine Frei/Gebucht-URL Ihres Servers mit einem Platzhalter wie %Name% ein, z. B. http://myserver/freebusy.php/%Name%
+In der Planungsansicht von Outlook wird dann für jeden Teilnehmer über diese URL die Verfügbarkeit auf Ihrem Server abgefragt.
+
+### Meeting-Einstellungen und Ressourcen ###
+
+Wenn Ihr Server Ressourcen unterstützt (für SOGo siehe [http://wiki.sogo.nu/ResourceConfiguration](http://wiki.sogo.nu/ResourceConfiguration)), deaktivieren Sie "Setze SCHEDULE-AGENT=CLIENT" in der Mapping-Konfiguration, damit der Server die Einladungen an Ressourcen verarbeiten kann. Fügen Sie dann im Outlook-Termin die E-Mail-Adresse der Ressource als Teilnehmer hinzu und wählen Sie dafür den Typ Ressource (Haussymbol).
+
 ### Kategoriefilter und Farbe ###
 
-Wenn Sie mehrere CalDAV-Kalender oder -Tasklisten in einem Outlook-Ordner synchronisieren möchten, können Sie in der *Mapping-Konfiguration* eine Outlook-Kategorie für die Filterung konfigurieren. Sie können eine Kategorie aus der Dropdown-Liste aller verfügbaren Outlook-Kategorien auswählen oder einen neuen Kategorienamen eingeben.
-Für alle Ereignisse/Aufgaben vom Server wird die definierte Kategorie in Outlook hinzugefügt. Wenn Sie eine Synchronisierung von Outlook auf den Server durchführen, werden nur Termine / Aufgaben mit dieser Kategorie berücksichtigt, die Filterkategorie wird jedoch entfernt. Der Kategoriename darf keine Kommas oder Semikolons enthalten!
-Mit der Checkbox *Synchronisiere auch Termine ohne Kategorie* werden auch alle Termine/Aufgaben ohne Kategorie mit dem Server synchronisiert.
-Mit der Checkbox unten können Sie alternativ den Filter negieren und alle Termine/Aufgaben außer dieser Kategorie synchronisieren. Bei Kalendern ist es auch möglich, die Farbe der Kategorie auszuwählen oder die Kalenderfarbe vom Server abzurufen und sie der nächstgelegenen unterstützten Outlook-Kategorienfarbe mit der Schaltfläche *Wähle Farbe* zuzuordnen. Mit *Setze DAV-Farbe* ist es auch möglich, die ausgewählte Kategoriefarbe wieder zu synchronisieren, um die Serverkalenderfarbe entsprechend einzustellen. Mit *Kategorie-Tastenkombination* können Sie die Tastenkombination der ausgewählten Kategorie definieren, um beim Erstellen von Terminen den Zugriff zu erleichtern.
+Wenn Sie mehrere CalDAV-Kalender oder -Aufgabenlisten in einen Outlook-Ordner synchronisieren möchten, können Sie in der *Mapping-Konfiguration* eine Outlook-Kategorie als Filter festlegen. Wählen Sie eine der verfügbaren Outlook-Kategorien aus der Liste oder geben Sie einen neuen Namen ein.
+Allen Ereignissen/Aufgaben vom Server wird in Outlook diese Kategorie zugewiesen. In der Gegenrichtung werden nur Termine/Aufgaben mit dieser Kategorie berücksichtigt, die Filterkategorie selbst wird dabei entfernt. Der Kategoriename darf keine Kommas oder Semikolons enthalten!
+Mit dem Kontrollkästchen *Synchronisiere auch Termine ohne Kategorie* werden auch alle Termine/Aufgaben ohne Kategorie auf den Server synchronisiert.
+Mit dem Kontrollkästchen darunter können Sie den Filter stattdessen negieren und alle Termine/Aufgaben außer denen dieser Kategorie synchronisieren.
+Bei Kalendern können Sie außerdem die Farbe der Kategorie auswählen oder mit *Lade Farbe* die Kalenderfarbe vom Server abrufen und der ähnlichsten unterstützten Outlook-Kategoriefarbe zuordnen. Umgekehrt überträgt *Setze DAV Kalenderfarbe* die gewählte Kategoriefarbe auf den Kalender des Servers. Mit *Weise Kategorie Tastenkürzel zu* legen Sie ein Tastenkürzel für die Kategorie fest, um sie beim Erstellen von Terminen schneller zuweisen zu können.
 
-Die experimentelle Zuordnung der ersten Kategoriefarbe des Termins auf das entsprechende COLOR-Attribut des Ereignisses ist auch mit der Option *Zuordnen der Ereignisfarbe zur Kategorie* verfügbar. Beim Zuordnen einer FARBE vom Server zu Outlook wird die erste übereinstimmende Outlook-Kategorie mit dieser Farbe verwendet. Die Zuordnung kann jedoch manuell in der Konfigurationsdatei options.xml geändert werden. Zusammen mit DAVdroid für Android [https://davdroid.bitfire.at](https://davdroid.bitfire.at) können Sie einzelne Ereignisfarben von Android nach Outlook zuordnen, aber nicht alle Kalender-Apps unterstützen dies oder können sogar abstürzen. Siehe auch [https://davdroid.bitfire.at/faq/entry/setting-event-colors-crash](https://davdroid.bitfire.at/faq/entry/setting-event-colors-crash/).
+Mit der Option *Synchronisiere Terminfarbe auf Kategorie* lässt sich experimentell auch die Farbe der ersten Kategorie eines Termins dem passenden Attribut COLOR des Ereignisses zuordnen. Vom Server nach Outlook wird die erste Outlook-Kategorie mit der jeweiligen Farbe verwendet. Diese Zuordnung können Sie in der Konfigurationsdatei options.xml manuell ändern. Zusammen mit DAVdroid für Android [https://davdroid.bitfire.at](https://davdroid.bitfire.at) lassen sich so die Farben einzelner Ereignisse von Android nach Outlook übertragen. Nicht alle Kalender-Apps unterstützen das, manche können sogar abstürzen, siehe [https://davdroid.bitfire.at/faq/entry/setting-event-colors-crash/](https://davdroid.bitfire.at/faq/entry/setting-event-colors-crash/).
 
 ### Erinnerungen ###
 
-In der Konfiguration der Ereignis- und Aufgabenzuordnung können Sie festlegen, ob Sie Erinnerungen (alle/nicht/nur bevorstehende Ereignisse) zuordnen möchten. Wenn Sie folgende Fehlermeldung erhalten, wenn Sie versuchen, Erinnerungen in Outlook festzulegen
+In der Mapping-Konfiguration für Termine und Aufgaben legen Sie fest, ob alle, keine oder nur zukünftige Erinnerungen synchronisiert werden. Möglicherweise erhalten Sie beim Setzen von Erinnerungen in Outlook folgende Fehlermeldung:
 > Die Erinnerung wird nicht angezeigt, da sich das Element in einem Ordner befindet, der keine Erinnerungen unterstützt.
 
-Sie können versuchen, die Outlook-Optionen wie in [http://answers.microsoft.com/en-us/office/forum/office_2016-outlook/outlook-2016-calendar-reminders/8f40bcdd-e3fc-4f29-acaf-544f48d63992](http://answers.microsoft.com/en-us/office/forum/office_2016-outlook/outlook-2016-calendar-reminders/8f40bcdd-e3fc-4f29-acaf-544f48d63992) beschrieben zu ändern oder probieren Sie folgendes aus, das von #Todo18 berichtet wurde.
+Versuchen Sie dann, die Outlook-Optionen wie unter [http://answers.microsoft.com/en-us/office/forum/office_2016-outlook/outlook-2016-calendar-reminders/8f40bcdd-e3fc-4f29-acaf-544f48d63992](http://answers.microsoft.com/en-us/office/forum/office_2016-outlook/outlook-2016-calendar-reminders/8f40bcdd-e3fc-4f29-acaf-544f48d63992) beschrieben zu ändern, oder probieren Sie den folgenden Tipp von #Todo18:
 
-1. Erstellen Sie in Outlook über das Menü Datei, Info, Kontoeinstellungen einen neuen Speicherordner. Auf der Registerkarte Datendateien können Sie eine neue (.pst-)Datendatei hinzufügen. Nachdem die Datei hinzugefügt wurde, legen Sie sie als Standarddatei fest, und schließen Sie den Dialog.
-2. Gehen Sie zum Kalenderfenster, klicken Sie mit der rechten Maustaste auf den Kalender, der Probleme bereitet, und wählen Sie Kalender verschieben. Wählen Sie im Dialogfeld die Datendatei aus, die Sie im ersten Schritt erstellt haben, und bestätigen Sie die Auswahl. Vergessen Sie nicht, den Speicherordner in den CalDav Synchronizer-Einstellungen zu aktualisieren!
+1. Legen Sie in Outlook über Datei, Informationen, Kontoeinstellungen einen neuen Speicherordner an. Auf der Registerkarte "Datendateien" können Sie eine neue Datendatei (.pst) hinzufügen. Legen Sie sie anschließend als Standard fest und schließen Sie den Dialog.
+2. Wechseln Sie zum Kalender, klicken Sie mit der rechten Maustaste auf den Kalender, der Probleme macht, und wählen Sie "Kalender verschieben". Wählen Sie die im ersten Schritt erstellte Datendatei aus und bestätigen Sie. Vergessen Sie nicht, den Speicherordner auch in den Einstellungen von CalDav Synchronizer anzupassen!
 
-### Benutzerdefinierte Eigenschaftszuordnung ###
+### Benutzerdefinierte Eigenschaften ###
 
-Wenn Sie die Strukturansicht des Profils für Ereignisse und Aufgaben erweitern, können Sie die Zuordnung von benutzerdefinierten Eigenschaften konfigurieren.
+Wenn Sie ein Termin- oder Aufgabenprofil in der Baumansicht aufklappen, können Sie die Zuordnung benutzerdefinierter Eigenschaften konfigurieren.
 
-- *Ordnen Sie alle benutzerdefinierten Eigenschaften von Outlook den X-CALDAVSYNCHRONIZER-Attributen zu* Wenn diese Option aktiviert ist, werden alle benutzerdefinierten Outlook-Texteigenschaften des Termins/Tasks den DAV-Attributen mit dem Präfix X-CALDAVSYNCHRONIZER- und umgekehrt zugeordnet.
-- Sie können auch manuelle Zuordnungspaare aus benutzerdefinierten Outlook-Attributen und DAV-X-Attributen definieren. Dadurch wird die allgemeine Zuordnung aller benutzerdefinierten Outlook-Eigenschaften überschrieben, wenn beide aktiviert sind. Outlook-Eigenschaften, die nicht vorhanden sind, werden erstellt. DAV-Eigenschaften MÜSSEN mit X- beginnen. Nur benutzerdefinierte Outlook-Eigenschaften des Typs Text können zugeordnet werden.  
+- *Mappe alle benutzerdefinierten Outlook Eigenschaften auf X-CALDAVSYNCHRONIZER Attribute* Ordnet alle benutzerdefinierten Texteigenschaften des Termins/der Aufgabe in Outlook DAV-Attributen mit dem Präfix X-CALDAVSYNCHRONIZER- zu und umgekehrt.
+- Sie können auch einzelne benutzerdefinierte Outlook-Eigenschaften manuell bestimmten DAV-X-Attributen zuordnen. Ist beides aktiviert, haben die manuellen Zuordnungen Vorrang vor der allgemeinen. Fehlende Outlook-Eigenschaften werden angelegt. DAV-Attribute MÜSSEN mit X- beginnen. Es lassen sich nur benutzerdefinierte Outlook-Eigenschaften vom Typ Text zuordnen.
 
-### Verteilerliste ###
+### Verteilerlisten ###
 
-Wenn diese Option in der Kontaktzuordnungskonfiguration aktiviert ist, können Sie jetzt auch Outlook-Verteilerlisten mit Ihren Serverkontaktgruppen synchronisieren. Da verschiedene Server unterschiedliche Formate zum Speichern von Kontaktgruppen verwenden, können Sie das verwendete DAV-Kontaktgruppenformat auswählen. Derzeit wird das VLIST-Format für SOGo-Server, vCards mit KIND:Gruppe- und iCloud-Gruppen unterstützt. Aktivieren Sie keine dieser Optionen, wenn Ihr Server dies nicht unterstützt!
+Ist die Option in der Kontakt-Mapping-Konfiguration aktiviert, können Sie auch Outlook-Verteilerlisten mit den Kontaktgruppen Ihres Servers synchronisieren. Da Server Kontaktgruppen in unterschiedlichen Formaten speichern, können Sie das passende DAV-Format auswählen. Derzeit werden VLIST für SOGo-Server, vCards mit KIND:group und iCloud-Gruppen unterstützt. Aktivieren Sie keine dieser Optionen, wenn Ihr Server sie nicht unterstützt!
 
-Da Outlook-Verteilerlisten auch Listenmitglieder unterstützen, die nicht im Adressbuch enthalten sind, SOGo-VLISTs jedoch nicht, werden diese als benutzerdefinierte X-Attribute hinzugefügt. Mit dieser Problemumgehung werden diese Mitglieder nicht in SOGo angezeigt, gehen jedoch beim Synchronisieren mit Outlook nicht verloren.
+Outlook-Verteilerlisten können auch Mitglieder enthalten, die nicht im Adressbuch stehen, SOGo-VLISTs dagegen nicht. Solche Mitglieder speichern wir als eigene X-Attribute. Sie werden dann zwar in SOGo nicht angezeigt, gehen beim Zurücksynchronisieren nach Outlook aber nicht verloren.
 
-Da vCard in Version 3.0 keine Kontaktgruppen unterstützt, verwenden wir X-ADDRESSBOOK-SERVER-Attribute für KIND und MEMBER für Kontaktgruppen und ordnen das Mitglied CN und EMAIL für vCards mit KIND:Gruppe oder die Member-UID für die icloud-Gruppen zu.
+Da vCard in Version 3.0 keine Kontaktgruppen unterstützt, verwenden wir für KIND und MEMBER die Attribute X-ADDRESSBOOK-SERVER. Das Format *vCard mit KIND:group* überträgt CN und EMAIL der Mitglieder. Das Format *iCloud Kontaktgruppen* überträgt die UID des Mitglieds, falls vorhanden, und bei externen Mitgliedern, die nicht im Adressbuch stehen, ebenfalls CN und EMAIL.
 
 ### Einstellungen für Google Kalender/Adressbücher/Aufgaben ###
 
-Für Google können Sie das neue Google-Typenprofil verwenden, das die Einrichtung vereinfacht. Sie müssen nur die E-Mail-Adresse Ihres Google-Kontos eingeben. Beim Testen der Einstellungen werden Sie zu Ihrem Browser umgeleitet, um das Kennwort Ihres Google-Kontos einzugeben und über das sichere OAuth-Protokoll Zugriffsrechte für Ihren Google Kalender, Kontakte und Aufgaben für OutlookCalDavSynchronizer zu erteilen. Nach dieser automatischen Suche wird versucht, verfügbare Kalender-, Adressbuch- und Aufgabenressourcen zu finden. 
+Für Google gibt es einen eigenen Profiltyp, der die Einrichtung vereinfacht. Sie müssen nur die E-Mail-Adresse Ihres Google-Kontos eingeben. Beim Testen der Einstellungen öffnet sich Ihr Browser. Dort geben Sie das Passwort Ihres Google-Kontos ein und erlauben OutlookCalDavSynchronizer über das sichere OAuth-Protokoll den Zugriff auf Ihre Kalender, Kontakte und Aufgaben. Danach sucht die automatische Erkennung nach verfügbaren Kalendern, Adressbüchern und Aufgabenlisten.
 
-Sie können steuern, welche Kalender über CalDAV verfügbar sind und in den Kalendereinstellungen automatisch erkannt werden, siehe [https://calendar.google.com/calendar/syncselect](https://calendar.google.com/calendar/syncselect)
+Welche Kalender über CalDAV verfügbar sind und bei der automatischen Erkennung angezeigt werden, legen Sie in Ihren Kalendereinstellungen fest, siehe [https://calendar.google.com/calendar/syncselect](https://calendar.google.com/calendar/syncselect).
 
-Aktivieren Sie für Kontakte das Kontrollkästchen **Google native API verwenden**. Dies verbessert die Leistung und andere Zuordnungsprobleme, da die Google Contacts-API mehr Funktionen als die generische CardDAV-API unterstützt. Im Vergleich zu CardDAV wird Folgendes hinzugefügt:
+#### Bekanntes Problem: Bitte für Kontakte CardDAV statt der nativen Google-API verwenden ####
 
-- Unterstützung für Google-Kontaktgruppen, die mit Outlook-Kategorien synchronisiert werden.
-- Mapping für Jubiläum, Verwandte (Ehepartner, Kind usw.) und IMs für Google-Kontakte hinzugefügt (Beitrag von Florian Saller, vielen Dank!).
+Beim Wechsel zwischen nativer API und CardDAV wird der Sync-Cache gelöscht und beim nächsten Synchronisationslauf eine vollständige Erstsynchronisation durchgeführt.
 
-Beim Umschalten zwischen der nativen API und CardDAV wird der Synchronisierungscache gelöscht und beim nächsten Synchronisierungslauf wird eine vollständige anfängliche Synchronisierung durchgeführt.
+Bei Aufgaben können Sie die Aufgabenliste auswählen, die Sie mit einem Outlook-Aufgabenordner synchronisieren möchten. Die ID der Liste wird unter "Erkannte URL" angezeigt. Mit der Schaltfläche "Editiere URL" können Sie die URL auch manuell ändern, z. B. wenn Sie einen freigegebenen Google-Kalender eines anderen Kontos synchronisieren möchten.
 
-Für Aufgaben können Sie die Jobliste auswählen, die Sie mit einem Outlook-Aufgabenordner synchronisieren möchten. Die ID der Aufgabenliste wird in der erkannten URL angezeigt. Mit der Schaltfläche "Url bearbeiten" können Sie die Url noch manuell ändern, z. Wenn Sie einen freigegebenen Google-Kalender mit einem anderen Konto synchronisieren möchten.
-
-Wenn Sie bei unzureichendem Zugriff einen Fehler erhalten, müssen Sie das Token aktualisieren, indem Sie das vorherige Token in `C:\Users\<your Username>\AppData\Roaming\Google.Apis.Auth` löschen.
+Wenn Sie eine Fehlermeldung wegen unzureichender Zugriffsrechte erhalten, müssen Sie das Token erneuern. Löschen Sie dazu das bisherige Token unter
+`C:\Users\<Ihr Benutzername>\AppData\Roaming\Google.Apis.Auth`
 
 ### GMX-Kalendereinstellungen ###
 
-Für GMX-Kalender verwenden Sie den GMX-Kalender-Kontotyp, der die automatische Ermittlungs-DAV-URL `https://caldav.gmx.net` festlegt. Da GMX das Erstellen von Ereignissen mit den Windows-Zeitzonen-IDs nicht zulässt, ist für das GMX-Konto das Kontrollkästchen `Ereignisse auf Server mit heruntergeladenen IANA-Zeitzonen erstellen` in Zuordnungskonfiguration standardmäßig aktiviert, um Fehler beim Erstellen von Ereignissen und beim Synchronisieren von Outlook nach GMX zu vermeiden.
+Verwenden Sie für den GMX-Kalender den Profiltyp für GMX. Er trägt die DAV-URL `https://caldav.gmx.net` für die automatische Erkennung ein.
+GMX erlaubt keine Ereignisse mit Windows-Zeitzonen-IDs. Deshalb ist bei diesem Profiltyp in der Mapping-Konfiguration das Kontrollkästchen `Erstelle Termine am Server mit der aktuell heruntergeladenen IANA Zeitzonendefinition` standardmäßig aktiviert. Das verhindert Fehler beim Erstellen von Ereignissen und beim Synchronisieren von Outlook zu GMX.
 
 Verwenden Sie für das GMX-Adressbuch die DAV-URL `https://carddav.gmx.net`
 
 ### Synology-NAS-Einstellungen ###
 
-Bei den Testeinstellungen für Ihr Synology NAS-Profil können Sie die Warnung ignorieren "Die angegebene URL unterstützt keine Kalenderabfragen. Einige Funktionen wie der Zeitbereichsfilter funktionieren möglicherweise nicht!".Ein Benutzer meldete jedoch, dass die Einstellung "Verzeichnis durchsuchen deaktivieren" **für den Kalenderordner nicht aktiviert werden darf**, damit der Kalenderordner ordnungsgemäß synchronisiert werden kann.
+Wenn Sie die Einstellungen für Ihr Synology-NAS-Profil testen, können Sie die Warnung "Die ausgewählte URL unterstützt nicht alle CalDav Kalenderabfragen. Einige Features wie z.B. Zeitfilter funktionieren eventuell nicht!" ignorieren.
+Ein Benutzer hat allerdings berichtet, dass die Einstellung "Verzeichnis durchsuchen deaktivieren" für den Kalenderordner **nicht** aktiviert sein darf, damit die Synchronisation richtig funktioniert.
 
-Für Synology NAS mit SSL-Support nutzen Sie Port 5006 und die folgenden Einstellungen auf ihrem NAS:
-In Synology DSM Navigieren Sie zu Systemsteuerung > Terminal & SNMP
-Wählen Sie SSH aktivieren
-Gehen Sie zu Erweiterte Einstellungen und setzen Sie es auf Hoch.
-Nun wird es auf Port 5006 mit https funktionieren.
+Für Synology NAS mit SSL verwenden Sie Port 5006 und nehmen auf Ihrem NAS folgende Einstellungen vor:
+
+1. Öffnen Sie in Synology DSM die Systemsteuerung > Terminal & SNMP.
+2. Aktivieren Sie SSH.
+3. Öffnen Sie die erweiterten Einstellungen und wählen Sie "Hoch".
+
+Danach funktioniert die Verbindung über Port 5006 mit HTTPS.
 
 ### iCloud-Einstellungen ###
 
-Apple hat kürzlich (Juni 2017) seine Sicherheitsrichtlinie geändert. Sie müssen die Zwei-Faktor-Authentifizierung und ein app-spezifisches Kennwort für CalDavSynchronizer aktivieren, siehe [https://support.apple.com/en-us/HT204397](https://support.apple.com/en-us/HT204397).
+Apple hat im Juni 2017 seine Sicherheitsrichtlinien geändert. Sie müssen die Zwei-Faktor-Authentifizierung aktivieren und ein app-spezifisches Passwort für CalDavSynchronizer anlegen, siehe [https://support.apple.com/en-us/HT204397](https://support.apple.com/en-us/HT204397).
 
-Wählen Sie zum Synchronisieren von iCloud Calendar den vorkonfigurierten Profiltyp des iCloud Calendar aus, der die folgende CalDAV-URL verwendet
+Wählen Sie zum Synchronisieren des iCloud Kalenders den vorkonfigurierten Profiltyp für iCloud Kalender. Er verwendet die folgende CalDAV-URL:
 
     https://caldav.icloud.com
 
-Nur als Fallback, wenn die automatische Erkennung fehlschlägt, können Sie das folgende Verfahren verwenden.
-Um die richtige DAV-URL für iCloud zu finden, benötigen Sie einige Informationen von MacOS, mit dem Sie mit Ihrem Kalender verbunden sind.
+Nur falls die automatische Erkennung fehlschlägt, können Sie wie folgt vorgehen.
+Um die richtige DAV-URL für iCloud zu finden, benötigen Sie einige Angaben von einem Mac, auf dem Ihr Kalender eingerichtet ist.
 
-Mit Textedit öffnen: `~/Library/Calendars/*.caldav/Info.plist` 
-(Es befindet sich in der verborgenen Benutzerbibliothek)
+Öffnen Sie mit TextEdit: `~/Library/Calendars/*.caldav/Info.plist`
+(Die Datei liegt in der ausgeblendeten Benutzer-Library.)
 
-Überprüfen Sie den iCloud-Pfad: PrincipalURL 
+Suchen Sie den iCloud-Pfad unter PrincipalURL:
     `<string>https://p**-caldav.icloud.com/*********/principal/</string>`
 
-Prüfen Sie: DefaultCalendarPath 
+Suchen Sie den DefaultCalendarPath:
     `<string>/*********/calendars/********-****-****-****-************</string>`
 
-Dann erhalten Sie die DAV-URL des Kalenders:
+Daraus ergibt sich die DAV-URL des Kalenders:
     `https://p**-caldav.icloud.com/*********/calendars/********-****-****-****-************/`
 
-Wählen Sie zum Synchronisieren von iCloud-Kontakten den vorkonfigurierten Profiltyp für iCloud-Kontakte aus, der die folgende CardDAV-URL verwendet
+Wählen Sie zum Synchronisieren der iCloud Kontakte den vorkonfigurierten Profiltyp für iCloud Kontakte. Er verwendet die folgende CardDAV-URL:
 
     https://contacts.icloud.com
-und drücken Sie '*Testen oder entdecken Sie die Einstellungen*' für die automatische Erkennung. Die endgültige URL sollte folgendermaßen aussehen
-    
+
+Klicken Sie dann auf '*Teste oder suche Einstellungen*', um die automatische Erkennung zu starten. Die fertige URL sollte so aussehen:
+
     https://contacts.icloud.com:443/<YOUR UNIQUE Apple USER_ID>/carddavhome/card/
 
-Es gibt PHP-Dateien, die Ihre Apple-USER_ID ermitteln, siehe
+Wie Sie Ihre Apple USER_ID ermitteln, erfahren Sie hier:
 
-    https://icloud.niftyside.com/
+    https://community.jamf.com/t5/jamf-pro/what-is-the-current-apple-id-on-the-mac/m-p/229968
 
     https://github.com/muhlba91/icloud
 
 ### One.com-Einstellungen ###
 
-Der caldav-Server von one.com hat Probleme mit der Escape-Funktion. Wenn also Ihre Kalender-URL in etwa so aussieht
+Der CalDAV-Server von one.com hat Probleme mit maskierten Zeichen. Wenn Ihre Kalender-URL etwa so aussieht:
 
     https://caldav.one.com/calendars/users/USERNAME@DOMAIN.COM/calendar/
-Verwenden Sie die URL
+
+verwenden Sie stattdessen diese URL:
 
     https://caldav.one.com/calendars/users/USERNAME%40DOMAIN.COM/calendar/
 
-### Autodiscovery ###
+### Automatische Erkennung ###
 
-Wenn Sie ein IMAP-/POP3-Konto mit denselben Servereinstellungen (Benutzername, E-Mail-Adresse) verwenden, können Sie *IMAP-/ POP3-Kontoeinstellungen abrufen* aufrufen, um diese Einstellungen zu ermitteln. Die DAV-URL wird über die DNS-Suche von der E-Mail-Adresse des Kontos oder der IMAP-/ POP3-/SMTP-Server-URL ermittelt, falls dies fehlschlägt. Zusammen mit dem Kontrollkästchen *IMAP-/POP3-Kontokennwort verwenden* können Sie die Servereinstellungen von Ihrem vorhandenen Konto aus vollständig automatisch konfigurieren.
+Wenn Sie ein IMAP/POP3-Konto mit denselben Zugangsdaten (Benutzername, E-Mail-Adresse) verwenden, können Sie dessen Einstellungen mit *Lade IMAP/POP3 Account Einstellungen* übernehmen. Die DAV-URL wird per DNS-Abfrage anhand der E-Mail-Adresse des Kontos ermittelt oder, falls das fehlschlägt, anhand der URL des IMAP/POP3/SMTP-Servers. Ist zusätzlich *Verwende IMAP/POP3 Account Passwort* aktiviert, lassen sich die Servereinstellungen vollautomatisch aus Ihrem bestehenden Konto übernehmen.
 
-Anstatt die genaue Kalender-/Adressbuch-URL zu verwenden, können Sie die Serveradresse oder die URL des Prinzipals verwenden und die Schaltfläche "Einstellungen testen oder ermitteln" im Optionsdialogfeld verwenden, um zu versuchen, verfügbare Kalender und Adressbücher auf dem Server automatisch zu erkennen. 
+Statt der genauen Kalender- oder Adressbuch-URL können Sie auch die Serveradresse oder die Principal-URL eintragen. Klicken Sie dann im Optionsdialog auf 'Teste oder suche Einstellungen', um auf dem Server nach verfügbaren Kalendern und Adressbüchern zu suchen.
 
-Wenn der Server Kalender-Proxy-Unterstützung bietet (Calendar-Proxy-Read-For, Calendar-Proxy-Write-For), siehe [https://github.com/apple/ccs-calendarserver/blob/master/doc/Extensions/caldav-proxy.txt](https://github.com/apple/ccs-calendarserver/blob/master/doc/Extensions/caldav-proxy.txt), kann der freigegebene Kalender auch entdeckt werden. Sie können dann im neuen Fenster einen der gefundenen Kalender oder Adressbücher auswählen.
+Unterstützt der Server Calendar-Proxy (calendar-proxy-read-for, calendar-proxy-write-for), siehe [https://github.com/apple/ccs-calendarserver/blob/master/doc/Extensions/caldav-proxy.txt](https://github.com/apple/ccs-calendarserver/blob/master/doc/Extensions/caldav-proxy.txt), werden auch freigegebene Kalender gefunden. Im neuen Fenster können Sie dann einen der gefundenen Kalender oder eines der Adressbücher auswählen.
 
-Wenn Ihr Server über Weiterleitungen für bekannte URLs verfügt (`./well-known/caldav/` und `./well-known/carddav/`), müssen Sie nur den Servernamen eingeben (ohne Pfad). Wenn Ihre Domäne DNS SRV- und/oder TXT-Suchvorgänge konfiguriert hat, können Sie die DAV-URL auch leer lassen und anhand der eingegebenen E-Mail-Adresse oder des Benutzernamens über DNS-Suchvorgänge ermitteln. Beispiel:
+Hat Ihr Server Weiterleitungen für Well-known-URLs (`./well-known/caldav/` und `./well-known/carddav/`), genügt der Servername ohne Pfad. Sind für Ihre Domain DNS-Einträge vom Typ SRV und/oder TXT eingerichtet, können Sie die DAV-URL auch leer lassen. Sie wird dann per DNS-Abfrage anhand der E-Mail-Adresse oder des Benutzernamens ermittelt, zum Beispiel:
 
     _carddavs._tcp 86400 IN SRV 10 20 443 dav.example.org.
     _caldavs._tcp 86400 IN SRV 10 20 443 dav.example.org.
 
 ### Proxy-Einstellungen ###
-Sie können jetzt manuelle Proxy-Einstellungen im Dialogfeld *Netzwerk- und Proxy-Optionen* in jedem Profil festlegen. Um die Standard-Proxy-Einstellungen von Windows Internet Explorer zu überschreiben, können Sie auch Einstellungen in der App-Konfigurationsdatei angeben. Weitere Informationen finden Sie unter Konfigurationsoptionen.
-Weitere Informationen finden Sie unter [https://msdn.microsoft.com/en-us/library/sa91de1e%28v=vs.110%29.aspx](https://msdn.microsoft.com/en-us/library/sa91de1e%28v=vs.110%29.aspx)
+Manuelle Proxy-Einstellungen können Sie in jedem Profil unter *Netzwerk- und Proxy-Optionen* festlegen. Um die Standard-Proxy-Einstellungen des Windows Internet Explorers zu überschreiben, können Sie auch die Konfigurationsdatei der Anwendung anpassen, siehe "Fehlersuche und weitere Konfigurationsoptionen" unten.
+Weitere Informationen finden Sie unter [https://msdn.microsoft.com/en-us/library/sa91de1e%28v=vs.110%29.aspx](https://msdn.microsoft.com/en-us/library/sa91de1e%28v=vs.110%29.aspx).
 
 ### Allgemeine Optionen und SSL-Einstellungen ###
-Im Dialogfeld "Allgemeine Optionen" können Sie Einstellungen ändern, die für alle Synchronisationsprofile verwendet werden.
+Im Dialog "Allgemeine Optionen" ändern Sie Einstellungen, die für alle Synchronisationsprofile gelten.
 
 - *Allgemeine Einstellungen*
-	- **Automatisch nach neueren Versionen suchen** Auf false setzen, um die Suche nach Updates zu deaktivieren.
-	- **Überprüfen Sie die Internetverbindung vor dem Synchronisierungslauf** Prüft, ob eine Schnittstelle aktiv ist, und probiert zuerst die DNS-Abfrage an dns.msftncsi.com. Wenn dies fehlschlägt, versuchen Sie, vor jedem Synchronisierungslauf http://www.msftncsi.com/ncsi.txt mit dem konfigurierten Proxy herunterzuladen, um Fehlerberichte zu vermeiden, wenn das Netzwerk beispielsweise nach dem Ruhezustand nicht verfügbar ist. Deaktivieren Sie diese Option, wenn Sie sich in einem lokalen Netzwerk befinden, in dem DNS und diese URL blockiert sind.
-	- **Fügen Sie benutzerdefinierte Nachrichtenklassen in den Outlook-Filter ein** Diese Option ist standardmäßig deaktiviert, wenn Sie über benutzerdefinierte Formulare mit anderen Nachrichtenklassen als dem Standard-IPM.Appointment/Contact/Task verfügen. Für eine bessere Leistung sollte der Windows-Suchdienst nicht deaktiviert werden, wenn diese Option aktiviert ist.
-	- **Verwenden Sie schnelle Abfragen für Outlook-Ordner** Standardmäßig aktiviert, es werden beim Zugriff auf Outlook-Ordner schnelle GetTable-Abfragen verwendet. Deaktivieren Sie nur, wenn Sie Fehler in GetVersions erhalten. Wenn diese Option deaktiviert ist, muss jedes Element angefordert werden, was zu einer Leistungsverschlechterung führt!
-	- **Synchronisation nach Outlook Senden/Empfangen und beim Start auslösen** Wenn diese Option aktiviert ist, wird eine manuelle Synchronisierung ausgelöst, nachdem das Senden/Empfangen von Outlook und der Start von Outlook abgeschlossen sind.
-	- **Speichern Sie die Daten im Roaming-Ordner** Setzen Sie den Wert auf true, wenn Sie Status- und Profildaten im Verzeichnis AppData\Roaming\ für servergespeicherte Profile in einer AD-Domäne speichern müssen. Beim Ändern dieser Option ist ein Neustart von Outlook erforderlich.
+	- **Automatische Überprüfung auf neue Versionen** Deaktivieren Sie diese Option, wenn nicht nach Updates gesucht werden soll.
+	- **Überprüfe Internetverbindung vor einem Synchronisationslauf** Prüft vor jedem Synchronisationslauf, ob eine Netzwerkschnittstelle aktiv ist, und versucht zuerst eine DNS-Abfrage von dns.msftncsi.com. Schlägt sie fehl, wird versucht, http://www.msftncsi.com/ncsi.txt über den konfigurierten Proxy herunterzuladen. Das vermeidet Fehlerreports, wenn das Netzwerk z. B. nach dem Ruhezustand noch nicht verfügbar ist. Deaktivieren Sie die Option in lokalen Netzwerken, in denen DNS und diese URL blockiert sind.
+	- **Inkludiere benutzerdefinierte Nachrichtenklassen in Filter** Standardmäßig deaktiviert. Aktivieren Sie die Option nur, wenn Sie eigene Formulare mit anderen Nachrichtenklassen als den Standardklassen IPM.Appointment/Contact/Task verwenden. Für eine bessere Leistung sollte der Windows-Suchdienst dann nicht deaktiviert sein.
+	- **Verwende schnelle Abfragen für Outlook Ordner** Standardmäßig aktiviert. Beim Zugriff auf Outlook-Ordner werden schnelle GetTable-Abfragen verwendet. Deaktivieren Sie die Option nur, wenn in GetVersions Fehler auftreten. Dann muss jedes Element einzeln abgefragt werden, was deutlich langsamer ist!
+	- **Synchronisiere nach Outlook Start und nach Senden/Empfangen** Startet eine Synchronisation, sobald Outlook gestartet wurde oder das Senden/Empfangen abgeschlossen ist.
+	- **Speichere Daten im Roaming Profilordner** Aktivieren Sie diese Option, wenn Status- und Profildaten im Verzeichnis AppData\Roaming\ liegen sollen, z. B. bei servergespeicherten Profilen in einer AD-Domäne. Eine Änderung erfordert einen Neustart von Outlook.
 - *UI-Einstellungen*
-	- **Erweiterte Einstellungen als Standard anzeigen** Zeigt die erweiterten Einstellungen standardmäßig in Synchronisationsprofilen an, sofern aktiviert.
-	- **Erweitern Sie alle Knoten in Synchronisationsprofilen** Diese Option ist standardmäßig aktiviert und erweitert alle Knoten in den Synchronisationsprofilen, um die Unteroptionen für die Netzwerkeinstellungen und die Mapping-Konfiguration anzuzeigen.
-	- **Taskleistensymbol aktivieren** Standardmäßig aktiviert, Sie können das Taskleistensymbol in der Windows-Taskleiste deaktivieren, wenn Sie es nicht benötigen.
-	- **Sync-Fortschrittsbalken anzeigen** und **Schwellenwert für die Sync-Fortschrittsleiste (Elemente)** Standardmäßig aktiviert, zeigen Sie eine Fortschrittsleiste an, wenn während eines Synchronisierungslaufs mehr als der Schwellenwert von Elementen geladen werden muss. Wenn diese Option deaktiviert ist, wird keine Fortschrittsleiste angezeigt. Beachten Sie jedoch, dass Outlook bei größeren Änderungen einfrieren kann, da einige Vorgänge im Outlook-Hauptthread ausgeführt werden müssen.
-	- **Sprache** Wählen Sie die Sprache der Benutzeroberfläche. Beim Ändern dieser Option ist ein Neustart von Outlook erforderlich.
-- *Server-Einstellungen*
-	- **Akzeptieren Sie ungültige Zeichen in der Serverantwort** Wenn aktiviert, sind ungültige Zeichen in XML-Serverantworten zulässig. Ein typisches ungültiges Zeichen, das von einigen Servern gesendet wird, ist der Formfeed (0x0C).
-	- **Aktivieren Sie useUnsafeHeaderParsing** Aktivieren Sie diese Option, wenn der Server ungültige http-Header sendet. Weitere Informationen finden Sie unter Häufige Netzwerkfehler. Wird beispielsweise für Yahoo- und cPanel-Horde-Server benötigt. Die allgemeine Option überschreibt die Einstellung in der Datei app.config.
-	- **CalDav-Verbindungszeitlimit (secs)** Bei langsamen Serververbindungen können Sie den Timeout-Wert erhöhen (Standardeinstellung 90 Sekunden).
+	- **Zeige erweiterte Einstellungen standardmäßig an** Blendet die erweiterten Einstellungen in den Synchronisationsprofilen standardmäßig ein.
+	- **Alle Knoten in den Synchronisationsprofilen aufklappen** Standardmäßig aktiviert. Klappt alle Knoten auf, sodass die Unterpunkte für Netzwerkeinstellungen und Mapping-Konfiguration sichtbar sind.
+	- **Aktiviere Icon in Taskleiste** Standardmäßig aktiviert. Deaktivieren Sie die Option, wenn Sie das Symbol in der Windows-Taskleiste nicht benötigen.
+	- **Zeige Fortschrittsbalken der Synchronisation** und **Sync Fortschrittsbalken Schwellwert (Elemente)** Standardmäßig aktiviert. Zeigt einen Fortschrittsbalken an, wenn bei einem Synchronisationslauf mehr Elemente geladen werden müssen, als der Schwellwert angibt. Ohne Fortschrittsbalken kann es bei größeren Änderungen so wirken, als wäre Outlook eingefroren, da einige Vorgänge im Hauptthread von Outlook laufen müssen.
+	- **Sprache** Legt die Sprache der Benutzeroberfläche fest. Eine Änderung erfordert einen Neustart von Outlook.
+- *Servereinstellungen*
+	- **Akzeptiere ungültige Zeichen in Serverantwort** Lässt ungültige Zeichen in XML-Antworten des Servers zu. Ein typisches Beispiel, das manche Server senden, ist der Seitenvorschub (Form Feed, 0x0C).
+	- **Aktiviere useUnsafeHeaderParsing** Aktivieren Sie diese Option, wenn der Server ungültige HTTP-Header sendet, siehe "Häufige Netzwerkfehler". Das ist z. B. bei Yahoo und cPanel Horde nötig. Die Option hat Vorrang vor der Einstellung in der Datei app.config.
+	- **DAV Verbindungstimeout (Sekunden)** Bei langsamen Verbindungen zum Server können Sie den Timeout erhöhen (Standard: 90 Sekunden).
 - *SSL/TLS-Einstellungen*
-	- Wenn Sie Probleme mit SSL-/TLS und selbstsignierten Zertifikaten haben, können Sie die folgenden Einstellungen auf eigene Gefahr ändern. Die empfohlene Methode wäre, das selbst signierte Zertifikat den vertrauenswürdigen Stammzertifizierungsstellen des lokalen Computers hinzuzufügen. Sie können das Zertifikat importieren, indem Sie die MMC als Administrator ausführen.
-	- **Zertifikatsüberprüfung deaktivieren** Setzen Sie diese Option auf "true", um die Validierung von SSL-/ ´TLS-Zertifikaten zu deaktivieren. Große Sicherheitsrisiken. Vorsicht!
-	- **Aktiviere Client-Zertifikate** Wenn aktiviert, werden die verfügbaren Clientzertifikate aus dem Windows-Benutzerzertifikatspeicher automatisch bereitgestellt.
-	- **Aktiviere Tls12** Auf false setzen, um TLS12 zu deaktivieren, nicht empfohlen .
-	- **Aktiviere Ssl3** Setzen Sie diese Option auf true, um veraltetes SSLv3 zu aktivieren, ein großes Sicherheitsrisiko, mit Vorsicht verwenden!
-- *Synchronisationsberichte*
-	- Siehe **Berichte über Synchronisierungsläufe** unten. 
-- *Allgemeine Protokollierung*
-	- In der **Allgemeine Protokollierung**-Sektion können Sie die Protokolldatei anzeigen oder löschen und die Protokollebene festlegen. Mögliche Loglevel sind `INFO` und `DEBUG`.
+	- Wenn Sie Probleme mit SSL/TLS und selbstsignierten Zertifikaten haben, können Sie die folgenden Einstellungen auf eigene Gefahr ändern. Besser ist es, das selbstsignierte Zertifikat auf dem lokalen Computer den vertrauenswürdigen Stammzertifizierungsstellen hinzuzufügen. Importieren können Sie es, indem Sie die MMC als Administrator ausführen.
+	- **Deaktiviere Zertifikat Überprüfung** Schaltet die Prüfung von SSL/TLS-Zertifikaten ab. Großes Sicherheitsrisiko, nur mit Vorsicht verwenden!
+	- **Aktiviere Client Zertifikate** Stellt die verfügbaren Clientzertifikate aus dem Zertifikatspeicher des Windows-Benutzers automatisch bereit.
+	- **Aktiviere TLS12** Schaltet TLS 1.2 ein. Es zu deaktivieren, wird nicht empfohlen.
+	- **Aktiviere TLS13** Schaltet TLS 1.3 ein. Aktivieren Sie die Option für mehr Sicherheit, wenn der Server es unterstützt!
+	- **Aktiviere SSL3** Schaltet das veraltete SSLv3 ein. Großes Sicherheitsrisiko, nur mit Vorsicht verwenden!
+- *Synchronisationsreports*
+	- Siehe **Reports der Synchronisationsläufe** unten.
+- *Generelles Logging*
+	- Im Bereich **Generelles Logging** können Sie die Protokolldatei anzeigen oder löschen und den Log-Level festlegen. Möglich sind `INFO` und `DEBUG`.
 
-### Profil-Import/Export ###
+### Profile importieren und exportieren ###
 
-In der Symbolleiste der Synchronisationsprofile können Sie alle Profile in eine Datei exportieren und Profile aus einer zuvor exportierten Datei importieren. Beim Exportieren können Sie einen Dateinamen auswählen, die Erweiterung ist *.cdsp und alle Optionen werden im XML-Format in dieser Datei gespeichert. Beim Importieren der Datei werden vorhandene Profile mit den importierten zusammengeführt. Wenn der ausgewählte Outlook-Ordner für das Profil während des Imports nicht vorhanden ist, müssen Sie einen Ordner manuell auswählen, bevor Sie die Optionen speichern können. Diese Optionen werden nicht automatisch erstellt. Sie müssen auch wissen, dass gespeicherte Profilkennwörter auf anderen Konten oder Computern nicht funktionieren, da die Verschlüsselung vom aktuellen Benutzer abhängt. Sie können jedoch das Kontokennwort aus dem IMAP-/POP3-Konto verwenden, sofern verfügbar. Allgemeine Optionen werden nicht in dieser Datei gespeichert, sondern in der Registry unter `HKEY_CURRENT_USER\Software\CalDavSynchronizer`.
+Über die Symbolleiste der Synchronisationsprofile können Sie alle Profile in eine Datei exportieren und aus einer zuvor exportierten Datei importieren. Beim Export wählen Sie einen Dateinamen mit der Endung *.cdsp. Alle Optionen werden im XML-Format in dieser Datei gespeichert. Beim Import werden die vorhandenen Profile mit den importierten zusammengeführt. Gibt es den Outlook-Ordner eines Profils beim Import nicht, müssen Sie manuell einen Ordner auswählen, bevor Sie die Optionen speichern können. Ordner werden nicht automatisch angelegt.
+Beachten Sie außerdem, dass gespeicherte Passwörter mit anderen Benutzerkonten oder auf anderen Computern nicht funktionieren, da die Verschlüsselung vom aktuellen Benutzer abhängt. Sie können aber das Passwort des IMAP/POP3-Kontos verwenden, sofern vorhanden. Die allgemeinen Optionen werden nicht in dieser Datei gespeichert, sondern in der Registry unter `HKEY_CURRENT_USER\Software\CalDavSynchronizer`.
 
-### Berichte über Synchronisierungsläufe ###
+### Reports der Synchronisationsläufe ###
 
-Sie können auch Synchronisationsberichte für alle Profile konfigurieren. Dies kann über allgemeine Optionen konfiguriert werden:
+In den allgemeinen Optionen können Sie für alle Profile Synchronisationsreports einrichten:
 
-- **Log** Sie können wählen, ob Sie Berichte für erstellen möchten für *"Nur Synchronisierungsläufe mit Fehlern loggen"* or *"Nur Synchronisierungsläufe mit Fehlern oder Warnungen loggen"* or *"Alle Synchronisierungsläufe loggen"*.
-- **Zeige sofort** Konfiguriert, ob die Sync-Berichte sofort nach einem Sync-Lauf mit Fehlern, Warnungen oder Fehlern angezeigt werden sollen oder nicht.
-- **Berichte löschen, die älter als (Tage) sind** Löscht automatisch Berichte, die älter sind als die konfigurierten Tage.
-- **EntityNamen loggen** Aktivieren Sie diese Option, um die Zusammenfassung des Ereignisses oder der Aufgabe oder den Namen des Kontakts anzuzeigen, um die Entität im Synchronisierungsbericht zu identifizieren.
-- **Alle Entitäten protokollieren, auch ohne Warnungen oder Fehler** Aktivieren Sie diese Option, wenn ein vollständiger Bericht aller geänderten Entitäten benötigt wird.
+- **Logge** Legt fest, wofür Reports erstellt werden: *"Nur Synchronisationsläufe mit Fehler"*, *"Synchronisationsläufe mit Fehler und Warnungen"* oder *"Alle Synchronisationsläufe"*.
+- **Zeige Reports und Popup** Legt fest, ob Reports direkt nach einem Synchronisationslauf mit Fehlern, mit Warnungen oder Fehlern oder gar nicht angezeigt werden.
+- **Lösche Reports älter als (Tage)** Löscht Reports automatisch nach der angegebenen Anzahl von Tagen.
+- **Protokolliere Namen der Entitäten** Nimmt den Betreff des Ereignisses oder der Aufgabe bzw. den Namen des Kontakts in den Report auf, damit sich die Einträge leichter zuordnen lassen.
+- **Protokolliere alle Entitäten auch ohne Fehler oder Warnungen** Aktivieren Sie diese Option, wenn Sie einen vollständigen Report aller geänderten Entitäten benötigen.
 
-Sie können Berichte manuell mit der Schaltfläche **Berichte** in der CalDav Synchronizer-Multifunktionsleiste anzeigen. Dort können Sie aus verfügbaren Berichten (angezeigt als Profilname mit Zeitstempel des Synchronisierungslaufs) auswählen und Informationen zu synchronisierten Elementen sowie zu Warnungen oder Fehlern anzeigen. Sie können Berichte auch löschen oder über das Kontextmenü zu einer ZIP-Datei hinzufügen. Wenn der letzte Synchronisierungslauf zu Fehlern führte, wird ein Warnsymbol in der Multifunktionsleiste angezeigt oder das Berichtsfenster wird geöffnet, sofern dies in den allgemeinen Optionen konfiguriert ist.
+Mit der Schaltfläche **Reports** im Menüband von CalDav Synchronizer können Sie die Reports jederzeit öffnen. Wählen Sie dort einen Report aus (angezeigt werden Profilname und Zeitstempel des Synchronisationslaufs), um zu sehen, welche Elemente synchronisiert wurden und ob es Warnungen oder Fehler gab. Über das Kontextmenü können Sie Reports löschen oder in einer ZIP-Datei speichern. Gab es beim letzten Synchronisationslauf Fehler, erscheint im Menüband ein Warnsymbol, oder das Reports-Fenster öffnet sich, sofern das in den allgemeinen Optionen eingestellt ist.
 
-### Synchronisationsstatus und System TrayIcon mit Benachrichtigungen ###
+### Synchronisationsstatus und Taskleistensymbol mit Benachrichtigungen ###
 
-Mit der Schaltfläche **Status** in der CalDav Synchronizer-Multifunktionsleiste oder per Doppelklick über TrayIcon können Sie auf den Status der aktiven Synchronisationsprofile zugreifen, wobei der letzte Synchronisierungslauf in Minuten zuvor angezeigt wurde und der Status OK, Fehler oder Warnung angezeigt wird. Wenn Sie auf den Profilnamen klicken, gelangen Sie zu den entsprechenden Synchronisationsprofileinstellungen. Wenn Sie auf das Statussymbol klicken, können Sie den entsprechenden Synchronisierungsbericht öffnen. Wenn bei einem Synchronisierungslauf Fehler oder Warnungen angezeigt werden, erhalten Sie eine Benachrichtigung von CalDav Synchronizer TrayIcon.
+Mit der Schaltfläche **Status** im Menüband von CalDav Synchronizer oder per Doppelklick auf das Taskleistensymbol öffnen Sie die Statusübersicht der aktiven Synchronisationsprofile. Sie zeigt, vor wie vielen Minuten der letzte Synchronisationslauf stattfand und ob er mit OK, Fehler oder Warnung endete. Ein Klick auf den Profilnamen führt zu den Einstellungen des Profils, ein Klick auf das Statussymbol öffnet den zugehörigen Report. Treten bei einem Synchronisationslauf Fehler oder Warnungen auf, erhalten Sie eine Benachrichtigung über das Taskleistensymbol.
 
 ## Fehlerbehebung ##
 
