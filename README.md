@@ -121,6 +121,12 @@ Es wird empfohlen, auf das neueste .NET-Framework zu aktualisieren. Die minimal 
 
 ### Änderungsprotokoll ###
 
+#### 4.6.0 ####
+- Erschienen am 04.06.2025
+- Neue Features
+	- Update der NuGet-Pakete.
+	- Aruba-Profil hinzugefügt.
+
 #### 4.5.0 ####
 - Erschienen am 26.12.2024
 - Neue Features
