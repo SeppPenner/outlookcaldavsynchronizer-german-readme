@@ -125,6 +125,11 @@ Es wird empfohlen, auf das neueste .NET-Framework zu aktualisieren. Die minimal 
 
 ### Änderungsprotokoll ###
 
+#### 4.7.1 ####
+- Erschienen am 17.08.2026
+- Fehlerbehebungen
+	- Behebung leerer Adresszeichenketten in der Teilnehmerzuordnung, Github-Issue #478,#479, Sourceforge-Ticket 2181,2179.
+
 #### 4.7.0 ####
 - Erschienen am 10.08.2026
 - Security Fixes
