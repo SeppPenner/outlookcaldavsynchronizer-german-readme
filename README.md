@@ -395,470 +395,470 @@ Es wird empfohlen, auf das neueste .NET-Framework zu aktualisieren. Die minimal 
 #### 2.27.0 ####
 - Erschienen am 23.12.2017
 - Neue Features
-	- Kolab-Profil hinzugefügt, Dank an Achim Leitner.
-	- Verbessertes Standardverhalten von Schaltflächen.
-	- Zuordnung von Outlook OfficeLocation zum ExtendedAddress-Attribut hinzugefügt.
-	- Refactoring und Restrukturierung von Profiltypen.
+	- Kolab-Profil hinzugefügt. Danke an Achim Leitner.
+	- Standardverhalten von Schaltflächen verbessert.
+	- Zuordnung von Outlook OfficeLocation zum Attribut ExtendedAddress der Arbeitsadresse hinzugefügt.
+	- Profiltypen überarbeitet und neu strukturiert.
 - Fehlerbehebungen
-	- Entfernung des Escapings in vCardStandardReader, um Probleme mit einigen Servern zu vermeiden, die vCard NOTES falsch enkodieren, siehe Ticket #741.
-	- "Google Maps Organizer und Teilnehmer" ist nun standardmäßig für Google deaktiviert.
-	- Zwischenspeichern der Synchronisierungslaufergebnisse, damit ViewModelTransientProfileStatuses beim Öffnen nicht leer ist, siehe Issue 217.
-	- Die Behandlung der vCard-ORG-Eigenschaft für die Zuordnung von Organisation und Abteilung zu Outlook-Firmennamen und Abteilungseigenschaften wurde korrigiert.
-	- Ausnahme beim Rekonstruieren eines Hauptereignisses behoben, Ticket #777.
-	- Verbesserte Log-Protokollierung.
-	- Fehler in Integrationstests behoben.
+	- Im vCardStandardReader wird nun auch die Maskierung von Doppelpunkten aufgelöst, um Probleme mit Servern zu vermeiden, die vCard NOTES falsch kodieren, Ticket #741.
+	- "Synchronisiere Organisator und Teilnehmer" ist für Google nun standardmäßig deaktiviert.
+	- Ergebnisse der Synchronisationsläufe werden zwischengespeichert, damit TransientProfileStatusesViewModel beim Öffnen nicht leer ist, GitHub-Issue #217.
+	- Behandlung der vCard-Eigenschaft ORG bei der Zuordnung von Organisation und Abteilung zu den Outlook-Eigenschaften CompanyName und Department korrigiert.
+	- Ausnahme beim Rekonstruieren des Hauptereignisses behoben, Ticket #777.
+	- Protokollierung verbessert.
+	- Integrationstests korrigiert.
 
 #### 2.26.0 ####
 - Erschienen am 15.11.2017
 - Neue Features
-	- Neues Logo und Anwendungssymbol, Dank an Michael C. Krieter!
-	- Unterstützung für absolute Alarme und Alarme in Bezug auf das Ende hinzugefügt und Outlook-Erinnerungen zugeordnet, wenn der Alarm vor dem Beginn des Termins ist (andere werden in Outlook nicht unterstützt), Feature-Request 82.
+	- Neues Logo und Anwendungssymbol. Danke an Michael C. Krieter!
+	- Unterstützung für absolute Alarme und Alarme relativ zum Terminende hinzugefügt. Sie werden Outlook-Erinnerungen zugeordnet, sofern der Alarm vor dem Terminbeginn liegt (alles andere unterstützt Outlook nicht), Feature-Request 82.
 - Fehlerbehebungen
-	- Verbesserte Farb- und ShortcutKey-Zuordnung.
-	- Deaktivierung von IsCategoryFilterSticky standardmäßig auch für Ereignisse.
-	- Verbesserte Profiltrennung.
-	- Erstellt Outlook-Elemente mit dem Standard-ItemType des Ordners, wenn includeCustomMessageClasses aktiviert ist, Feature-Request 80.
-	- Fehler in Integrationstests behoben.
-	- Festlegen von PercentCompleted, nachdem der Taskstatus in TaskMapper festgelegt wurde, um zu verhindern, dass der Wert verloren geht, wenn der Status nicht in Bearbeitung ist.
-	
+	- Zuordnung von Farben und Tastenkürzeln verbessert.
+	- IsCategoryFilterSticky ist nun auch für Termine standardmäßig deaktiviert.
+	- Trennung der Profile verbessert.
+	- Outlook-Elemente werden mit dem Standard-ItemType des Ordners erstellt, wenn includeCustomMessageClasses aktiviert ist, Feature-Request 80.
+	- Integrationstests verbessert.
+	- PercentCompleted wird im TaskMapper erst nach dem Aufgabenstatus gesetzt, damit der Wert nicht verloren geht, wenn der Status nicht "In Bearbeitung" ist.
+
 #### 2.25.0 ####
 - Erschienen am 07.10.2017
 - Neue Features
-	- Optionale WebDAV-Auflistungssynchronisierung (RFC 6578) für Kalender- und Adressbuchauflistungen wurde hinzugefügt. Dies beschleunigt die Erkennung von Serveränderungen erheblich, schließt jedoch die Verwendung des Zeitbereichsfilters aus.
-	- EventColor-Category-Zuordnung verbessert. Vorhandene Kategorien werden verwendet, wenn die Farbe übereinstimmt.
+	- Optionalen WebDAV Collection Sync (RFC 6578) für Kalender und Adressbücher hinzugefügt. Er beschleunigt die Erkennung von Änderungen auf dem Server erheblich, lässt sich aber nicht mit dem Zeitfilter kombinieren.
+	- Zuordnung von Terminfarben zu Kategorien verbessert. Bestehende Kategorien werden verwendet, wenn die Farbe übereinstimmt.
 - Fehlerbehebungen
-	- Verwenden eines offiziellen Zertifikats für die Click-Once-Codesignierung.
-	- Verhindern von InvalidCastExceptions in QueryOutlookFolderByGetTableStrategy.
-	- Das Statusfenster nicht alive halten, wenn es nicht sichtbar ist.
-	- IsCategoryFilterSticky ist standardmäßig deaktiviert und fügt Warnungen hinzu, wenn der Kategoriefilter falsch verwendet wird.
-	- Kategorien nicht automatisch wechseln, wenn sich der Kategoriefilter ändert.
-	- Nicht nur COMExceptions abfangen, wenn auf Besprechungseinladungen geantwortet wird, Ticket #721.
+	- Für die ClickOnce-Codesignatur wird ein offizielles Zertifikat verwendet.
+	- InvalidCastExceptions in QueryOutlookFolderByGetTableStrategy werden verhindert.
+	- Das Statusfenster wird nicht mehr im Speicher gehalten, wenn es nicht sichtbar ist.
+	- IsCategoryFilterSticky standardmäßig deaktiviert und Warnungen bei falscher Verwendung des Kategoriefilters hinzugefügt.
+	- Beim Ändern des Kategoriefilters werden Kategorien nicht mehr automatisch umgestellt.
+	- Beim Beantworten von Besprechungseinladungen werden nicht nur COMExceptions abgefangen, Ticket #721.
 
 #### 2.24.0 ####
 - Erschienen am 12.09.2017
 - Neue Features
-	- Unterstützung für RFC7986-Farbbehandlung für Ereignisse hinzugefügt, Zuordnung der Farbe der Outlook-Kategorie zum Attribut COLOR, Feature-Request #76.
+	- Unterstützung für Farben pro Ereignis nach RFC 7986 hinzugefügt. Die Farbe der Outlook-Kategorie wird dem Attribut COLOR zugeordnet, Feature-Request 76.
 	- Profiltyp für mail.de hinzugefügt.
 	- Profiltyp für iCloud-Kontakte hinzugefügt.
-	- Unterstützung für das Zuordnen von Verteilerlisten zu iCloud-Kontaktgruppen wurde hinzugefügt.
-	- Anmeldeinformationen und Proxy aus dem Profil für Weblclient zum Herunterladen von Foto-URLs verwendet, Korrektur der Synchronisierung von Kontaktfotos für iCloud und andere, Feature-Request #71.
-	- Allgemeine Option hinzugefügt, um a) Alle Entitätensynchronisierungsberichte zu protokollieren und b) Entitätsnamen in Entitätssynchronisationsberichte aufzunehmen.
--  Fehlerbehebungen
-	-  ArgumentNullException in Nodatime-Zeitzonenumwandlungen vermeiden, Ticket #674, #677.
-	-  Ignorieren redundanter Entitäten in GetTransformedEntities.
-	-  Ungültiger DTSTART in VTIMEZONE behoben, Issue #210.
-	-  Einige Code-Bereinigung und Refactoring.
+	- Unterstützung für die Zuordnung von Verteilerlisten zu iCloud-Kontaktgruppen hinzugefügt.
+	- Beim Herunterladen von Fotos per URL werden Zugangsdaten und Proxy des Profils verwendet. Das korrigiert die Synchronisation von Kontaktfotos für iCloud und andere, Feature-Request 71.
+	- Allgemeine Optionen hinzugefügt, um a) die Reports aller Entitäten zu protokollieren und b) die Namen der Entitäten in die Reports aufzunehmen.
+- Fehlerbehebungen
+	- ArgumentNullException bei Zeitzonenumrechnungen mit NodaTime vermieden, Tickets #674 und #677.
+	- Redundante Entitäten in GetTransformedEntities werden ignoriert.
+	- Ungültiges DTSTART in VTIMEZONE korrigiert, GitHub-Issue #210.
+	- Code teilweise aufgeräumt und überarbeitet.
 
 #### 2.23.0 ####
 - Erschienen am 13.08.2017
 - Neue Features
-	- ProfileType für SmarterMail hinzugefügt.
-	- REV-Eigenschaft für Vcards aktualisiert, Issue #204.
-	- Aktualisierte NuGet-Pakete für Google API auf 1.28.0 und NodaTime auf 2.2.0.
+	- Profiltyp für SmarterMail hinzugefügt.
+	- Die Eigenschaft REV wird in vCards aktualisiert, GitHub-Issue #204.
+	- NuGet-Pakete für die Google-API auf 1.28.0 und NodaTime auf 2.2.0 aktualisiert.
 - Fehlerbehebungen
-	- Vermeiden von IndexOutOfRangeException beim Analysieren von IMAddress, Ticket #652.
+	- IndexOutOfRangeException beim Parsen von IMAddress vermieden, Ticket #652.
 
 #### 2.22.2 ####
 - Erschienen am 12.07.2017
 - Fehlerbehebungen
-	- Outlook-TimeZone-Ids case-insensitive gemacht, ArgumentException verhindert, Tickets #640, #649.
-	- Restliche Entitäten gelöscht, wenn die Erstellung in Outlook fehlschlägt.
-	- Vermeiden von InvalidOperationException in vCardStandardReader für unbekannte IM ServiceTypes, Ticket #645.
-	- Die chunked-Synchronisierung ist standardmäßig aktiviert.
-	
+	- Bei Outlook-Zeitzonen-IDs wird die Groß-/Kleinschreibung nicht mehr beachtet und eine ArgumentException verhindert, Tickets #640 und #649.
+	- Übrig gebliebene Entitäten werden gelöscht, wenn das Erstellen in Outlook fehlschlägt.
+	- InvalidOperationException im vCardStandardReader bei unbekannten IM-ServiceTypes vermieden, Ticket #645.
+	- Die Synchronisation in Blöcken ist nun standardmäßig aktiviert.
+
 #### 2.22.1 ####
 - Erschienen am 22.06.2017
 - Fehlerbehebungen
-	- InitialMatching für GoogleContacts und GoogleTasks behoben, wenn mehr neue OutlookItems als ChunkSize vorhanden sind. InvalidOperationException vermieden (Kann nicht auf ein gelöschtes Objekt zugreifen!), Ticket #632.
-	- Behoben: # 611CALDAV hängt Outlook, #613 CalDav blockiert Outlook, DoEvents-Aufruf in Synchronisierungsfortschrittsleiste entfernt.
+	- InitialMatching für GoogleContacts und GoogleTasks korrigiert, wenn es mehr neue OutlookItems als ChunkSize gibt, und InvalidOperationException vermieden (Cannot access a disposed object!), Ticket #632.
+	- Tickets #611 (CalDAV hängt Outlook auf) und #613 (CalDav blockiert Outlook) behoben. Dazu wurde der DoEvents-Aufruf im Fortschrittsbalken entfernt.
 
 #### 2.22.0 ####
 - Erschienen am 21.06.2017
 - Neue Features
-	- Kontaktzuordnungskonfiguration hinzugefügt, um das Standard-IM-Protokoll beim Schreiben von IM-Adressen (Ticket #543) zu wählen.
-	- Kontaktzuordnungskonfiguration hinzugefügt, um IM-Adressen als IMPP-Attribut anstelle von X-PROTOCOL zu schreiben, z. X-AIM, Ticket #543.
-	- SIP IMServiceType hinzugefügt und X-SIP in vCardStandardReader unterstützt.
+	- Option zur Kontaktzuordnung hinzugefügt, um das Standardprotokoll beim Schreiben von IM-Adressen auszuwählen, Ticket #543.
+	- Option zur Kontaktzuordnung hinzugefügt, um IM-Adressen als IMPP-Attribut statt als X-PROTOCOL (z. B. X-AIM) zu schreiben, Ticket #543.
+	- SIP als IMServiceType hinzugefügt und Unterstützung für X-SIP im vCardStandardReader ergänzt.
 	- Synchronisationsprofil für web.de hinzugefügt.
-	- Verbessertes EntityMatching für sehr große Kalender (> 5000 Einträge) durch Verwendung von EventServerEntityMatchData anstelle von iCalendar zum Abgleichen.
+	- EntityMatching für sehr große Kalender (mehr als 5000 Einträge) verbessert. Für den Abgleich wird EventServerEntityMatchData statt iCalendar verwendet.
 - Fehlerbehebungen
-	- Fehler bei der Google Oauth2-Authentifizierung "Zugriff verweigert" unter Windows7 / 8.1 ohne Administratorrechte behoben.
-	- Verbesserte Log-Protokollierung. 
+	- Fehler "Access denied" bei der Google-OAuth2-Authentifizierung unter Windows 7/8.1 ohne Administratorrechte behoben.
+	- Protokollierung verbessert.
 
 #### 2.21.0 ####
 - Erschienen am 30.05.2017
 - Neue Features
-	- NodaTime wurde auf Version 2 aktualisiert, um die Zeitzonenberechnungen zu verbessern.
-	- NuGet-Pakete für Google APIs aktualisiert.
+	- NodaTime auf Version 2 aktualisiert, um Zeitzonenberechnungen zu verbessern.
+	- NuGet-Pakete der Google-APIs aktualisiert.
 - Fehlerbehebungen
-	- Standardmäßig keine Chunk-Synchronisierung aktiviert.
+	- Die Synchronisation in Blöcken ist nicht mehr standardmäßig aktiviert.
 
 #### 2.20.0 ####
 - Erschienen am 29.05.2017
 - Neue Features
-	- Volle Unterstützung für Chunked-Synchronisation.
+	- Vollständige Unterstützung für die Synchronisation in Blöcken.
 - Fehlerbehebungen
-	- Vermeiden Sie eine NullReferenceException, wenn TYPE in der Eigenschaft X-SOCIALPROFILE in vCardStandardReader leer ist, Ticket #599.
-	- Mapping von Outlook EmailAddress1 konfigurierbar gemacht (wenn es HOME oder WORK zugeordnet werden soll), Ticket 193.
-	- Das Lesen des vcard KEY-Attributs wurde korrigiert, wenn das Encoding nicht explizit auf base64 festgelegt ist, Issue 195.
+	- NullReferenceException im vCardStandardReader vermieden, wenn TYPE in der Eigenschaft X-SOCIALPROFILE leer ist, Ticket #599.
+	- Zuordnung von Outlook EmailAddress1 konfigurierbar gemacht (HOME oder WORK), GitHub-Issue #193.
+	- Lesen des vCard-Attributs KEY korrigiert, wenn die Kodierung nicht explizit auf base64 gesetzt ist, GitHub-Issue #195.
 
 #### 2.19.2 ####
 - Erschienen am 13.05.2017
 - Fehlerbehebungen
-	- Berücksichtigung der Chunk-Größe auch für Google Contact API-Leseaufrufe, Ticket #586.
-	- Umstellung der Zuordnung von E-Mail-Adressen und Zuordnung von HOME zu email1 und WORK zu email2, um konsistenter zu sein, Ticket 193.
-	- Login-Hinweis für die Google-Autorisierung bereitgestellt.
+	- Die Blockgröße wird auch bei Lesezugriffen auf die Google Contacts API berücksichtigt, Ticket #586.
+	- Zuordnung der E-Mail-Adressen getauscht: HOME wird zu email1 und WORK zu email2. Das ist konsistenter, GitHub-Issue #193.
+	- Login-Hinweis (Login-Hint) für die Google-Autorisierung hinzugefügt.
 	- Größere Synchronisationsintervalle hinzugefügt, Feature-Request 70.
-	- Das Layout für die OK- und Abbrechen-Schaltfläche in GeneralOptionsForm wurde korrigiert.
-	- Verbesserte Integrationstests.
+	- Layout der Schaltflächen OK und Abbrechen in GeneralOptionsForm korrigiert.
+	- Integrationstests verbessert.
 
 #### 2.19.1 ####
 - Erschienen am 18.04.2017
 - Fehlerbehebungen
-	- Problem behoben, dass die Symbolleiste in Outlook 2007 nicht zugreifbar war, behoben. Ticket #570.
-	- Verbesserte Integrationstests.
+	- Fehlenden Zugriff auf die Symbolleiste in Outlook 2007 behoben, Ticket #570.
+	- Integrationstests verbessert.
 
 #### 2.19.0 ####
 - Erschienen am 16.04.2017
 - Neue Features
-	- Abbrechen und Verschieben der Synchronisierung, wenn der Server HTTP 429 meldet.
-	- Bricht die Synchronisierung bei netzwerkbezogenen Ausnahmen ab und betrachtet sie als Warnung, wenn sie die ersten 2 mal auftreten. Dies sollte helfen, Fehler beim Starten des Laptops nach dem Ruhezustand zu vermeiden oder wenn VPN noch nicht bereit ist. Issues #104, #181.
-	- Blockieret nicht den Outlook-Start mit der Komponenteninitialisierung. Vermeidet das Problem, dass Outlook das Add-In nach einem langsamen Start deaktiviert.
-	- Refactoring von Integrationstests.
+	- Die Synchronisation wird abgebrochen und verschoben, wenn der Server HTTP 429 meldet.
+	- Die Synchronisation wird bei netzwerkbedingten Ausnahmen abgebrochen. Die ersten beiden Male gelten diese nur als Warnung. Das sollte Fehler vermeiden, wenn ein Laptop aus dem Ruhezustand startet oder das VPN noch nicht bereit ist, GitHub-Issues #104 und #181.
+	- Die Initialisierung der Komponenten blockiert den Start von Outlook nicht mehr. Das sollte verhindern, dass Outlook das Add-in nach einem langsamen Start deaktiviert.
+	- Integrationstests überarbeitet.
 - Fehlerbehebungen
-	- Problem mit MapDistListMembers2To1 für Mitglieder behoben, die nicht aus dem Adressbuch aufgelöst wurden.
-	- Die Zuordnung der E-Mail-Adresse für Google Home-Adressen zu Outlook Email1Adresse, wurde behoben. Ticket 561.
-	
+	- MapDistListMembers2To1 für Mitglieder korrigiert, die nicht über das Adressbuch aufgelöst werden.
+	- Zuordnung zu Outlook Email1Address korrigiert, wenn ein Google-Kontakt nur eine private E-Mail-Adresse hat, Ticket #561.
+
 #### 2.18.0 ####
 - Erschienen am 26.03.2017
 - Neue Features
-	- Zuordnung von Verteilerlisten zu Kontaktgruppen mit KIND: group hinzugefügt.
+	- Zuordnung von Verteilerlisten zu Kontaktgruppen mit KIND:group hinzugefügt.
 	- Profiltyp für Easy Project / Easy Redmine mit speziellem Einrichtungsassistenten hinzugefügt.
-	- Profiltyp für Mailbox.org hinzugefügt.
+	- Profiltyp für mailbox.org hinzugefügt.
 	- Profilauswahl auf WPF umgestellt.
 - Fehlerbehebungen
-	- MessageBox mit Warnung vor vertraulichen Daten in der Protokolldatei hinzugefügt, bevor das Protokoll angezeigt wird.
-	- Konfigurationsoption für die Aufgabenzuordnung hinzugefügt, um Outlook-Start und Fälligkeitsdatum von Aufgaben als Floating ohne Zeitzoneninformationen zuzuordnen, um Probleme mit Aufgaben über Zeitzonen hinweg zu vermeiden, Ticket #530.
-	- NuGet-Pakete wurden aktualisiert.
+	- Vor dem Anzeigen der Protokolldatei erscheint nun ein Hinweis, dass sie vertrauliche Daten enthalten kann.
+	- Option zur Aufgabenzuordnung hinzugefügt, um Beginn und Fälligkeit von Outlook-Aufgaben ohne Zeitzoneninformation zuzuordnen. Das vermeidet Probleme mit Aufgaben über Zeitzonen hinweg, Ticket #530.
+	- NuGet-Pakete aktualisiert.
 
 #### 2.17.0 ####
 - Erschienen am 26.02.2017
 - Neue Features
-	- Eine allgemeine Option wurde hinzugefügt, um die Synchronisierungsfortschrittsleiste anzuzeigen / auszublenden und den Schwellenwert für die Anzeige konfigurierbar zu machen.
-	- App.config-Einstellung für SoftwareOnly WPF-Rendering hinzugefügt, um Probleme mit Grafikkartentreibern und Hardwarebeschleunigung zu vermeiden. Ticket #480.
+	- Allgemeine Option hinzugefügt, um den Fortschrittsbalken der Synchronisation ein- oder auszublenden und den Schwellwert für die Anzeige festzulegen.
+	- Einstellung für reines Software-Rendering in WPF (SoftwareOnly) in der App.config hinzugefügt, um Probleme mit Grafikkartentreibern und Hardwarebeschleunigung zu vermeiden, Ticket #480.
 - Fehlerbehebungen
-	- Vermeiden von System.Collections.Generic.KeyNotFoundException für die Google-Kontakt-API. Das Paging beim Abrufen von Google-Gruppen beachten. Ticket #511.
-	- Geführte Weiterleitung auch für 303 in WebDavClient, Ticket #516.
+	- System.Collections.Generic.KeyNotFoundException bei der Google Contacts API vermieden und Paging beim Abrufen von Google-Gruppen berücksichtigt, Ticket #511.
+	- WebDavClient folgt nun auch Weiterleitungen mit Statuscode 303, Ticket #516.
 
 #### 2.16.0 ####
 - Erschienen am 14.02.2017
 - Neue Features
-	- Es wurde eine Warnung hinzugefügt, wenn der Einweg-Synchronisationsmodus zum Löschen des vorhandenen nicht leeren Outlook-Ordners oder zur Replizierung eines leeren Ordners auf dem Server führen würde.
-	- Möglichkeit hinzugefügt, die Chunked-Ausführung auch für Google-Kontakte zu verwenden.
-	- Option zum Deaktivieren des Sticky-Kategoriefilters hinzugefügt.
-	- Zuordnung von ROLE zu Outlook Profession für Kontakte hinzugefügt. Kategoriefilter-Ticket #505.sticky.
+	- Warnung hinzugefügt, wenn der Einweg-Synchronisationsmodus dazu führen würde, dass ein nicht leerer Outlook-Ordner gelöscht oder ein leerer Ordner auf den Server repliziert wird.
+	- Die Ausführung in Blöcken ist nun auch für Google-Kontakte möglich.
+	- Option hinzugefügt, um das Beibehalten von Elementen zu deaktivieren, die nicht mehr zum Kategoriefilter passen (Sticky-Filter).
+	- Zuordnung von ROLE zum Outlook-Kontaktfeld Profession hinzugefügt, Ticket #505.
 - Fehlerbehebungen
-	- Besserer Umgang mit SOGo VLIST-Mitgliedern als Empfänger, damit der zugrunde liegende Kontakt verwendet wird.
-	- Nimmt an, dass ein HTTP-404 nur ein leeres Adressbuch bezeichnet , wenn die Adressbuchressource vorhanden ist.
+	- SOGo-VLIST-Mitglieder werden als Empfänger besser behandelt, sodass der zugrunde liegende Kontakt verwendet wird.
+	- HTTP 404 wird nur dann als leeres Adressbuch gewertet, wenn die Adressbuchressource existiert.
 
 #### 2.15.1 ####
 - Erschienen am 31.01.2017
 - Fehlerbehebungen
-	- Ausnahmebedingung in QueryAppointmentFolder wurde vermieden, wenn nicht auf GlobalAppointmentID zugegriffen werden kann oder null ist, Ticket #491.
-	- Die Fenstergröße des GeneralOptions-Fensters wurde vergrößert und die Bildlaufleiste hinzugefügt. Dadurch werden Probleme bei Geräten mit niedriger Auflösung vermieden.
+	- Ausnahme in QueryAppointmentFolder vermieden, wenn auf GlobalAppointmentID nicht zugegriffen werden kann oder der Wert null ist, Ticket #491.
+	- Das Fenster der allgemeinen Optionen lässt sich nun in der Größe ändern und hat eine Bildlaufleiste. Das vermeidet Probleme auf Geräten mit niedriger Auflösung.
 
 #### 2.15.0 ####
 - Erschienen am 29.01.2017
 - Neue Features
-	- Große Leistungsverbesserungen beim Zugriff auf Outlook-Ordnerdaten, wenn sich nichts geändert hat. Das Abrufen aller Elemente vermeiden. Eine allgemeine Option hinzugefügt, um die Ordnerabfrageoption zu konfigurieren.
-	- Viele Verbesserungen der Benutzeroberfläche, ein Link zum Anzeigen / Ausblenden erweiterter Einstellungen und allgemeine Option zum Festlegen der Standardeinstellungen wurde hinzugefügt.
-	- Allgemeine Optionen neu geordnet / gruppiert.
-	- Viele Verbesserungen des vCard-Readers, Unterstützung für verschiedene X-Eigenschaften für IMs, Ticket #463.
-	- Nicht erkannte Eigenschaften in vCard OtherProperties gespeichert.
+	- Zugriff auf Outlook-Ordnerdaten stark beschleunigt, wenn sich nichts geändert hat, da nicht mehr alle Elemente abgerufen werden. Die Art der Ordnerabfrage lässt sich über eine allgemeine Option einstellen.
+	- Viele Verbesserungen der Benutzeroberfläche, darunter ein Link zum Ein- und Ausblenden erweiterter Einstellungen und eine allgemeine Option für den Standardwert.
+	- Allgemeine Optionen neu sortiert und gruppiert.
+	- Viele Verbesserungen des vCard-Readers, Unterstützung für verschiedene X-Eigenschaften für IM-Adressen hinzugefügt, Ticket #463.
+	- Nicht erkannte Eigenschaften werden in vCard OtherProperties gespeichert.
 - Fehlerbehebungen
-	- Try/catch um DateTimeZoneNotFoundException, Ticket # 484.
-	- Das doppelte Hinzufügen der E-Mail-Adresse wurde vermieden.
-	- FormatException in vCardStandardReader abfangen und Warnungen von vcard-Deserialisierung protokollieren.
-	- Warnen, wenn RRULE COUNT=0 ist, und COM-Ausnahmen vermeiden, wenn ungültige Werte für RecurrencePattern Occurrences oder PatternEndDate festgelegt werden.
-	- Don't set RRULE COUNT if Occurrences is an invalid number.
-	- NullReferenceException vermieden, wenn eine SOGo-VLIST eine Mitgliedskarte ohne FN hat. Leere Mitglieder vermieden.
-	- Catchen einer möglichen COMException, wenn auf eine Besprechungseinladung geantwortet wird.
-	- Problemumgehung für das Lesen falsch codierter Vcard-PHOTO-Attribute aus globalen SOGo-Adressbüchern, die aus LDAP / AD-Avatar-Bildern zugeordnet werden.
-	
+	- DateTimeZoneNotFoundException wird abgefangen, Ticket #484.
+	- E-Mail-Adressen werden nicht mehr doppelt hinzugefügt.
+	- FormatException im vCardStandardReader wird abgefangen und Warnungen der vCard-Deserialisierung werden protokolliert.
+	- Bei RRULE COUNT=0 wird gewarnt. COM-Ausnahmen durch ungültige Werte für Occurrences oder PatternEndDate im RecurrencePattern werden vermieden.
+	- RRULE COUNT wird nicht gesetzt, wenn Occurrences eine ungültige Zahl ist.
+	- NullReferenceException vermieden, wenn eine SOGo-VLIST eine Mitgliedskarte ohne FN enthält. Leere Mitglieder werden ebenfalls vermieden.
+	- Mögliche COMException beim Beantworten einer Besprechungseinladung wird abgefangen.
+	- Workaround für falsch kodierte PHOTO-Attribute in vCards aus globalen SOGo-Adressbüchern, die aus LDAP-/AD-Avatarbildern stammen.
+
 #### 2.14.1 ####
 - Erschienen am 17.01.2017
 - Fehlerbehebungen
-	- Das Installationsprogramm wurde aktualisiert, um die Abhängigkeit von Thought.vCards zu beheben.
+	- Installationsprogramm aktualisiert, um die Abhängigkeit von Thought.vCards zu korrigieren.
 
 #### 2.14.0 ####
 - Erschienen am 16.01.2017
 - Neue Features
-	- Anfängliche Unterstützung für das Synchronisieren von Kontaktgruppen / Verteilerlisten (unterstützt nur das SOGos-eigene VLIST-Format).
-	- Eigene Version von Thought.vCards von [https://github.com/aluxnimm/Thought.vCards](https://github.com/aluxnimm/Thought.vCards) anstelle von NuGet-Paket verwenden und vCardImprovedWriter entfernt.
-	- VCardWriter verbessert und Unterstützung für verschiedene IM-Servicetypen hinzugefügt, Ticket #463.
-	- Unterstützung für ADR-Postfach und erweiterte Adresse hinzugefügt, Festure-Request 17.
+	- Erste Unterstützung für das Synchronisieren von Kontaktgruppen/Verteilerlisten (derzeit nur das SOGo-eigene VLIST-Format).
+	- Eigene Version von Thought.vCards von [https://github.com/aluxnimm/Thought.vCards](https://github.com/aluxnimm/Thought.vCards) anstelle des NuGet-Pakets eingebunden und vCardImprovedWriter entfernt.
+	- vCardWriter verbessert und Unterstützung für verschiedene IM-Diensttypen hinzugefügt, Ticket #463.
+	- Unterstützung für Postfach und erweiterte Adresse in ADR hinzugefügt, Feature-Request 17.
 - Fehlerbehebungen
-	- Entfaltete Zeilen vor der weiteren Verarbeitung in vCardStandardReader behebt Probleme mit langen Untereigenschaften wie X-ABCROP-RECTANGLE.
-	- Setzt die wiederkehrende Aufgabe DTSTART auf PatternStartDate, um zu vermeiden, dass DTSTART fehlt. Ticket 465.
-	- ProgressWindow auf Wpf umgestellt, um DPI-Probleme zu vermeiden.
+	- Umbrochene Zeilen werden im vCardStandardReader vor der Weiterverarbeitung zusammengeführt. Das behebt Probleme mit langen Untereigenschaften wie X-ABCROP-RECTANGLE.
+	- DTSTART wiederkehrender Aufgaben wird auf PatternStartDate gesetzt, damit es nicht fehlt, Ticket #465.
+	- ProgressWindow auf WPF umgestellt, um DPI-Probleme zu vermeiden.
 	- Projekt-URLs im Über-Dialog aktualisiert.
 
 #### 2.13.0 ####
 - Erschienen am 03.01.2017
 - Upgrade-Anweisungen
-	- Outlook und Google sowie einige andere CalDAV-Server berechnen die Schnittmenge mit dem Zeitbereich für wiederkehrende Ereignisse unterschiedlich, was zu doppelten oder gelöschten Ereignissen führen kann. Es wird daher empfohlen, einen Zeitbereich auszuwählen, der größer ist als das größte Intervall Ihrer wiederkehrenden Ereignisse (z. B. 1 Jahr für Geburtstage). Der Standard-Zeitbereich für neue Profile wird von 180 Tagen auf 365 Tage in der Zukunft geändert. Für vorhandene Synchronisierungsprofile müssen Sie sie manuell ändern, wenn sie betroffen sind!
+	- Outlook, Google und einige andere CalDAV-Server berechnen bei wiederkehrenden Ereignissen unterschiedlich, welche in den Zeitraum fallen. Das kann zu doppelten oder gelöschten Ereignissen führen. Wählen Sie daher einen Zeitraum, der größer ist als das größte Intervall Ihrer wiederkehrenden Ereignisse (z. B. 1 Jahr für Geburtstage). Der Standardzeitraum für neue Profile wurde von 180 auf 365 Tage in die Zukunft geändert. Bei bestehenden Profilen müssen Sie ihn bei Bedarf manuell anpassen!
 - Neue Features
-	- Zuordnungskonfigurationsoption hinzugefügt, um auch Termine / Aufgaben ohne Kategorie in den Kategorienfilter aufzunehmen.
+	- Option zur Zuordnung hinzugefügt, um auch Termine/Aufgaben ohne Kategorie in den Kategoriefilter einzubeziehen.
 - Fehlerbehebungen
-	- Set time-range default timespan to 365 days in the future and add tooltip and warning for time-range filter, ticket #450.
-	- Zeitzonenprobleme bei Google-Tasks behoben, Ticket #452.
-	- Kein X-ALT-DESC hinzufügen, wenn body leer ist.
+	- Standardzeitraum des Zeitfilters auf 365 Tage in die Zukunft gesetzt sowie Tooltip und Warnung für den Zeitfilter hinzugefügt, Ticket #450.
+	- Zeitzonenprobleme bei Google-Aufgaben behoben, Ticket #452.
+	- X-ALT-DESC wird nicht hinzugefügt, wenn der Beschreibungstext leer ist.
 
 #### 2.12.1 ####
 - Neue Features
-	- Aktualisieren von Google API NuGet-Paketen auf Version 1.20.0.
+	- NuGet-Pakete der Google-API auf Version 1.20.0 aktualisiert.
 - Fehlerbehebungen
-	- Verhindert NullReferenceExceptions, die durch nicht initialisierten ComponentContainer aufgrund von Ladefehlern verursacht werden.
-	- Verbesserte html <-> rtf-Zuordnung für Termine.
-	- Synchronisierung des Starts und des Fälligkeitsdatums der Aufgabe vom Server zu Outlook, Ticket #446.
-	- Absoluter Taskalarm hinzugefügt, wenn Start- und Fälligkeitsdatum nicht festgelegt sind, Ticket #445.
+	- NullReferenceExceptions verhindert, die nach Ladefehlern durch einen nicht initialisierten ComponentContainer entstehen.
+	- Umwandlung zwischen HTML und RTF für Terminbeschreibungen verbessert.
+	- Werden Beginn und Fälligkeit einer Aufgabe auf dem Server entfernt, wird das nun nach Outlook synchronisiert, Ticket #446.
+	- Absoluter Aufgabenalarm hinzugefügt, wenn Beginn und Fälligkeit nicht gesetzt sind, Ticket #445.
 
 #### 2.12.0 ####
 - Neue Features
-	- Allgemeine Option zum Aktivieren der TLS-Authentifizierung für Clientzertifikate hinzugefügt, Feature-Request 55.
-	- Zugeordnete Outlook-formatierte RTFBody-HTML-Beschreibung über das Attribut X-ALT-DESC.
+	- Allgemeine Option hinzugefügt, um die TLS-Authentifizierung mit Clientzertifikaten zu aktivieren, Feature-Request 55.
+	- Der formatierte RTFBody aus Outlook wird über das Attribut X-ALT-DESC der HTML-Beschreibung zugeordnet.
 - Fehlerbehebungen
-	- Verwenden von Kleinbuchstaben für mailto im Organisator und in den Teilnehmer-URLs, um Probleme mit einigen Clients zu vermeiden, Ticket #426.
+	- mailto wird in den URIs von Organisator und Teilnehmern kleingeschrieben, um Probleme mit einigen Clients zu vermeiden, Ticket #426.
 
 #### 2.11.0 ####
 - Neue Features
-	- Möglichkeit hinzugefügt, DAV-Serverkalender / -Adressbücher hinzuzufügen.
-	- Verbesserte Berechtigungsprüfung beim Verbindungstest.
-	- Zuordnung des SCHEDULE-STATUS zum Flag Outlook FINVITED, das anzeigt, ob die Einladungs-E-Mail gesendet wurde. Issue 162.
-	- PostBuildEvent wurde hinzugefügt, um Installationsdateien zu signieren, um eine Warnung wegen eines nicht vertrauenswürdigen Herstellers während der Installation zu vermeiden.
-	- Aktualisierung der Google API NuGet-Pakete auf Version 1.19.0.
+	- Kalender und Adressbücher können nun auf dem DAV-Server angelegt werden.
+	- Berechtigungsprüfung beim Verbindungstest verbessert.
+	- SCHEDULE-STATUS wird dem Outlook-Flag FINVITED zugeordnet, das anzeigt, ob die Einladung per E-Mail verschickt wurde, GitHub-Issue #162.
+	- PostBuildEvent zum Signieren der Installationsdateien hinzugefügt, um bei der Installation die Warnung vor einem nicht vertrauenswürdigen Herausgeber zu vermeiden.
+	- NuGet-Pakete der Google-API auf Version 1.19.0 aktualisiert.
 - Fehlerbehebungen
-	- Legen Sie User GlobalAppointmentID als Standard für SOGo-Profile fest, um doppelte Termine zu vermeiden, wenn Outlook Einladungen sendet.
-	- Die Zuordnung des vtodo-Status NEEDS-ACTION zu Outlook olTaskNotStarted wurde korrigiert. Ticket #418.
-	- Rückfall in die lokale Zeitzone, wenn FindSystemTimeZoneById eine Ausnahme auslöst, Ticket #421.
-	- Protokollierung für Alarme behoben und Warnung für mehrere Alarme aus dem Synchronisierungsbericht entfernt.
-	- Keine Einladungen von der Serveridentität löschen.
+	- UseGlobalAppointmentID ist nun Standard für SOGo-Profile, um doppelte Termine zu vermeiden, wenn Outlook Einladungen verschickt.
+	- Zuordnung des VTODO-Status NEEDS-ACTION zu Outlook olTaskNotStarted korrigiert, Ticket #418.
+	- Löst FindSystemTimeZoneById eine Ausnahme aus, wird die lokale Zeitzone verwendet, Ticket #421.
+	- Protokollierung für Alarme korrigiert und Warnung bei mehreren Alarmen aus dem Synchronisationsreport entfernt.
+	- Einladungen der Serveridentität werden nicht gelöscht.
 
 #### 2.10.0 ####
 - Neue Features
-	- Profiltyp für NextCloud hinzugefügt.
-	- Allgemeine Option zum Aktivieren von useUnsafeHeaderParsing hinzugefügt, die für Yahoo und cPanel Horde erforderlich ist.
-	- Verbessertes Autodiscovery.
+	- Profiltyp für Nextcloud hinzugefügt.
+	- Allgemeine Option zum Aktivieren von useUnsafeHeaderParsing hinzugefügt (für Yahoo und cPanel Horde erforderlich).
+	- Automatische Erkennung verbessert.
 - Fehlerbehebungen
-	- Das Installationsprogramm für die 64-Bit-Installation von Office für die AllUsers-Bereitstellung wurde korrigiert und der Registrierungsschlüssel wird in den richtigen HKLM-Speicherort kopiert. Ticket 410.
-	- Bildlaufleiste hinzugefügt, um die Inhaltskontrolle von Profilen zu synchronisieren. Issue 176.
-	- Die automatische Erkennung von iCloud CardDav wurde korrigiert. Ticket 414.
-	- Trigger-Synchronisierung auch beim Start von Outlook, wenn TriggerSyncAfterSendReceive in den allgemeinen Optionen aktiviert ist. Ticket 415.
-	- COMException abfangen, wenn Outlook-Element in Synchronisierungsberichten nicht gefunden wird.
+	- Installationsprogramm für 64-Bit-Versionen von Office bei der Bereitstellung für alle Benutzer korrigiert. Die Registrierungsschlüssel werden nun an die richtige Stelle in HKLM kopiert, Ticket #410.
+	- Bildlaufleiste zum Inhaltsbereich der Synchronisationsprofile hinzugefügt, GitHub-Issue #176.
+	- Automatische Erkennung für iCloud CardDAV korrigiert, Ticket #414.
+	- Die Synchronisation wird auch beim Start von Outlook ausgelöst, wenn TriggerSyncAfterSendReceive in den allgemeinen Optionen aktiviert ist, Ticket #415.
+	- COMException wird abgefangen, wenn ein Outlook-Element aus einem Synchronisationsreport nicht gefunden wird.
 
 #### 2.9.1 ####
 - Hotfix
-	- Das Erinnerungsmapping für gerade anstehende Erinnerungen wurde korrigiert. Regression wurde in 2.9.0 eingeführt. Ticket #406.
+	- Zuordnung von Erinnerungen bei der Einstellung "Nur zukünftige Erinnerungen" korrigiert (Regression aus 2.9.0), Ticket #406.
 - Neue Features
-	- CheckForNewVersions, StoreAppDatainRoamingFolder und IncludeCustomMessageClasses als app.config-Schlüssel hinzugefügt. Dies ist nützlich für die Bereitstellung von All Users, um die Standardeinstellungen zu ändern.
+	- CheckForNewVersions, StoreAppDatainRoamingFolder und IncludeCustomMessageClasses stehen nun auch als Schlüssel in der app.config zur Verfügung. So lassen sich bei einer Bereitstellung für alle Benutzer die Standardwerte ändern.
 - Fehlerbehebungen
-	- Verbesserte CustomPropertyMapping-Überprüfung und überprüft, ob Eigenschaften leer sind, um Nullreferenzausnahmen zu vermeiden.
-	- Aktualisierte Google Api-Nuget-Pakete.
+	- Validierung von CustomPropertyMapping verbessert. Leere Eigenschaften werden erkannt, um NullReferenceExceptions zu vermeiden.
+	- NuGet-Pakete der Google-API aktualisiert.
 
 #### 2.9.0 ####
 - Neue Features
-	- Profil Import / Export hinzugefügt.
-	- Installer wurde verbessert, Hersteller von DefaultLocation entfernt und InstallDir in der Registrierung für Updates gespeichert.
-	- Passive Installation für Updates verwendet.
-	- Symbolleistenschaltflächen hinzugefügt, um alle Knoten in Synchronisationsprofilen zu erweitern und zu reduzieren.
-	- Allgemeine Option hinzugefügt, um standardmäßig alle Knoten in Synchronisationsprofilen zu erweitern.	
+	- Import und Export von Profilen hinzugefügt.
+	- Installationsprogramm verbessert: Hersteller aus DefaultLocation entfernt und InstallDir wird für Updates in der Registry gespeichert.
+	- Updates werden passiv installiert.
+	- Schaltflächen zum Auf- und Einklappen aller Knoten in den Synchronisationsprofilen hinzugefügt.
+	- Allgemeine Option hinzugefügt, um alle Knoten in den Synchronisationsprofilen standardmäßig aufzuklappen.
 - Fehlerbehebungen
-	- COMException abgefangen, wenn auf SyncObjects nicht zugegriffen werden kann, Github-Issue 175.
-	- Das Installationsprogramm für die Bereitstellung aller Benutzer wurde korrigiert.
-	- Korrigierte Map nur anstehende Erinnerungen für wiederkehrende Termine, Ticket #398.
+	- COMException wird abgefangen, wenn auf SyncObjects nicht zugegriffen werden kann, GitHub-Issue #175.
+	- Installationsprogramm für die Bereitstellung für alle Benutzer korrigiert.
+	- Einstellung "Nur zukünftige Erinnerungen" für wiederkehrende Termine korrigiert, Ticket #398.
 
 #### 2.8.2 ####
 - Fehlerbehebungen
-	- Die Erstellung neuer Profile für Kalender- und Aufgabenprofile wurde korrigiert und die customPropertyMapping-Konfiguration ordnungsgemäß initialisiert.
-	- Die Initialisierung von UserDefinedCustomPropertyMappings wurde korrigiert, um Nullreferenzausnahmen zu vermeiden.
+	- Anlegen neuer Kalender- und Aufgabenprofile korrigiert. Die Konfiguration customPropertyMapping wird nun richtig initialisiert.
+	- Initialisierung von UserDefinedCustomPropertyMappings korrigiert, um NullReferenceExceptions zu vermeiden.
 	- Formatierung von errorMessage bei der Profilvalidierung korrigiert.
 
 #### 2.8.1 ####
 - Fehlerbehebungen
-	- Vermeidet Nullreferenz Ausnahmen, wenn Optionen nach dem Upgrade auf 2.8.0 nicht gespeichert werden. Issue 174.
+	- NullReferenceExceptions vermieden, wenn die Optionen nach dem Upgrade auf 2.8.0 nicht gespeichert wurden, GitHub-Issue #174.
 
 #### 2.8.0 ####
 - Neue Features
-	- Konfigurierbare benutzerdefinierte Eigenschaftszuordnung für Termine und Aufgaben.
-	- Aktualisierte NuGet-Pakete für Google API und NUnit.
+	- Benutzerdefinierte Eigenschaften für Termine und Aufgaben können konfigurierbar zugeordnet werden.
+	- NuGet-Pakete für die Google-API und NUnit aktualisiert.
 
 #### 2.7.0 ####
 - Neue Features
-	- Zuordnen von UID zu GlobalAppointmentID für neue Besprechungen, um Doppelereignisse von E-Mail-Einladungen zu vermeiden (nur in Outlook 2013+ möglich).
-	- Option hinzugefügt, um CalDAV- / CardDAV-Synchronisierung in Abschnitten mit konfigurierbarer Abschnittsgröße durchzuführen, um OutOfMemoryEceptions zu vermeiden. Ticket 390.
-	- Schaltfläche hinzugefügt, die das Profildatenverzeichnis zum Debuggen öffnet.
+	- Bei neuen Besprechungen wird die UID der GlobalAppointmentID zugeordnet, um doppelte Ereignisse durch E-Mail-Einladungen zu vermeiden (nur ab Outlook 2013 möglich).
+	- Option hinzugefügt, um die CalDAV-/CardDAV-Synchronisation in Blöcken mit einstellbarer Größe auszuführen und so OutOfMemoryExceptions zu vermeiden, Ticket #390.
+	- Schaltfläche hinzugefügt, die das Datenverzeichnis des Profils zur Fehlersuche öffnet.
 - Fehlerbehebungen
-	- Vermeidet die ArgumentNullException, wenn Termine keine GlobalAppointmentID und Protokollwarnung haben, Ticket #389.
-	- Profilsymbol in Optionen aktualisiert, wenn sich der OutlookFolderType des Profils ändert.
-	- Fix für ToolBarButtons in Optionen.
+	- ArgumentNullException vermieden, wenn Termine keine GlobalAppointmentID haben. Stattdessen wird eine Warnung protokolliert, Ticket #389.
+	- Das Profilsymbol in den Optionen wird aktualisiert, wenn sich der OutlookFolderType des Profils ändert.
+	- ToolBarButtons in den Optionen korrigiert.
 
 #### 2.6.1 ####
-- **WARNUNG**: Diese Version ändert die interne Cache-Struktur. Beim Downgrade auf eine ältere Version wird der Cache gelöscht und eine neue Anfangssynchronisierung durchgeführt!
+- **WARNUNG**: Diese Version ändert die interne Cache-Struktur. Bei einem Downgrade auf eine ältere Version wird der Cache gelöscht und eine neue Erstsynchronisation durchgeführt!
 - Fehlerbehebungen
-	- Cache-Konvertierung für Aufgaben behoben.
-	- Stellen Sie den Synchronisierungskontext bei jedem Klicken der Schaltfläche sicher.
+	- Cache-Konvertierung für Aufgaben korrigiert.
+	- Der Synchronisationskontext wird bei jedem Klick auf eine Schaltfläche sichergestellt.
 
 #### 2.6.0 ####
-- **WARNUNG**: Diese Version ändert die interne Cache-Struktur. Beim Downgrade auf eine ältere Version wird der Cache gelöscht und eine neue Anfangssynchronisierung durchgeführt!
+- **WARNUNG**: Diese Version ändert die interne Cache-Struktur. Bei einem Downgrade auf eine ältere Version wird der Cache gelöscht und eine neue Erstsynchronisation durchgeführt!
 - Neue Features
 	- Bessere Unterstützung für Besprechungseinladungen.
-	- Verbesserter doppelter Ereignisreiniger.
-	- Aktualisierte Google Apis-Nuget-Pakete auf 1.16.0.
-	- GlobalAppointmentId in RelationCache eingefügt.
+	- Bereinigung doppelter Ereignisse verbessert.
+	- NuGet-Pakete der Google-APIs auf 1.16.0 aktualisiert.
+	- GlobalAppointmentId in den RelationCache aufgenommen.
 - Fehlerbehebungen
-	- Akzeptierte Besprechungseinladungen wurden aktualisiert, anstatt sie zu löschen und neu zu erstellen, um falsche Stornierungsmails vom CalDAV-Server zu vermeiden.
-	- OverflowException für ungültige Geburtstage in Kontakten abfangen, Ticket #386.
-	- DuplicateEventCleaner: Ausnahme abfangen, wenn kein Termin mehr vorhanden ist.
-	- Vermeiden Sie eine Nullreferenz-Ausnahme und fügen Sie keine Serverressource hinzu, wenn diese keine gültigen VEVENT- oder VTODO-Probleme enthält. Issue 167.
-	- Es wird geprüft, ob die Caldav-Ressource nicht leer ist, um ArgumentOutOfRangeExceptions zu vermeiden.
+	- Angenommene Besprechungseinladungen werden aktualisiert, statt sie zu löschen und neu zu erstellen. Das vermeidet falsche Absage-E-Mails vom CalDAV-Server.
+	- OverflowException bei ungültigen Geburtstagen in Kontakten wird abgefangen, Ticket #386.
+	- DuplicateEventCleaner: Ausnahme wird abgefangen, wenn ein Termin nicht mehr existiert.
+	- NullReferenceException vermieden. Serverressourcen ohne gültiges VEVENT oder VTODO werden nicht hinzugefügt, GitHub-Issue #167.
+	- Es wird geprüft, ob die CalDAV-Ressource nicht leer ist, um eine ArgumentOutOfRangeException zu vermeiden.
 
 #### 2.5.1 ####
 - Neue Features
-	- Kontotyp für Cosy Cloud hinzugefügt und UseIanaTz als Standard festgelegt.
+	- Kontotyp für Cozy Cloud hinzugefügt und UseIanaTz dafür als Standard gesetzt.
 - Fehlerbehebungen
-	- Setzen Sie BusyStatus auf "Tentativ" für Besprechungseinladungen ohne Antwort.
-	- Die 307-Weiterleitungen in WebDavRequests eingeführt, Autodiscovery für Telstra BigPond korrigiert.
-	- Stellen Sie sicher, dass die erkannten Ressourcenuris mit einem Schrägstrich enden.
-	- Linebreak-Probleme für Open-Xchange-Vcards behoben, Ticket #290.
-	- TYPE=WORK wurde der ersten Outlook-E-Mail-Adresse und TYPE=HOME für die zweite für CardDAV-Profile und Mapping der Arbeits-E-Mail zur ersten Outlook-E-Mail-Adresse und der Home-E-Mail für die CardDAV- und Google-Kontaktprofile hinzugefügt.
-	- Standard-Zuordnung von Mobilfunk-, Arbeits- und Privattelefonnummern hinzugefügt, wenn diese beim Synchronisieren mit dem CardDAV-Server PhoneTypes fehlen, um den Verlust von Telefonnummern zu vermeiden.
-	- Erhaltene Besprechungen von der sofortigen Synchronisierung ausgeschlossen, um Probleme mit verdoppelten Ereignissen zu vermeiden.
+	- BusyStatus wird für unbeantwortete Besprechungseinladungen auf "Mit Vorbehalt" gesetzt.
+	- WebDavRequests folgen nun auch Weiterleitungen mit Statuscode 307. Das korrigiert die automatische Erkennung für Telstra BigPond.
+	- Es wird sichergestellt, dass die URIs erkannter Ressourcen mit einem Schrägstrich enden.
+	- Probleme mit Zeilenumbrüchen in vCards von Open-Xchange behoben, Ticket #290.
+	- Bei CardDAV-Profilen erhält die erste Outlook-E-Mail-Adresse TYPE=WORK und die zweite TYPE=HOME. Umgekehrt wird bei CardDAV- und Google-Kontaktprofilen die geschäftliche Adresse der ersten und die private der zweiten Outlook-E-Mail-Adresse zugeordnet.
+	- Standardzuordnung für Mobil-, Geschäfts- und Privatnummern hinzugefügt, wenn beim Synchronisieren vom CardDAV-Server die PhoneTypes fehlen. So gehen keine Telefonnummern verloren.
+	- Empfangene Besprechungen werden von der sofortigen Synchronisation ausgenommen, um Probleme mit doppelten Ereignissen zu vermeiden.
 
 #### 2.5.0 ####
 - Neue Features
-	- Zuordnungskonfiguration hinzugefügt, um IANA-Zeitzonen anstelle von Windows-Zeitzonen zu verwenden.
-	- Add-In-Start und EntityMapper asynchron gemacht.
-	- ProgressBar hinzugefügt und neue Version async heruntergeladen. Github-Issue 156.
+	- Option zur Zuordnung hinzugefügt, um IANA-Zeitzonen anstelle von Windows-Zeitzonen zu verwenden.
+	- Start des Add-ins und EntityMapper laufen nun asynchron.
+	- Fortschrittsbalken hinzugefügt. Neue Versionen werden asynchron heruntergeladen, GitHub-Issue #156.
 - Fehlerbehebungen
-	- SCHEDULE-AGENT = CLIENT wurde auch für die Teilnehmer hinzugefügt, Ticket #354.
-	- Leeres PARTSTAT vermieden und standardmäßig auf NEEDS-ACTION gesetzt.
-	- Die KeepOutlookFileAs-Option (Standardeinstellung true) für Kontakte wurde hinzugefügt, um das Überschreiben vorhandener FileAs mit dem FN-Attribut zu vermeiden.
-	- Setzen des Outlook-Kontakt FullName auf FN als Fallback, wenn N in vcard fehlt.
-	- Setzen des Status der Outlook-Aufgabe auf Abgeschlossen, wenn das vollständige Datum vorhanden ist und percentComplete den Wert 100 hat, auch wenn der VTODO-Status fehlt. Github-Issue 154.
-	- Korrigierter Mapping-Organizer, wenn CN und E-Mail identisch sind, Github-Issue 157.
-	- DDay.ICal-UTC-Aufrufe wurden vermieden und stattdessen NodaTime für die Konvertierung verwendet, Github-Issue 159.
+	- SCHEDULE-AGENT=CLIENT wird auch bei den Teilnehmern gesetzt, Ticket #354.
+	- Leeres PARTSTAT vermieden, Standardwert ist NEEDS-ACTION.
+	- Option KeepOutlookFileAs für Kontakte hinzugefügt (standardmäßig true), damit ein vorhandenes FileAs nicht mit dem Attribut FN überschrieben wird.
+	- FullName des Outlook-Kontakts wird ersatzweise auf FN gesetzt, wenn N in der vCard fehlt.
+	- Outlook-Aufgaben werden auf "Erledigt" gesetzt, wenn ein Erledigungsdatum vorhanden ist und percentComplete 100 beträgt, auch wenn der VTODO-Status fehlt, GitHub-Issue #154.
+	- Zuordnung des Organisators korrigiert, wenn CN und E-Mail identisch sind, GitHub-Issue #157.
+	- UTC-Aufrufe in DDay.iCal vermieden und stattdessen NodaTime für die Umrechnung verwendet, GitHub-Issue #159.
 
 #### 2.4.0 ####
 - Neue Features
-	- Das Kontokennwort wurde auch für die Massenprofilerstellung hinzugefügt. Außerdem können die Servereinstellungen (DAV-URL, E-Mail, Benutzername) vom Outlook-IMAP / Pop3-Konto abgerufen werden.
-	- Mapping für Aufgabenalarme mit absoluten Datums- / Zeitauslösern hinzugefügt.
-	- Kategoriefilter auch für Aufgaben hinzugefügt, Feature 48.
-	- Das Kontaktfoto wird heruntergeladen, wenn es von der URL bereitgestellt wird, und korrigiert das Photo-Mapping für GMX, Ticket #358.
+	- Das Outlook-Kontopasswort kann nun auch beim Anlegen mehrerer Profile verwendet werden. Außerdem lassen sich die Servereinstellungen (DAV-URL, E-Mail, Benutzername) aus dem IMAP/POP3-Konto in Outlook übernehmen.
+	- Zuordnung für Aufgabenalarme mit absolutem Datum/Uhrzeit hinzugefügt.
+	- Kategoriefilter auch für Aufgaben hinzugefügt, Feature-Request 48.
+	- Kontaktfotos werden heruntergeladen, wenn sie als URL angegeben sind. Das korrigiert die Zuordnung von Kontaktfotos für GMX, Ticket #358.
 - Fehlerbehebungen
-	- Der Pfad des SOGo-Kontoprofils wurde in /SOGo/dav/ geändert.
-	- Die Zuordnung von PostalAddress Country in der Google Contacts API wurde korrigiert.
-	- Die Zuordnung von PostalCode für Google Contacts wurde korrigiert. Ticket #352.
-	- Aktualisierte NuGet-Pakete für verwendete externe Bibliotheken.
-	- Protokollierte Warnung und Vermeidung einer COM-Ausnahme für wiederkehrende Ereignisse und Aufgaben, wenn RRULE BYMONTH ungültig ist, Ticket #334.
-	- Verwendet den richtigen Anforderungs-URI in Berichten, wenn der Server-URI eine andere Codierung als der Ressourcen-URI aufweist. Github-Issue 152.
+	- URL-Pfad im SOGo-Kontoprofil in /SOGo/dav/ geändert.
+	- Zuordnung von PostalAddress Country in der Google Contacts API korrigiert.
+	- Zuordnung von PostalCode für Google-Kontakte korrigiert, Ticket #352.
+	- NuGet-Pakete der verwendeten externen Bibliotheken aktualisiert.
+	- Bei wiederkehrenden Ereignissen und Aufgaben mit ungültigem RRULE BYMONTH wird eine Warnung protokolliert und eine COM-Ausnahme vermieden, Ticket #334.
+	- In Reports wird der richtige Request-URI verwendet, wenn der Server-URI anders kodiert ist als der Ressourcen-URI, GitHub-Issue #152.
 
 #### 2.3.1 ####
 - Fehlerbehebungen
-	- Problem beim Positionieren und Speichern der OL2007-Symbolleiste behoben, Ticket #351.
-	- Verwendet nur Start, Ende und Betreff für DuplicateEventCleaner, Ticket #330.
+	- Positionieren und Speichern der Symbolleiste in Outlook 2007 korrigiert, Ticket #351.
+	- DuplicateEventCleaner verwendet nur noch Beginn, Ende und Betreff, Ticket #330.
 
 #### 2.3.0 ####
 - Neue Features
-	- Outlook 2007 toolBar-Position und Sichtbarkeit in Registry gespeichert, Github-Issue 102.
-	- Doppelte Ereignisbereinigung in der Konfiguration der Ereigniszuordnung implementiert.
-	- CalDavConnectTimeout als allgemeine Option hinzugefügt. Feature 46.
+	- Position und Sichtbarkeit der Symbolleiste in Outlook 2007 werden in der Registry gespeichert, GitHub-Issue #102.
+	- Bereinigung doppelter Ereignisse in der Termin-Mapping-Konfiguration implementiert.
+	- CalDavConnectTimeout als allgemeine Option hinzugefügt (Feature-Request 46).
 - Fehlerbehebungen
-	- Befehlsleiste für OL2007 behoben. Ticket #339.
-	- Einige Korrekturen für Wiederholungsausnahmen, wenn die Zeitzone des Termins von der lokalen Outlook-Zeitzone abweicht.
-	- Das Einstellen des Organisatornamens in Outlook von CommonName und Email wurde korrigiert.
-	- Allgemeine Option zum Anzeigen von Berichten zu Warnungen und / oder Fehlern auch für Systray-Benachrichtigungen. Github-Issue 143.
-	- Ordnen Sie auch Standardereignisse privaten zu, wenn die Zuordnungsoption aktiviert ist. Ticket #329.
-	- Stiehlt den Fokus nicht, wenn ProgressForm angezeigt wird (#328 Window steal focus, wenn die Synchronisierung gestartet wird).
-	- Validierung für die Eingabe in GeneralOptionsForm hinzugefügt.
+	- Befehlsleiste für Outlook 2007 korrigiert, Ticket #339.
+	- Einige Korrekturen bei Wiederholungsausnahmen, wenn die Zeitzone des Termins von der lokalen Outlook-Zeitzone abweicht.
+	- Setzen des Organisatornamens in Outlook aus CommonName und Email korrigiert.
+	- Die allgemeine Option zum Anzeigen von Reports bei Warnungen und/oder Fehlern gilt nun auch für Benachrichtigungen in der Taskleiste, GitHub-Issue #143.
+	- Auch Standardtermine werden auf "Privat" gesetzt, wenn die entsprechende Option aktiviert ist, Ticket #329.
+	- ProgressForm nimmt beim Anzeigen nicht mehr den Fokus weg (#328, Fenster stiehlt beim Start der Synchronisation den Fokus).
+	- Eingaben in GeneralOptionsForm werden validiert.
 
 #### 2.2.0 ####
 - Neue Features
-	- Allgemeine Option hinzugefügt, um die Synchronisierung auszulösen, nachdem Outlook Senden / Empfangen abgeschlossen ist. Github-Issue 141.
-	- Konfigurationsparameter für die Ereigniszuordnung hinzugefügt, um die Markierung CLASS: PUBLIC to Outlook Private zuzuordnen. Feature-Request 45.
-	- Implementierung von DNS SRV- und TXT-Suchvorgängen für die automatische Erkennung von E-Mail-Adressen.
+	- Allgemeine Option hinzugefügt, um die Synchronisation nach dem Senden/Empfangen in Outlook auszulösen, GitHub-Issue #141.
+	- Option zur Terminzuordnung hinzugefügt, um CLASS:PUBLIC dem Outlook-Flag "Privat" zuzuordnen, Feature-Request 45.
+	- DNS-Abfragen (SRV und TXT) für die automatische Erkennung anhand der E-Mail-Adresse implementiert.
 - Fehlerbehebungen
-	- Die automatische Erkennung wurde behoben, wenn der Server mehrere Hrefs mit calendar-home-set zurückgibt. Github-Issue 139.
+	- Automatische Erkennung korrigiert, wenn der Server mehrere hrefs für calendar-home-set zurückgibt, GitHub-Issue #139.
 
 #### 2.1.3 ####
 - Neue Features
-	- Event Mapping-Konfiguration hinzugefügt, um Outlook GlobalAppointmentID für das UID-Attribut zu verwenden. Ticket #318.
+	- Option zur Terminzuordnung hinzugefügt, um die Outlook GlobalAppointmentID für das UID-Attribut zu verwenden, Ticket #318.
 - Fehlerbehebungen
-	- Keine Warnung protokollieren, wenn DTEND nicht für alltägliche Ereignisse eingestellt ist. Ticket #316.
-	- Präfixzusammenfassung von Ereignissen und nicht nur Besprechungen mit dem Status "Abgebrochen", da Android dies anstelle von Exatdaten für Wiederholungsausnahmen verwendet, Ticket #307.
+	- Bei ganztägigen Ereignissen ohne DTEND wird keine Warnung mehr protokolliert, Ticket #316.
+	- Nicht nur bei Besprechungen, sondern bei allen Ereignissen mit dem Status "Abgesagt" wird der Betreff mit einem Präfix versehen, da Android diesen Status statt EXDATE für Wiederholungsausnahmen verwendet, Ticket #307.
 
 #### 2.1.2 ####
 - Neue Features
-	- ProfileType für SOGo hinzugefügt.
+	- Profiltyp für SOGo hinzugefügt.
 - Fehlerbehebungen
-	- Das Erkennen von gelöschten Terminen aus Ordnern in lokalen PST-Datendateien wurde behoben, wenn der Kategoriefilter verwendet wurde. Ticket #297.
+	- Erkennung gelöschter Termine in Ordnern lokaler PST-Dateien bei Verwendung des Kategoriefilters korrigiert, Ticket #297.
 
 #### 2.1.1 ####
 - Neue Features
-	- ProfileType für Orientierungspunkte hinzugefügt.
+	- Profiltyp für Landmarks hinzugefügt.
 - Fehlerbehebungen
-	- Vermeiden von Synchronisationsschleifen und löschen neuer Ereignisse, wenn sie eine Einladung von der Serveridentität darstellen.
-	- Die Zuordnung von Ereignissen von TRANSP zu Outlook BusyStatus wurde korrigiert auf X-MICROSOFT-CDO-BUSYSTATUS.
-	- Behoben: Autodiscovery bei leerem URL-Textfeld.
+	- Synchronisationsschleifen werden vermieden und neue Ereignisse gelöscht, wenn sie eine Einladung der Serveridentität darstellen.
+	- Zuordnung von TRANSP zum Outlook BusyStatus korrigiert, dabei wird X-MICROSOFT-CDO-BUSYSTATUS verwendet.
+	- Verhalten der automatischen Erkennung bei leerem URL-Feld korrigiert.
 
 #### 2.1.0 ####
 - Neue Features
-	- Massenprofilerstellung implementiert, um mehrere Profile gleichzeitig hinzuzufügen und den Ordner für jede erkannte Serverressource (Kalender, Adressbuch und Aufgabe) auszuwählen.
-	- Abfragen unterstützter Kalender-Komponentensätze und Filtern von VEVENT- und VTODO-Ressourcen für die automatische Erkennung.
+	- Mehrere Profile können nun auf einmal angelegt werden. Für jede erkannte Serverressource (Kalender, Adressbuch, Aufgaben) lässt sich der Ordner auswählen.
+	- Bei der automatischen Erkennung wird supported-calendar-component-set abgefragt und nach VEVENT- und VTODO-Ressourcen gefiltert.
 - Fehlerbehebungen
-	- Funktionalität hinzugefügt, um mit mehreren Gruppen mit demselben Namen für die Google Contacts API umgehen zu können.
-	- Die alte CalendarUrl wurde wiederhergestellt, wenn bei der Google AutoErmittlung ein Fehler aufgetreten ist oder der Vorgang abgebrochen wurde.
-	- Der default ResponseStatus-Standardwert ist NEEDS-ACTION in MapParticipation1To2, um eine Ausnahme zu vermeiden.
+	- Mehrere Gruppen mit demselben Namen werden in der Google Contacts API nun unterstützt.
+	- Die alte CalendarUrl wird wiederhergestellt, wenn die automatische Erkennung bei Google fehlschlägt oder abgebrochen wird.
+	- Der Standardwert von ResponseStatus wird in MapParticipation1To2 auf NEEDS-ACTION abgebildet, um eine Ausnahme zu vermeiden.
 
 #### 2.0.2 ####
 - Neue Features
-	- Verbesserte Ereigniszuordnung von TRANSP und STATUS zu Outlook BusyStatus. (Contribution von Florian Saller).
-	- Verbessertes Autodiscovery.
-	- ProfileType für Sarenet hinzugefügt.
+	- Zuordnung von TRANSP und STATUS zum Outlook BusyStatus verbessert (Beitrag von Florian Saller).
+	- Automatische Erkennung verbessert.
+	- Profiltyp für Sarenet hinzugefügt.
 - Fehlerbehebungen
-	- Ungültige-XML-Fehler in EntityRelationDataAccess werden ignoriert, sofern keine neue Version gespeichert wurde.
-	- Alle Google-Kontakte wurden mit einer einzigen Anforderung abgerufen, um 503 Fehler zu vermeiden.
-	- Nur Kontakte aus der Default Group aus der Google Contacts API abfragen.
-	- Keinen Fehler melden, wenn das Löschen oder Aktualisieren aufgrund von Parallelitätseffekten fehlschlägt.
-	- Greifen Sie auf AddressEntry nur zu, wenn der Empfänger aufgelöst werden kann und mögliche COMExceptions abgefangen werden.
+	- Fehler durch ungültiges XML in EntityRelationDataAccess werden ignoriert, solange keine neue Version gespeichert wurde.
+	- Alle Google-Kontakte werden mit einer einzigen Anfrage abgerufen, um 503-Fehler zu vermeiden.
+	- Über die Google Contacts API werden nur Kontakte der Standardgruppe abgefragt.
+	- Es wird kein Fehler protokolliert, wenn Löschen oder Aktualisieren wegen gleichzeitiger Zugriffe fehlschlägt.
+	- Auf AddressEntry wird nur zugegriffen, wenn der Empfänger aufgelöst werden kann. Mögliche COMExceptions werden abgefangen.
 
 #### 2.0.1 ####
 - Neue Features
-	- Anfängliche Unterstützung für mail.ru.
-	- Option hinzugefügt, um das Outlook-Foto in der Kontaktzuordnungskonfiguration zu halten.
+	- Erste Unterstützung für mail.ru.
+	- Option zur Kontaktzuordnung hinzugefügt, um das Foto in Outlook beizubehalten.
 - Fehlerbehebungen
-	- COMException abgefangen, wenn in Outlook kein Ticket eingestellt werden kann, Ticket #276.
+	- COMException wird abgefangen, wenn in Outlook kein Geburtstag gesetzt werden kann, Ticket #276.
 	- Die aktuelle Mapping-Konfiguration bleibt erhalten, wenn kein Ordner ausgewählt ist.
-	- Eigene Identitätsbehandlung in der Ereigniszuordnung (insbesondere für Exchange-Konten) behoben.
-	- Mögliche Nullreferenzausnahme in CardDavDataAccess.GetEntities behoben.
-	- Es wird geprüft, ob der Schlüssel vorhanden ist, bevor er zu targetExceptionDatesByDate in MapRecurrence1To2 hinzugefügt wird. Ticket #270.
-	- Überspringen von directoryresource, wenn von der Kalenderabfrage zurückgegeben, da mail.ru selbst mit einem etag das Verzeichnis selbst zurückgibt.
-	- Andere Kontrollkästchen in den Zeitplaneinstellungen wurden deaktiviert, wenn die Option "Map-Teilnehmer" deaktiviert ist.
-	- X-ABCROP-RECTANGLE aus den Vcard-Fotoattributen entfernt, da der Deserializer den base64-Wert nicht parsen kann. Ticket #274.
-	- Schaltfläche "Jetzt synchronisieren" während Synchronisierungsläufen deaktiviert.
+	- Behandlung der eigenen Identität bei der Terminzuordnung korrigiert (insbesondere für Exchange-Konten).
+	- Mögliche NullReferenceException in CardDavDataAccess.GetEntities behoben.
+	- Vor dem Hinzufügen zu targetExceptionDatesByDate in MapRecurrence1To2 wird geprüft, ob der Schlüssel existiert, Ticket #270.
+	- Die Verzeichnisressource wird übersprungen, wenn die Kalenderabfrage sie zurückgibt, da mail.ru auch das Verzeichnis selbst mit einem ETag liefert.
+	- Die übrigen Kontrollkästchen der Meeting-Einstellungen werden deaktiviert, wenn "Synchronisiere Organisator und Teilnehmer" nicht aktiviert ist.
+	- X-ABCROP-RECTANGLE aus den Fotoattributen der vCards entfernt, da der Deserializer den base64-Wert nicht parsen kann, Ticket #274.
+	- Schaltfläche "Synchronisiere jetzt" wird während eines Synchronisationslaufs deaktiviert.
 
 #### 2.0.0 ####
 - Neue Features
-	- Unterstützung für die Google Contacts API zur Synchronisierung von Outlook-Kontaktordnern mit Google-Kontakten wurde hinzugefügt. Dies verbessert die Zuordnung und die Leistung, da die Google CardDAV-API einige Probleme aufweist (erste offizielle Veröffentlichung, Beta).
+	- Unterstützung für die Google Contacts API hinzugefügt, um Outlook-Kontaktordner mit Google-Kontakten zu synchronisieren. Das verbessert Zuordnung und Leistung, da die CardDAV-API von Google einige Probleme hat (erste offizielle Veröffentlichung, Beta).
 	- Unterstützung für Google-Kontaktgruppen, die mit Outlook-Kategorien synchronisiert werden.
-	- Synchronisieren von Kontaktfotos, Webseiten, Notizen, Empfindlichkeit, Hobbies für Google-Kontakte.
-	- Mapping für Jubiläum, Beziehungen (Ehepartner, Kind usw.) und IMs für Google-Kontakte hinzugefügt. (Beitrag von Florian Saller [https://sourceforge.net/u/floriwan/profile/](https://sourceforge.net/u/floriwan/profile/), vielen Dank!)
-	- Benutzeroberfläche für Einstellungen für ältere Synchronisationsprofileinstellungen entfernt.
+	- Kontaktfotos, Webseiten, Notizen, Vertraulichkeit und Hobbys werden für Google-Kontakte synchronisiert.
+	- Zuordnung für Jahrestage, Beziehungen (Ehepartner, Kind usw.) und IM-Adressen für Google-Kontakte hinzugefügt. (Beitrag von Florian Saller [https://sourceforge.net/u/floriwan/profile/](https://sourceforge.net/u/floriwan/profile/), vielen Dank!)
+	- Alte Benutzeroberfläche für Synchronisationsprofile entfernt.
 - Fehlerbehebungen
-	- TYPE = JPEG wurde zu vcard-Fotoattributen hinzugefügt und Ausnahmen in MapPhoto2To1 erfasst.
-	- COM-Exception beim Abrufen von Elementen aus Outlook abgefangen (Ticket #263 Fehler beim Löschen von Kontakten mit Änderungen synchronisieren sofort nach Aktivierung der Änderungen).
-	- Mögliche Nullreferenzausnahme in CardDavDataAccess behoben.
-	- Das Kontrollkästchen "ForceBasicAuthentication" in der WPF-Benutzeroberfläche wurde behoben.
-	- Feste und vereinfachte Verbindungstests.
-	- Das Kontaktfoto in Outlook wird gelöscht, wenn es auf dem CardDav-Server gelöscht wurde.
+	- TYPE=JPEG zu den Fotoattributen der vCards hinzugefügt. Ausnahmen in MapPhoto2To1 werden abgefangen.
+	- COM-Ausnahme beim Abrufen von Elementen aus Outlook wird abgefangen (Ticket #263, Fehler beim Löschen von Kontakten bei aktivierter sofortiger Synchronisation).
+	- Mögliche NullReferenceException in CardDavDataAccess behoben.
+	- Kontrollkästchen ForceBasicAuthentication in der WPF-Oberfläche korrigiert.
+	- Verbindungstests korrigiert und vereinfacht.
+	- Das Kontaktfoto wird in Outlook gelöscht, wenn es auf dem CardDAV-Server gelöscht wurde.
 
 #### 1.24.0 ####
 - Neue Features
