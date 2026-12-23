@@ -1,5 +1,7 @@
 ## Outlook CalDav Synchronizer ##
 
+> Dies ist die deutsche Übersetzung der [README](https://github.com/aluxnimm/outlookcaldavsynchronizer/blob/master/README.md) des Projekts [aluxnimm/outlookcaldavsynchronizer](https://github.com/aluxnimm/outlookcaldavsynchronizer).
+
 Outlook-Plugin, welches Ereignisse, Aufgaben und Kontakte zwischen Outlook und Google, SOGo, Horde oder einem anderen CalDAV- oder CardDAV-Server synchronisiert. Unterstützte Outlook-Versionen sind 2019, 2016, 2013, 2010 und 2007.
 
 ### Projekt-Homepage ###

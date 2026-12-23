@@ -3,13 +3,17 @@
 ## What this is
 
 outlookcaldavsynchronizer-german-readme holds the German translation of the README of the
-Outlook CalDav Synchronizer project. There is no code and no build step, the repository is
+Outlook CalDav Synchronizer project. The upstream repository is
+https://github.com/aluxnimm/outlookcaldavsynchronizer, its `README.md` is the source of the
+translation. There is no code and no build step, the repository is
 documentation. `README.md` is the translated text, `License.txt` is the upstream AGPL license.
 
 ## Editing it
 
 - `README.md` is a translation. Its content is intentionally German, that is the whole purpose of
   this repository, so the English writing rule below applies to commit messages, not to the document.
+- The note below the title of `README.md` that links to the upstream README exists only in this
+  translation. Keep it when you track a new upstream version.
 - Keep the structure aligned with the upstream README so the translation stays comparable.
 
 ## Known quirks
