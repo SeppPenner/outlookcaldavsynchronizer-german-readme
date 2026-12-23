@@ -863,512 +863,512 @@ Es wird empfohlen, auf das neueste .NET-Framework zu aktualisieren. Die minimal 
 #### 1.24.0 ####
 - Neue Features
 	- Allgemeine Option hinzugefügt, um ungültige Zeichen in der Serverantwort zu ignorieren.
-	- Neuanordnung der Synchronisationsprofile in der WPF-Benutzeroberfläche implementiert
+	- Synchronisationsprofile können in der WPF-Oberfläche umsortiert werden.
 - Fehlerbehebungen
-	- Problem mit VALARM-Trigger-Behandlung behoben, wenn die Dauer null ist, Ticket #253.
-	- Anzeigeprobleme für Berichte #259 behoben.
+	- Behandlung von VALARM-Triggern mit einer Dauer von null korrigiert, Ticket #253.
+	- Anzeigeprobleme bei Reports behoben, Ticket #259.
 	- Fehlendes Kontrollkästchen in WPF EventMappingConfigurationView hinzugefügt (Filter negieren und alle Termine außer dieser Kategorie synchronisieren).
-	- TimeRangeView für alle Ordnertypen mit Ausnahme von Terminen und Aufgaben ausblenden.
-	- Proxy-Einstellungen in der neuen WPF-Benutzeroberfläche korrigiert.
-	- Deaktivieren der ConflictResolution für die OneWay-Synchronisierung in der WPF-Benutzeroberfläche.
+	- TimeRangeView wird für alle Ordnertypen außer Terminen und Aufgaben ausgeblendet.
+	- Proxy-Einstellungen in der neuen WPF-Oberfläche korrigiert.
+	- ConflictResolution wird in der WPF-Oberfläche bei Einweg-Synchronisation deaktiviert.
 
 #### 1.23.0 ####
 - Neue Features
-	- Erste Implementierung eines kompletten Redesigns der GUI für Synchronisationsprofile mithilfe des WPF-Frameworks.
-	- Allgemeine Option zum Wechseln zwischen moderner WPF- und Standard-WinForms-Benutzeroberfläche.
-	- Verbessertes Update-Handling und Herunterladen vom README nach der Installation einer neuen Version.
+	- Erste Version der komplett neu gestalteten Oberfläche für Synchronisationsprofile auf Basis von WPF.
+	- Allgemeine Option zum Wechseln zwischen moderner WPF- und klassischer WinForms-Oberfläche.
+	- Behandlung von Updates verbessert. Nach der Installation einer neuen Version wird die README heruntergeladen.
 - Fehlerbehebungen
-	- Ungültige BYMONTHDAY-Werte in Wiederholungsregeln ignoriert, COMException abfangen und als Warnung protokollieren.
-	- HasTime als abgeschlossen von vtodo setzen, um zu vermeiden, dass VALUE = DATE für GMT-Zeitzone RFC-kompatibel ist, Ticket #247.
-	- Verbesserte Ausnahmebehandlung.
-	- Sicherstellen, dass SynchronizationContext VOR dem Aufruf von async-Methoden alle Aufrufe von async-Methoden mit einem try-catch umfasst. Ticket #248.
-	- Versuch, das Masterereignis zu rekonstruieren und Ausnahmen ordnungsgemäß mit Outlook zu synchronisieren, wenn die Serverressource nur aus Wiederholungsausnahmen besteht.
+	- Ungültige BYMONTHDAY-Werte in Wiederholungsregeln werden ignoriert. Die COMException wird abgefangen und als Warnung protokolliert.
+	- HasTime wird für COMPLETED von VTODOs gesetzt, um VALUE=DATE in der Zeitzone GMT zu vermeiden und dem RFC zu entsprechen, Ticket #247.
+	- Ausnahmebehandlung verbessert.
+	- Der SynchronizationContext wird VOR dem Aufruf asynchroner Methoden sichergestellt. Alle Aufrufe asynchroner Methoden sind in try/catch eingeschlossen, Ticket #248.
+	- Besteht die Serverressource nur aus Wiederholungsausnahmen, wird versucht, das Hauptereignis zu rekonstruieren und die Ausnahmen richtig nach Outlook zu synchronisieren.
 
 #### 1.22.0 ####
 - Neue Features
-	- Option hinzugefügt, um die Zuordnung von wiederkehrenden Aufgaben in TaskMappingConfiguration zu aktivieren / deaktivieren, um Probleme mit Servern zu vermeiden, die keine wiederkehrenden Aufgaben unterstützen.
-	- In der Kontaktzuordnungskonfiguration wurde eine Option hinzugefügt, um die Formatierung von Telefonnummern beim Synchronisieren vom Server mit Outlook zu korrigieren, sodass Outlook die Länder- und Ortsvorwahl erkennen kann, Feature-Request 34.
-	- Verwenden der E-Mail-Adresse für vcard FN, wenn Datei, Name und Unternehmensattribute von Outlook-Kontakten leer sind.
+	- Option in TaskMappingConfiguration hinzugefügt, um die Zuordnung wiederkehrender Aufgaben ein- oder auszuschalten. Das vermeidet Probleme mit Servern, die keine wiederkehrenden Aufgaben unterstützen.
+	- Option in ContactMappingConfiguration hinzugefügt, um beim Synchronisieren vom Server nach Outlook das Format von Telefonnummern zu korrigieren, sodass Outlook Länder- und Ortsvorwahl erkennt, Feature-Request 34.
+	- Für FN in der vCard wird die E-Mail-Adresse verwendet, wenn FileAs, Name und Firma des Outlook-Kontakts leer sind.
 - Fehlerbehebungen
-	- Die VTIMETONE DTSTART-Generierung für Zeitzonen mit jährlichen Floating DST-Regeln wie Jerusalem bei der Synchronisierung mit Google wurde behoben. Ticket #244. (Workaround für einen Fehler in der Bibliothek DDay.iCal)
-	- Keine Filterkategorie zu Outlook-Kategorien hinzufügen, wenn der Negate-Filter aktiviert ist, Ticket #245.
+	- Erzeugung von DTSTART in VTIMEZONE für Zeitzonen mit jährlich wechselnden Sommerzeitregeln wie Jerusalem beim Synchronisieren mit Google korrigiert, Ticket #244 (Workaround für einen Fehler in der Bibliothek DDay.iCal).
+	- Die Filterkategorie wird nicht zu den Outlook-Kategorien hinzugefügt, wenn der Filter negiert ist, Ticket #245.
 
 #### 1.21.0 ####
 - Neue Features
-	- Durch die Implementierung einer Option in Netzwerk- und Proxy-Optionen zum Erzwingen der Basisauthentifizierung, die für einige Server erforderlich ist, auf denen die Aushandlung oder die Digest-Authentifizierung nicht ordnungsgemäß funktionieren, werden Verbindungsprobleme mit OS X-Servern behoben.
-	- Allgemeine Option zum Aktivieren / Deaktivieren des Taskleistensymbols hinzugefügt.
-	- Verbesserte Debug-Protokollierung.
+	- Option in den Netzwerk- und Proxy-Einstellungen hinzugefügt, um Basic-Authentifizierung zu erzwingen. Sie ist für Server nötig, bei denen Aushandlung oder Digest-Authentifizierung nicht richtig funktionieren, und behebt Verbindungsprobleme mit OS-X-Servern.
+	- Allgemeine Option zum Ein- und Ausschalten des Taskleistensymbols hinzugefügt.
+	- Debug-Protokollierung verbessert.
 - Fehlerbehebungen
-	- Verwendet NullOutlookAccountPasswordProvider, wenn der Name des Outlook-Profils null ist, Ticket #239.
-	- Proxy-Unterstützung in Google Tasklibrary- und Oauth-Anfragen behoben, Ticket #234.
-	- Zeilenumbrüche in Vcard-Notizen und Straßenadressen wurden korrigiert, um \r zu vermeiden.
+	- NullOutlookAccountPasswordProvider wird verwendet, wenn der Name des Outlook-Profils null ist, Ticket #239.
+	- Proxy-Unterstützung in der Google-Task-Bibliothek und bei OAuth-Anfragen korrigiert, Ticket #234.
+	- Zeilenumbrüche in Notizen und Straßenadressen von vCards korrigiert, um \r zu vermeiden.
 
 #### 1.20.3 ####
 - Fehlerbehebungen
-	- Outlook-Absturz beim Öffnen von Synchronisationsprofilen für Outlook 2007 (Ticket #230, #231) behoben.
+	- Absturz von Outlook 2007 beim Öffnen der Synchronisationsprofile behoben, Tickets #230 und #231.
 
 #### 1.20.0 ####
 - Neue Features
-	- Die neue Implementierung der Teilsynchronisierung, die unmittelbar nach dem Erstellen, Ändern oder Löschen eines Elements in Outlook (mit einer Verzögerung von 10 Sekunden) ausgelöst wird, funktioniert jetzt auch für Kontakte und Aufgaben.
-	- Option hinzugefügt, um das IMAP / Pop3-Kennwort aus dem mit dem Ordner verknüpften Outlook-Konto zu verwenden. Das Kennwort wird aus dem Windows-Registrierungseintrag des Outlook-Profils abgerufen.
-	- Kontrollkästchen hinzugefügt, um alle Outlook-Termine mit Ausnahme einer definierten Kategorie (negiert den Kategoriefilter) in EventMappingConfiguration zu synchronisieren. Feature-Request 30.
-	- Verwenden der ComboBox mit allen verfügbaren Outlook-Kategorien anstelle von TextBox, um den Kategoriefilter auszuwählen.
-	- Kontotypen für Fruux, Posteo, Yandex und GMX mit vordefinierten DAV-URLs hinzugefügt und Logos zum Kontoauswahldialog hinzugefügt.
+	- Neue Implementierung der Teilsynchronisation, die unmittelbar nach dem Erstellen, Ändern oder Löschen eines Elements in Outlook startet (mit 10 Sekunden Verzögerung). Sie funktioniert jetzt auch für Kontakte und Aufgaben.
+	- Option hinzugefügt, um das IMAP/POP3-Passwort des Outlook-Kontos zu verwenden, das dem Ordner zugeordnet ist. Das Passwort wird aus dem Eintrag des Outlook-Profils in der Windows-Registry gelesen.
+	- Kontrollkästchen in EventMappingConfiguration hinzugefügt, um alle Outlook-Termine außer denen einer bestimmten Kategorie zu synchronisieren (negiert den Kategoriefilter), Feature-Request 30.
+	- Der Kategoriefilter wird nun über eine Auswahlliste mit allen verfügbaren Outlook-Kategorien statt über ein Textfeld gewählt.
+	- Kontotypen für Fruux, Posteo, Yandex und GMX mit vordefinierten DAV-URLs sowie Logos im Dialog zur Kontoauswahl hinzugefügt.
 - Fehlerbehebungen
-	- Bekannte URIs nach RFC behoben, sie enthalten keinen abschließenden Schrägstrich, behebt die automatische Erkennung von fruux.
-	- ArgumentNullException für GoogleTasks vermeiden, wenn die Jobliste leer ist, Ticket #229.
-	- Durch das Löschen von Kontaktattributen in Outlook, wenn Attribute auf dem Server entfernt werden, werden einige Probleme bei der Aktualisierung der Zuordnung von Server zu Outlook für CardDAV behoben.
+	- Well-known-URIs gemäß RFC korrigiert, sie enthalten keinen abschließenden Schrägstrich. Das korrigiert die automatische Erkennung für Fruux.
+	- ArgumentNullException bei GoogleTasks vermieden, wenn die Aufgabenliste leer ist, Ticket #229.
+	- Kontaktattribute werden in Outlook geleert, wenn sie auf dem Server entfernt wurden. Das behebt bei CardDAV einige Probleme mit Aktualisierungen vom Server nach Outlook.
 
 #### 1.19.0 ####
 - Neue Features
-	- System-Statussymbol mit Benachrichtigungen zu Synchronisierungsläufen mit Fehlern und Warnungen sowie Kontextmenü hinzugefügt.
-	- Synchronisationsstatus mit Informationen über die letzte Synchronisationslaufzeit und den Status hinzugefügt, auf die über Statussymbol oder das Menüband zugegriffen werden kann.
-	- TaskMappingConfiguration hinzugefügt mit der Möglichkeit, Erinnerung, Priorität und Körperzuordnung umzuschalten.
+	- Taskleistensymbol mit Kontextmenü und Benachrichtigungen über Synchronisationsläufe mit Fehlern und Warnungen hinzugefügt.
+	- Synchronisationsstatus mit Zeitpunkt und Status des letzten Synchronisationslaufs hinzugefügt, erreichbar über das Taskleistensymbol oder das Menüband.
+	- TaskMappingConfiguration hinzugefügt. Damit lässt sich die Zuordnung von Erinnerung, Priorität und Beschreibungstext ein- und ausschalten.
 - Fehlerbehebungen
-	- COMException beim Zugriff auf IsInstantSearchEnabled des Outlook-Speichers abgefangen, Ticket #223.
-	- Behobener Fehler beim Öffnen älterer Profile ohne Proxy-Optionen, Ticket #224.
+	- COMException beim Zugriff auf IsInstantSearchEnabled des Outlook-Speichers wird abgefangen, Ticket #223.
+	- Fehler beim Öffnen älterer Profile ohne Proxy-Optionen behoben, Ticket #224.
 
 #### 1.18.0 ####
 - Neue Features
-	- Deaktiviert den Präfixfilter für benutzerdefinierte Nachrichtenklassen standardmäßig und macht ihn als allgemeine Option konfigurierbar, da der Windows-Suchdienst benötigt wurde und nicht in allen Setups verfügbar sind.
-	- Manuelle Schaltfläche "Nach Updates suchen" in der Info-Box hinzugefügt.
+	- Der Präfixfilter für benutzerdefinierte Nachrichtenklassen ist nun standardmäßig deaktiviert und als allgemeine Option einstellbar, da er den Windows-Suchdienst benötigt, der nicht überall verfügbar ist.
+	- Schaltfläche "Überprüfe auf Updates" im Über-Dialog hinzugefügt.
 - Fehlerbehebungen
-	- Bei Verwendung des Präfixfilters wurde eine korrekte Prüfung auf IsInstantSearchEnabled für den Store hinzugefügt.
-	- Nicht verwendete allgemeine Option DisplayAllProfilesAsGeneric wurde entfernt.
+	- Bei Verwendung des Präfixfilters wird IsInstantSearchEnabled für den Speicher nun richtig geprüft.
+	- Ungenutzte allgemeine Option DisplayAllProfilesAsGeneric entfernt.
 	- Nicht benötigte enableTaskSynchronization in app.config entfernt.
-	- Zuordnungsfehler in Warnungen für die Protokollierung geändert.
+	- Zuordnungsfehler werden nun als Warnungen protokolliert.
 
 #### 1.17.0 ####
 - Neue Features
-	- Verbesserte formatierte Ansicht für Synchronisierungsberichte mit der Möglichkeit, Outlook- und Server-Entitäten anzuzeigen, die Zuordnungswarnungen oder -fehler verursachen.
-	- Verbesserte Benutzeroberfläche. Erweiterte Optionen in Netzwerk- und Proxy-Optionen umbenannt und Schaltfläche in Servereinstellungen verschoben. Schaltfläche "Zuordnungskonfiguration" aus erweiterten Formularen in Hauptprofil-Konfigurationsformular verschoben.
-	- Verwenden des Präfixvergleichs in Outlook-Repositorys, um auch benutzerdefinierte Nachrichtenklassen zu filtern.
+	- Formatierte Ansicht für Synchronisationsreports verbessert. Outlook- und Server-Entitäten, die Warnungen oder Fehler bei der Zuordnung verursachen, können nun angezeigt werden.
+	- Benutzeroberfläche verbessert: "Erweiterte Optionen" in "Netzwerk- und Proxy-Optionen" umbenannt und die Schaltfläche in die Servereinstellungen verschoben. Die Schaltfläche für die Mapping-Konfiguration ist aus den erweiterten Optionen in das Hauptformular des Profils gewandert.
+	- In den Outlook-Repositories wird ein Präfixvergleich verwendet, um auch benutzerdefinierte Nachrichtenklassen zu filtern.
 - Fehlerbehebungen
-	- Testeinstellungen behoben und Outlook-Aufgabenordner nicht für Google-Kalender, sondern nur für eine Google-Jobliste zugelassen.
-	- Die BackColor aller UI-Formulare und Textfelder wurde in SystemColors.Window geändert.
-	- Problem mit der Wortänderung im Änderungsprotokoll des Update-Fensters behoben und die Größe des Fensters wurde geändert. Feature-Request 24.
-	- Leeres Passwort verwendet, wenn das Entschlüsseln des Passworts fehlschlägt, Ticket #165.
+	- Einstellungstest korrigiert: Ein Outlook-Aufgabenordner ist nur noch für eine Google-Aufgabenliste zulässig, nicht für einen Google-Kalender.
+	- Hintergrundfarbe aller Formulare und Textfelder in SystemColors.Window geändert.
+	- Zeilenumbruch im Änderungsprotokoll des Update-Fensters korrigiert. Die Größe des Fensters lässt sich nun ändern, Feature-Request 24.
+	- Schlägt das Entschlüsseln des Passworts fehl, wird ein leeres Passwort verwendet, Ticket #165.
 
 #### 1.16.0 ####
 - Neue Features
-	- Google Aufgabenunterstützung hinzugefügt. Sie können Google-Joblisten mit Outlook-Aufgabenordnern über Google Task Api synchronisieren. Verwenden Sie einfach ein Google-Profil, wählen Sie einen Aufgabenordner aus und führen Sie eine automatische Erkennung durch, um die Google-Jobliste auszuwählen.
-	- UpdateChecker verbessert, Schaltfläche hinzufügen, um die neue Version automatisch herunterzuladen, zu extrahieren und das Installationsprogramm zu starten.
-	- Verbesserte Synchronisationsberichte mit formatierter Ansicht.
-	- Kleine Verbesserungen der Benutzeroberfläche und Layoutänderungen.
-	- Link zu Hilfesite und Wiki in About Dialog hinzugefügt.
-	- Verbesserte Autodiscovery in Google-Profilen und Schaltfläche zum Hinzufügen einer neuen Autodiscovery.
+	- Unterstützung für Google Tasks hinzugefügt. Google-Aufgabenlisten lassen sich über die Google Task API mit Outlook-Aufgabenordnern synchronisieren. Verwenden Sie dazu ein Google-Profil, wählen Sie einen Aufgabenordner aus und starten Sie die automatische Erkennung, um die Google-Aufgabenliste auszuwählen.
+	- UpdateChecker verbessert und Schaltfläche hinzugefügt, die die neue Version automatisch herunterlädt, entpackt und das Installationsprogramm startet.
+	- Synchronisationsreports mit formatierter Ansicht verbessert.
+	- Kleinere Verbesserungen der Benutzeroberfläche und Layoutänderungen.
+	- Links zu Hilfeseite und Wiki im Über-Dialog hinzugefügt.
+	- Automatische Erkennung in Google-Profilen verbessert und Schaltfläche zum erneuten Starten hinzugefügt.
 - Fehlerbehebungen
-	- Behobener Workaround für leere Sammlungen des Synology NAS, die fälschlicherweise 404 NotFound zurückgeben. Ticket #203.
-	- Löschen durchführen und neu erstellen, wenn ein Update für ein Google-Ereignis den HTTP-Fehler 403 zurückgibt. Ticket #205.
-	- Protokollierung der UI der Serverressource in Synchronisierungsberichten korrigiert.
+	- Workaround für leere Sammlungen auf Synology NAS korrigiert, die fälschlicherweise 404 NotFound zurückgeben, Ticket #203.
+	- Gibt das Aktualisieren eines Google-Ereignisses den HTTP-Fehler 403 zurück, wird das Ereignis gelöscht und neu erstellt, Ticket #205.
+	- Protokollierung des Serverressourcen-URI in Synchronisationsreports korrigiert.
 	- Falsche Behandlung von Ordnern in OutlookTaskRepository behoben.
-	- Ordnungsgemäßes disposen des WebClients in UpdateChecker- und IsOnline-Prüfung.
+	- WebClient wird in UpdateChecker und bei der IsOnline-Prüfung richtig freigegeben.
 
 #### 1.15.0 ####
-- WARNUNG: Diese Version ändert die interne Cache-Struktur. Beim Downgrade auf eine ältere Version wird der Cache gelöscht und eine neue Anfangssynchronisierung durchgeführt!
+- **WARNUNG**: Diese Version ändert die interne Cache-Struktur. Bei einem Downgrade auf eine ältere Version wird der Cache gelöscht und eine neue Erstsynchronisation durchgeführt!
 - Neue Features
-	- Verbesserte Behandlung von Uris, Verwendung der benutzerdefinierten Klasse WebResourceName anstelle von System.Uri zum Identifizieren von WebDAV-Ressourcen. Dies sollte verschiedene Probleme mit Dateinamen mit falsch codierten Sonderzeichen wie Schrägstrichen oder Leerzeichen speziell für Owncloud beheben, siehe Ticket #193 und Diskussionen.
-	- Erweiterte Option für die präemptive Authentifizierung hinzugefügt und für neue Profile als Standard festgelegt, Feature-Request von Ticket #198.
-	- Optionen-Tabs ziehbar gemacht.
-	- Löschen von Caches, wenn sie eine andere Version als die erforderliche Version haben, und Implementieren der Cache-Konvertierung von Version 0 in 1.
-	- InitialTaskEntityMatcher wurde verbessert und außerdem Start und Fälligkeitsdatum verglichen, falls dies für übereinstimmende Aufgaben verfügbar ist.
+	- Behandlung von URIs verbessert. WebDAV-Ressourcen werden über die eigene Klasse WebResourceName statt über System.Uri identifiziert. Das sollte verschiedene Probleme mit Dateinamen beheben, die falsch kodierte Sonderzeichen wie Schrägstriche oder Leerzeichen enthalten, insbesondere bei ownCloud, siehe Ticket #193 und Diskussionen.
+	- Erweiterte Option für die präemptive Authentifizierung hinzugefügt und für neue Profile als Standard gesetzt, Feature-Request aus Ticket #198.
+	- Tabs in den Optionen lassen sich nun verschieben.
+	- Caches mit einer anderen als der erforderlichen Version werden gelöscht. Konvertierung des Caches von Version 0 auf 1 implementiert.
+	- InitialTaskEntityMatcher verbessert. Beim Abgleich von Aufgaben werden auch Beginn und Fälligkeit verglichen, sofern vorhanden.
 - Fehlerbehebungen
-	- Setzen des PatternEndDate of Recurrence auf PatternStartDate, wenn es vor dem Start im Ereignis ein ungültiges Datum ist, um die COMException zu vermeiden. Ticket #197.
-	- Task nicht in lokaler Zeitzone abschließen, COMPLETED von vtodo muss in UTC sein, Korrektur der Regression in 1.14.0 wurde vorgenommen.
-	- UTC-Konvertierung in InitialEventEntityMatcher wurde vermieden und lokale Zeitzone verwendet, um Nullreferenzausnahmen aus der Dday.iCal-Bibliothek in einigen seltsamen Zeitzonenfällen zu vermeiden. (Ticket #154) Korrigiert auch den Abgleich alltäglicher Ereignisse und prüft, ob das Datum passt.
-	- COMException abfangen, wenn AddressEntryUserType of Recipient abgerufen wird. Ticket 109 von Github.
+	- PatternEndDate einer Wiederholung wird auf PatternStartDate gesetzt, wenn es ungültig vor dem Beginn des VEVENT liegt, um eine COMException zu vermeiden, Ticket #197.
+	- Das Erledigungsdatum von Aufgaben wird nicht mehr in lokaler Zeitzone gesetzt, da COMPLETED eines VTODO in UTC sein muss. Das behebt eine Regression aus 1.14.0.
+	- UTC-Umrechnung in InitialEventEntityMatcher vermieden und lokale Zeitzone verwendet, um NullReferenceExceptions der Bibliothek DDay.iCal bei einigen ungewöhnlichen Zeitzonen zu vermeiden, Ticket #154. Außerdem Abgleich ganztägiger Ereignisse korrigiert, das Datum wird nun geprüft.
+	- COMException beim Abrufen von AddressEntryUserType eines Empfängers wird abgefangen, GitHub-Issue #109.
 
 #### 1.14.2 ####
 - Fehlerbehebungen
-	- Behebung jedes Arbeitstages und Vermeidung von INTERVAL = 0, das falsch aus dem Outlook-Objektmodell festgelegt wurde, behebt ein Problem mit bestimmten Versionen von SabreDAV / OwnCloud, wobei INTERVAL = 0 zu einem internen Serverfehler führt
-	- Es wurde auch eine mögliche ArgumentException in MapRecurrence1To2 abgefangen, wenn versucht wird, AppointmentItem eines geänderten Vorkommens abzurufen.
-	- Verbesserter Umgang mit DECLINED und abgesagten Meetings.
-	- Präfix AppointmentItem Betreff mit "Abgebrochen:", wenn der Ereignisstatus ABBRUCH ist.
-	- Verwendet die Erweiterung .vcf anstelle von .vcs für neu erstellte Vcards.
-	- Verbesserte Zuordnung von Telefonnummern, Zuordnung von Outlook OtherPhoneNumber und OtherFaxNumber und Festlegen von TYPE = MAIN für PrimaryPhoneNumber.
-	- Verbesserte Zuordnung von HOME- und WORK-URLs für Vcards.
-	- Refactored IsOnline () überprüft, um Probleme in Proxy-Umgebungen zu vermeiden, Ticket #189.
+	- Wiederholung an jedem Arbeitstag korrigiert und INTERVAL=0 vermieden, das vom Outlook-Objektmodell falsch gesetzt wird. Das behebt ein Problem mit bestimmten Versionen von SabreDAV/ownCloud, bei denen INTERVAL=0 zu einem internen Serverfehler führt.
+	- Mögliche ArgumentException in MapRecurrence1To2 beim Abrufen des AppointmentItem eines geänderten Serientermins wird ebenfalls abgefangen.
+	- Umgang mit abgelehnten (DECLINED) und abgesagten Besprechungen verbessert.
+	- Dem Betreff des AppointmentItem wird "Cancelled: " vorangestellt, wenn der Status des Ereignisses CANCELLED ist.
+	- Neu erstellte vCards erhalten die Endung .vcf statt .vcs.
+	- Zuordnung von Telefonnummern verbessert: Outlook OtherPhoneNumber und OtherFaxNumber werden zugeordnet und PrimaryPhoneNumber erhält TYPE=MAIN.
+	- Zuordnung von HOME- und WORK-URLs für vCards verbessert.
+	- IsOnline()-Prüfung überarbeitet, um Probleme in Proxy-Umgebungen zu vermeiden, Ticket #189.
 
 #### 1.14.0 ####
 - Neue Features
-	- Überspringen der Synchronisierungsläufe. Wenn das Netzwerk nicht verfügbar ist, um in diesem Fall Fehlerberichte zu vermeiden, wurde eine allgemeine Option zum Überprüfen der Internetverbindung mit der DNS-Abfrage zu www.google.com hinzugefügt. Wenn Sie sich in einem lokalen Netzwerk befinden, ohne dns oder google.com blockiert zu haben, deaktivieren Sie diese Option.
-	- Implementierte Konfigurationsoptionen für die Ereigniszuordnung zum Synchronisieren des privaten Flags mit CLASS: CONFIDENTIAL und umgekehrt, Feature-Request 15.
+	- Synchronisationsläufe werden übersprungen, wenn das Netzwerk nicht verfügbar ist, um Fehlerreports zu vermeiden. Eine neue allgemeine Option prüft die Internetverbindung mit einer DNS-Abfrage von www.google.com. Deaktivieren Sie diese Option in lokalen Netzwerken ohne DNS oder mit blockiertem google.com.
+	- Optionen in EventMappingConfiguration implementiert, um das Flag "Privat" mit CLASS:CONFIDENTIAL zu synchronisieren und umgekehrt, Feature-Request 15.
 - Fehlerbehebungen
-	- Das Mapping von Outlook-Taskdaten zu DTSTART und DUE wurde korrigiert. Für den Start wird die lokale Zeitzone und die Uhrzeit 00:00:00 verwendet, für fällige Werte 23:59:59. DURATION wird entfernt, um RFC 5545-kompatibel zu sein. Siehe Ticket #170. Verwendet auch localtime für COMPLETED anstelle von UTC, um konsistent zu sein, und korrigiert VTIMEZONE-DST-Regeln für Aufgaben.
-	- Feste jährliche Wiederholung mit Intervall = 1 für Aufgaben.
-	- Nicht erkannte PARTSTAT-Behandlung wie bei NEEDS-ACTION gemäß RFC 5545.
-	- Zuordnung von Teilnehmern mit Typ Ressource / Raum oder unbekannter Rolle behoben, X-LOCATION der Typ Ressource zuordnen, CUTYPE = RESOURCE für Ressourcen festgelegt.
-	- COMException beim Festlegen des Wiederholungsintervalls abgefangen und ungültige Termine für Termine und Aufgaben ignoriert. Ticket #174.
-	- Protokollierung der UID von Ereignissen für Wiederholungsfehler behoben.
-	- Vermeidung einer COMException für ungültigen Organiser in MapAttendeesAndOrganizer2To1, Überspringen des Organisators, wenn keine E-Mail und kein gültiger CN vorhanden ist.
-	- In den VTIMEZONE-Definitionen vor der Deserialisierung von icaldata das Jahr 0001 durch 1970 ersetzt, da DDay.iCal ansonsten extrem langsam ist und für emClient erforderlich ist, siehe Ticket #150.
+	- Zuordnung der Outlook-Aufgabendaten zu DTSTART und DUE korrigiert. Für den Beginn wird 00:00:00 und für die Fälligkeit 23:59:59 in lokaler Zeitzone verwendet und DURATION entfernt, um RFC 5545 zu entsprechen, siehe Ticket #170. Einheitlich wird auch für COMPLETED die lokale Zeit statt UTC verwendet. Sommerzeitregeln in VTIMEZONE für Aufgaben korrigiert.
+	- Jährliche Wiederholung mit Intervall=1 für Aufgaben korrigiert.
+	- Nicht erkannte PARTSTAT-Werte werden gemäß RFC 5545 wie NEEDS-ACTION behandelt.
+	- Zuordnung von Teilnehmern vom Typ Ressource/Raum oder mit unbekannter Rolle korrigiert. X-LOCATION wird dem Typ Ressource zugeordnet und Ressourcen erhalten CUTYPE=RESOURCE.
+	- COMException beim Setzen des Wiederholungsintervalls wird abgefangen. Ungültige Intervalle werden bei Terminen und Aufgaben ignoriert, Ticket #174.
+	- Protokollierung der UID von Ereignissen bei Wiederholungsfehlern korrigiert.
+	- COMException bei ungültigem Organisator in MapAttendeesAndOrganizer2To1 vermieden. Der Organisator wird übersprungen, wenn weder E-Mail noch CN gültig sind.
+	- In VTIMEZONE-Definitionen wird vor dem Deserialisieren der iCal-Daten das Jahr 0001 durch 1970 ersetzt, da DDay.iCal sonst extrem langsam ist. Erforderlich für eM Client, siehe Ticket #150.
 
 #### 1.13.2 ####
 - Fehlerbehebungen
-	- SetOrganizer und GetMailUrl in EventEntityMapper umgeändert, um Nullreferenzausnahmen zu vermeiden und COMExceptions abzufangen.
-	- COMExceptions beim Zugriff auf die Zeitzone von AppointmentItem und Fallback auf UTC in diesem Fall abgefangen.
-	- COMException abgefangen, wenn AppointmentItem einer Ausnahme nicht vorhanden ist, ignoriert diese Ausnahme, da die Änderungen nicht abgerufen werden können. Dies geschieht, wenn sich das wiederkehrende Ereignis nicht in der lokalen Outlook-Zeitzone befindet.
-	- Zeilenumbrüche in newFeaturesTextBox eingestellt, um die neuen Funktionen besser lesbar zu machen, Feature-Request 24.
-	- Ungültige DTEND-Werte von Ereignissen geprüft und COMException abgefangen, wenn versucht wird, EndTime festzulegen, verwendet in diesen Fällen DTSTART.
-	- COMException in GetEvent Organizer() abgefangen, Probleme mit OL2007 behoben.
+	- SetOrganizer und GetMailUrl in EventEntityMapper überarbeitet, um NullReferenceExceptions zu vermeiden und COMExceptions abzufangen.
+	- COMExceptions beim Zugriff auf die Zeitzone eines AppointmentItem werden abgefangen. In diesem Fall wird UTC verwendet.
+	- COMException wird abgefangen, wenn das AppointmentItem einer Ausnahme nicht existiert. Die Ausnahme wird dann ignoriert, da sich die Änderungen nicht abrufen lassen. Das passiert, wenn das wiederkehrende Ereignis nicht in der lokalen Outlook-Zeitzone liegt.
+	- Zeilenumbruch in newFeaturesTextBox aktiviert, damit die neuen Funktionen besser lesbar sind, Feature-Request 24.
+	- VEVENTs werden auf ungültiges DTEND geprüft. Die COMException beim Setzen von EndTime wird abgefangen und stattdessen DTSTART verwendet.
+	- COMException in GetEventOrganizer() wird abgefangen. Das behebt Probleme mit Outlook 2007.
 	- Mögliche NullReferenceExceptions in MapAttendeesandOrganizer2To1 vermieden.
-	- Mögliche COMException in MapOrganizer1To2 abgefangen.
-	- UriFormatException wurde auch in Map2To1 abgefangen, wenn der Server ungültige E-Mail-Adressen der Teilnehmer sendet, Ticket #168.
+	- Mögliche COMException in MapOrganizer1To2 wird abgefangen.
+	- UriFormatException wird auch in Map2To1 abgefangen, wenn der Server ungültige E-Mail-Adressen für Teilnehmer sendet, Ticket #168.
 
 #### 1.13.0 ####
 - Neue Features
-	- Unterstützung für GMX-Kalender wurde hinzugefügt. In UTC müssen neue Ereignisse erstellt werden. Siehe Abschnitt GMX in README.
-	- Konfiguration der Protokoll- und Protokollebene unter "Allgemeine Optionen" anzeigen / löschen. (Feature 22)
-	- Hinzufügen von zusätzlich "1 Minute" und "2 Minuten" zu den verfügbaren Synchronisierungsintervallen nach mehrfacher Anforderung.
-	- Option zum Deaktivieren der Zuordnung von Kontaktfotos in ContactMappingConfiguration hinzugefügt, da es in OL 2007 nicht ordnungsgemäß funktioniert.
+	- Unterstützung für den GMX-Kalender hinzugefügt. Neue Ereignisse müssen in UTC erstellt werden, siehe Abschnitt GMX in der README.
+	- Anzeigen und Löschen des Protokolls sowie Auswahl des Log-Levels in den allgemeinen Optionen implementiert (Feature-Request 22).
+	- Synchronisationsintervalle von 1 und 2 Minuten nach mehrfacher Nachfrage hinzugefügt.
+	- Option in ContactMappingConfiguration hinzugefügt, um die Zuordnung von Kontaktfotos zu deaktivieren, da sie in Outlook 2007 nicht richtig funktioniert.
 - Fehlerbehebungen
-	- EnsureSynchronizationContext bei Rückrufen von Outlook behebt Fehler beim Anzeigen von Synchronisationsberichten, wenn Elemente sofort nach Änderungen synchronisiert werden.
-	- Keine leeren Abfragen an Repositorys durchführen, behebt HTTP 400-Fehler mit GMX.
-	- Die Verwendung von PR_MESSAGE_CLASS zum Filtern von AppointmentItems / TaskItems in OutlookRepositories sollte Casting-Fehler beheben, wenn sich andere Elemente im Ordner befinden.
-	- Das Layout der Tasten in MappingConfiguration und OptionsDisplay wurde korrigiert.
-	- EventMappingConfiguration wurde hinzugefügt, um Ereignisse in UTC zu erstellen, die beispielsweise für GMX erforderlich sind, da die lokale Windows-Zeitzone zum HTTP 403-Fehler führt. Ticket #162.
-	- System.UnauthorizedAccessExceptions in ContactEntityMapper abfangen.
-	- Startcode nur einmal ausgeführt, sollte Fehler in Ticket #161 beheben.
-	- Vermeidet die NullreferenceException, wenn AdressEntry des Empfängers nicht abgerufen werden kann, Ticket #163.
+	- EnsureSynchronizationContext wird bei Callbacks aus Outlook aufgerufen. Das behebt Fehler beim Anzeigen von Synchronisationsreports, wenn Elemente sofort nach Änderungen synchronisiert werden.
+	- Repositories werden nicht mehr mit leeren Abfragen aufgerufen. Das behebt HTTP-400-Fehler mit GMX.
+	- In den OutlookRepositories wird über PR_MESSAGE_CLASS nur nach AppointmentItems/TaskItems gefiltert. Das sollte Konvertierungsfehler beheben, wenn andere Elemente im Ordner liegen.
+	- Layout der Schaltflächen in MappingConfiguration und OptionsDisplay korrigiert.
+	- Option in EventMappingConfiguration hinzugefügt, um Ereignisse in UTC zu erstellen. Das ist z. B. für GMX nötig, da die lokale Windows-Zeitzone dort zum HTTP-Fehler 403 führt, Ticket #162.
+	- System.UnauthorizedAccessExceptions in ContactEntityMapper werden abgefangen.
+	- Startcode wird nur noch einmal ausgeführt. Das sollte den Fehler aus Ticket #161 beheben.
+	- NullReferenceException vermieden, wenn AddressEntry eines Empfängers nicht abgerufen werden kann, Ticket #163.
 
 #### 1.12.0 ####
 - Neue Features
-	- Übereinstimmende hinzugefügte Entitäten bei jedem Synchronisierungslauf sollten Verdoppelungen und Fehler vermeiden, wenn dasselbe Ereignis in Server und Client hinzugefügt wird, z. eine (automatisch akzeptierte) Einladung zum Meeting.
-	- Schaltfläche "Cache zurücksetzen" hinzugefügt, um den Synchronisierungscache zu löschen und eine neue anfängliche Synchronisierung mit dem nächsten Synchronisierungslauf zu starten.
-	- Der zugehörige Geburtstagstermin wird gelöscht, wenn ContactItem in Outlook gelöscht wird. Feature #21.
-	- Bereinigt veraltete Synchronisationsberichte mit konfigurierbarer Zeitspanne.
+	- Hinzugefügte Entitäten werden bei jedem Synchronisationslauf abgeglichen. Das sollte Duplikate und Fehler vermeiden, wenn dasselbe Ereignis auf Server und Client hinzugefügt wird, z. B. eine (automatisch angenommene) Besprechungseinladung.
+	- Schaltfläche zum Zurücksetzen des Caches hinzugefügt. Sie löscht den Sync-Cache und startet beim nächsten Synchronisationslauf eine neue Erstsynchronisation.
+	- Der zugehörige Geburtstagstermin wird gelöscht, wenn ein ContactItem in Outlook gelöscht wird, Feature-Request 21.
+	- Veraltete Synchronisationsreports werden nach einer einstellbaren Zeitspanne bereinigt.
 - Fehlerbehebungen
-	- Probleme behoben, die aufgrund des Ladeverhaltens von Steuerelementen auftreten konnten.
-	- Das Exportieren von DateCompleted für Tasks wurde korrigiert, laut RFC muss es sich um einen DATE-TIME-Wert handeln, siehe Ticket #156.
-	- Datum wurde für Aufgaben von UTC in lokales Datum konvertiert, wenn eine Zuordnung zu Outlook vorgenommen wurde.
-	- Hinzufügen von Berichten zu ToolBar-Schaltflächen für OL2007.
-	- Meeting-Antwort nur aktualisiert, wenn MapAttendees in MappingConfiguration festgelegt ist.
-	- Feste jährliche Wiederholung mit Intervall = 1, von Jonathan Westerholt zur Verfügung gestellter Patch, Ticket #159.
-	- Zurücksetzen von "Verwenden von GlobalAppointmentID für neue Ereignisse anstelle einer zufälligen Guid, um das Verdoppeln von Ereignissen aus Einladungen für den eigenen Teilnehmer zu vermeiden". Dies führte zu Problemen mit Google, wenn gelöschte Ereignisse mit derselben UID wiederhergestellt wurden.
-	- Bereinigt veraltete Synchronisationsberichte.
-	- Kontextmenü hinzugefügt, mit dem das Cache-Verzeichnis auch für den Google-Profiltyp geöffnet werden kann.
-	- Die neue Registerkarte in OptionsForm ausgewählt, wenn ein neues Profil hinzugefügt wird.
+	- Probleme behoben, die durch das Ladeverhalten von Steuerelementen auftreten konnten.
+	- Export von DateCompleted für Aufgaben korrigiert. Laut RFC muss es ein DATE-TIME-Wert sein, siehe Ticket #156.
+	- DateCompleted wird für Aufgaben bei der Zuordnung nach Outlook von UTC in das lokale Datum umgerechnet.
+	- Reports zu den Schaltflächen der Symbolleiste in Outlook 2007 hinzugefügt.
+	- Antworten auf Besprechungen werden nur aktualisiert, wenn MapAttendees in MappingConfiguration gesetzt ist.
+	- Jährliche Wiederholung mit Intervall=1 korrigiert, Patch von Jonathan Westerholt, Ticket #159.
+	- "GlobalAppointmentID für neue Ereignisse statt einer zufälligen GUID verwenden, um doppelte Ereignisse durch Einladungen für den eigenen Teilnehmer zu vermeiden" rückgängig gemacht. Das führte zu Problemen mit Google, wenn gelöschte Ereignisse mit derselben UID neu erstellt wurden.
+	- Veraltete Synchronisationsreports werden bereinigt.
+	- Kontextmenü zum Öffnen des Cache-Verzeichnisses auch für den Google-Profiltyp hinzugefügt.
+	- In OptionsForm wird der neue Tab ausgewählt, wenn ein neues Profil hinzugefügt wird.
 
 #### 1.11.0 ####
 - Neue Features
-	- Erweiterte Protokollierung und konfigurierbare Synchronisationsberichte nach jedem Synchronisierungslauf. Sie können konfigurieren, ob Berichte für jeden Synchronisierungslauf erstellt werden sollen oder nur, wenn Fehler oder Warnungen auftreten und ob die Berichte sofort nach dem Synchronisierungslauf angezeigt werden sollen. Sie können Berichte auch im Berichtsfenster löschen oder komprimieren.
+	- Erweiterte Protokollierung und konfigurierbare Synchronisationsreports nach jedem Synchronisationslauf. Sie können einstellen, ob Reports für jeden Lauf oder nur bei Fehlern oder Warnungen erstellt und ob sie direkt danach angezeigt werden. Im Reports-Fenster lassen sich Reports auch löschen oder als ZIP-Datei speichern.
 	- Unterstützung für Zoho Calendar, Patch von Suki Hirata <thirata@outlook.com>
 - Fehlerbehebungen
-	- Übliche Mapping-Funktionen für Ereignisse und Aufgaben werden herausgefiltert und die Priorität 1-9 gemäß RFC5545 zugeordnet 
+	- Gemeinsame Zuordnungsfunktionen für Ereignisse und Aufgaben ausgelagert und Prioritäten 1-9 gemäß RFC 5545 zugeordnet.
 
 #### 1.10.0 ####
 - Neue Features
-	- Möglichkeit hinzugefügt, Serverkalenderfarbe auf ausgewählte Kategorienfarbe einzustellen
-	- Ermöglicht die Angabe des Tastenkürzels der Kategorie und die Verbesserung der Benutzeroberfläche von EventMappingConfiguration
-	- Zeitplanungskonfigurationsoptionen zu EventMappingConfiguration hinzugefügt und RSVP für Teilnehmer festgelegt. (Sie können angeben, ob Sie SCHEDULE-AGENT einstellen möchten: CLIENT oder X-SOGO-SEND-APPOINTMENT-NOTIFICATIONS: NO für SOGo.)
+	- Die Farbe des Serverkalenders kann nun auf die ausgewählte Kategoriefarbe gesetzt werden.
+	- Das Tastenkürzel der Kategorie kann angegeben werden, Oberfläche von EventMappingConfiguration verbessert.
+	- Meeting-Einstellungen in EventMappingConfiguration hinzugefügt, für Teilnehmer wird RSVP gesetzt. (Sie können wählen, ob SCHEDULE-AGENT:CLIENT oder für SOGo X-SOGO-SEND-APPOINTMENT-NOTIFICATIONS:NO gesetzt wird.)
 - Fehlerbehebungen
-	- Es wurden einfache Anführungszeichen in der Kategorie-Filterzeichenfolge mit Escapezeichen versehen und in EventMappingConfiguration validiert. Es darf keine Kommas oder Semikola enthalten, um Ausnahmen zu vermeiden.
-	- Verwenden des DASL-Filters anstelle der JET-Syntax zum Beheben der Kategoriefilterung für OL 2010 (64-Bit)
-	- Berücksichtigung relativer Weiterleitungen. (behebt die Autodiscovery für einige Server basierend auf cpanel / horde)
-	- UTC-Konvertierung aus der Dday.iCal-Bibliothek für die bevorstehende Erinnerungsprüfung vermeiden.
-	- Verwenden von GlobalAppointmentID für neue Ereignisse anstelle einer zufälligen Guid, um das Verdoppeln von Ereignissen aus Einladungen für den eigenen Teilnehmer zu vermeiden.
-	
+	- Einfache Anführungszeichen im Kategoriefilter werden maskiert. Der Filter wird in EventMappingConfiguration validiert und darf keine Kommas oder Semikolons enthalten, um Ausnahmen zu vermeiden.
+	- DASL-Filter statt JET-Syntax verwendet, um den Kategoriefilter für Outlook 2010 (64 Bit) zu korrigieren.
+	- Relative Weiterleitungen werden berücksichtigt (korrigiert die automatische Erkennung für einige Server auf Basis von cPanel/Horde).
+	- UTC-Umrechnung der Bibliothek DDay.iCal bei der Prüfung auf zukünftige Erinnerungen vermieden.
+	- GlobalAppointmentID wird für neue Ereignisse statt einer zufälligen GUID verwendet, um doppelte Ereignisse durch Einladungen für den eigenen Teilnehmer zu vermeiden.
+
 #### 1.9.0 ####
 - Neue Features
-	- Zuordnen von CalDAV-Serverfarben zu Outlook-Kategorienfarben. Sie können die Kategoriefarbe manuell auswählen oder die Farbe vom Server abrufen und der nächsten unterstützten Outlook-Farbe zuordnen.
+	- Farben des CalDAV-Servers werden Outlook-Kategoriefarben zugeordnet. Die Kategoriefarbe lässt sich manuell auswählen oder vom Server laden und wird dann der ähnlichsten unterstützten Outlook-Farbe zugeordnet.
 - Fehlerbehebungen
-	- Verwendet keine umgebungsspezifischen Zeilenumbrüche für Daten, die an den Server gesendet werden.
-	- Uris, die in XML-Dokumente eingefügt werden, werden escaped.
-	- Nicht verwendete calDavReadWriteTimeout wurde aus der Konfiguration entfernt.
+	- In den an den Server gesendeten Daten werden keine umgebungsspezifischen Zeilenumbrüche mehr verwendet.
+	- URIs, die in XML-Dokumente eingefügt werden, werden maskiert.
+	- Ungenutztes calDavReadWriteTimeout aus der Konfiguration entfernt.
 
 #### 1.8.0 ####
 - Neue Features
-	- Filterung auf der Outlook-Seite hinzugefügt, so dass mehrere CalDAV-Kalender über eine Outlook-Kategorie in einem Outlook-Kalender synchronisiert werden können
-	- Mapping-Konfigurationsoptionen für Kontakte hinzugefügt (Mapping von Geburtstagen aktivieren oder deaktivieren, Feature #12).
-	- Entity-Version (Etag) beim Löschen bereitstellen und If-Match-Header festlegen
-	- Option hinzugefügt, um gerade anstehende Erinnerungen zu synchronisieren.
-	- Verbesserungen bei der AutoErmittlung: Ignoriert XML-Ausnahmen während der AutoErmittlung (wird für einige falsche owncloud-Serverpfade benötigt) und versucht, den Hostnamen auch ohne Pfad zu verwenden, wenn well-known nicht verfügbar, behebt die AutoErmittlung für posteo (https://posteo.de:8443), Anzeigen, wenn keine Ressourcen über bekannte URLs gefunden wurden.
+	- Filter auf Outlook-Seite hinzugefügt, sodass sich mehrere CalDAV-Kalender über eine Outlook-Kategorie in einen Outlook-Kalender synchronisieren lassen.
+	- Mapping-Optionen für Kontakte hinzugefügt (Zuordnung von Geburtstagen ein- oder ausschalten, Feature-Request 12).
+	- Beim Löschen wird die Version der Entität (ETag) übergeben und der If-Match-Header gesetzt.
+	- Option hinzugefügt, um nur zukünftige Erinnerungen zu synchronisieren.
+	- Automatische Erkennung verbessert: XML-Ausnahmen werden ignoriert (bei einigen falschen ownCloud-Serverpfaden nötig). Sind Well-known-URLs nicht verfügbar, wird auch der Hostname ohne Pfad versucht. Das korrigiert die Erkennung für Posteo (https://posteo.de:8443). Es wird angezeigt, wenn über Well-known-URLs keine Ressourcen gefunden wurden.
 - Fehlerbehebungen
-	- Filtert SOGo-Vlists (contenttype text / x-vlist) heraus, da diese momentan nicht analysiert werden können. Dadurch wird vermieden, dass Vlisten mit einer leeren Vcard synchronisiert werden und die Vlist zerstört wird, wenn Sie wieder mit SOGo synchronisieren.
-	- Beschneidet Kategorienamen für Ereignisse, Aufgaben und Kontakte bei der Zuordnung zu caldav.
-	- Verwendet ENCODING=b anstelle von BASE64 gemäß der vcard 3.0-Spezifikation für binäre Attribute.
+	- SOGo-VLISTs (Content-Type text/x-vlist) werden herausgefiltert, da sie derzeit nicht geparst werden können. So werden VLISTs nicht als leere vCard synchronisiert und beim Zurücksynchronisieren nach SOGo nicht zerstört.
+	- Leerzeichen am Anfang und Ende von Kategorienamen werden bei der Zuordnung von Ereignissen, Aufgaben und Kontakten zu CalDAV entfernt.
+	- Für binäre Attribute wird gemäß vCard-3.0-Spezifikation ENCODING=b statt BASE64 verwendet.
 
 #### 1.7.0 ####
 - Neue Features
-	- GUI-Neugestaltung für Google-Profile zur Vereinfachung der Einrichtung und automatischen Erkennung von Google-Konten. Beim Erstellen eines neuen Synchronisierungsprofils können Sie zwischen einem generischen CalDAV / CardDAV- und einem Google-Profil wählen. Für Google reicht es aus, die E-Mail-Adresse einzugeben. Die automatische Erkennung versucht, nach der Konfiguration von OAuth nach Ressourcen zu suchen.
-	- Verbesserungen der Autodisovery-Logik.
-	- Kalenderfarben werden jetzt in "AutoErmittlung" angezeigt. SelectResourceForm. Das Synchronisieren von Farben mit Outlook-Kategorien ist in Arbeit.
-	- Gruppenbeschriftung im Menüband hinzugefügt und ScreenTips und SuperTips festgelegt.
+	- Oberfläche für Google-Profile neu gestaltet, um Einrichtung und automatische Erkennung von Google-Konten zu vereinfachen. Beim Anlegen eines neuen Profils können Sie zwischen einem generischen CalDAV-/CardDAV-Profil und einem Google-Profil wählen. Für Google genügt die E-Mail-Adresse. Sobald OAuth eingerichtet ist, sucht die automatische Erkennung nach Ressourcen.
+	- Logik der automatischen Erkennung verbessert.
+	- Kalenderfarben werden nun in SelectResourceForm der automatischen Erkennung angezeigt. Das Synchronisieren von Farben mit Outlook-Kategorien ist in Arbeit.
+	- Gruppenbeschriftung im Menüband hinzugefügt sowie ScreenTips und SuperTips gesetzt.
 - Fehlerbehebungen
-	- Löscht alte Telefonnummern vor dem Update, behebt die Verdoppelung der Heimat- und Arbeitsnummern, Ticket #142.
-	- Änderungen der TabIndex-Ordnung, Ticket #140.
-	- Löscht den Profilcache auch bei einer Änderung des Benutzernamens, hilft bei der Änderung der Google-ID, Ticket #141.
-	- Löscht den Profil-Cache auch bei einer Änderung oder Deaktivierung des Zeitbereichsfilters. Ticket #138.
-	- Korrigiert calDavDateTimeFormatString und verwendet heute anstelle von jetzt Timer-Filter.
-	- Fügt Etags an Systemgrenzen fehlende Anführungszeichen hinzu.
+	- Telefonnummern in Outlook werden vor dem Aktualisieren geleert. Das behebt doppelte private und geschäftliche Nummern, Ticket #142.
+	- Reihenfolge der TabIndex-Werte geändert, Ticket #140.
+	- Der Profil-Cache wird auch gelöscht, wenn der Benutzername geändert wird. Das hilft beim Wechsel der Google-ID, Ticket #141.
+	- Der Profil-Cache wird auch gelöscht, wenn der Zeitfilter geändert oder deaktiviert wird, Ticket #138.
+	- calDavDateTimeFormatString korrigiert. Der Zeitfilter geht nun vom heutigen Tag statt vom aktuellen Zeitpunkt aus.
+	- Fehlende Anführungszeichen bei ETags an den Systemgrenzen ergänzt.
 
 #### 1.6.0 ####
 - Neue Features:
-	- Stellt die Entitätsversion (etag) für das Update bereit und setzt den If-Match-Header
-	- Implementiert einen eigenen vCardImprovedWriter, um Serialisierungsprobleme von vCardStandardWriter zu beheben und kostspielige Regex-Workarounds zu vermeiden
-	- Fügt TYPE = HOME für persönliche Homepages hinzu
+	- Beim Aktualisieren wird die Version der Entität (ETag) übergeben und der If-Match-Header gesetzt.
+	- Eigenen vCardImprovedWriter implementiert, um Serialisierungsprobleme des vCardStandardWriter zu beheben und aufwendige Regex-Workarounds zu vermeiden.
+	- TYPE=HOME für private Webseiten hinzugefügt.
 - Fehlerbehebungen:
-	- Behebt die Zuordnung von HomeFaxNumber für Vcards, Ticket #134.
-	- Protokolliert Ausnahmen während Verbindungstests und versucht nicht, Kalender oder Adressbücher für leere Homesets aufzulisten. Behebt das Problem #82 von Github.
-	- Behebt GetContacts für Yandex, da Yandex selbst mit einem etag das Verzeichnis selbst zurückgibt.
-	- Verbesserte Fehlerbehandlung.
-	- Behebt die für Yandex-Vcards erforderlichen TYPE-Subeigenschaften.
-	- Stellt sicher, dass Etag beim Hinzufügen in Entity-Repositorys in doppelte Anführungszeichen gesetzt wird, da einige Caldav-Server wie Yandex ETAGs ohne Anführungszeichen senden.
-	
+	- Zuordnung von HomeFaxNumber für vCards korrigiert, Ticket #134.
+	- Ausnahmen bei Verbindungstests werden protokolliert. Kalender und Adressbücher werden bei leeren Home-Sets nicht mehr aufgelistet, GitHub-Issue #82.
+	- GetContacts für Yandex korrigiert, da Yandex auch das Verzeichnis selbst mit einem ETag zurückgibt.
+	- Fehlerbehandlung verbessert.
+	- Für vCards von Yandex benötigte TYPE-Untereigenschaften korrigiert.
+	- Es wird sichergestellt, dass ETags beim Hinzufügen in den Entity-Repositories in doppelten Anführungszeichen stehen, da einige CalDAV-Server wie Yandex sie ohne Anführungszeichen senden.
+
 #### 1.5.4 ####
 - Neue Features:
-	- Allgemeine Optionen in der Benutzeroberfläche zum Ändern von SSL-Optionen und anderen globalen Einstellungen
-	- Option hinzugefügt, um Statusinformationen in Appdata\Roaming statt Local zu speichern. Ticket #125.
-	- Mapping-Konfigurationsoptionen für Termine hinzugefügt (Mapping von Erinnerungen, Teilnehmern oder Beschreibungstext aktivieren oder deaktivieren).
-	- Spendenlink zu About Dialog hinzugefügt.
-	- Kontextmenü zu Optionen hinzugefügt, wodurch das Cache-Verzeichnis geöffnet werden kann.
+	- Allgemeine Optionen in der Benutzeroberfläche zum Ändern der SSL-Optionen und anderer globaler Einstellungen hinzugefügt.
+	- Option hinzugefügt, um Statusinformationen in AppData\Roaming statt in Local zu speichern, Ticket #125.
+	- Mapping-Optionen für Termine hinzugefügt (Zuordnung von Erinnerungen, Teilnehmern oder Beschreibungstext ein- oder ausschalten).
+	- Spendenlink im Über-Dialog hinzugefügt.
+	- Kontextmenü zum Öffnen des Cache-Verzeichnisses in den Optionen hinzugefügt.
 - Fehlerbehebungen:
-	- Die Zuordnung der ORG-Eigenschaft zu CompanyName und der Abteilung für Vcards wurde korrigiert. Ticket #127.
-	- Fängt COM-Ausnahmen ab, wenn versucht wird, ungültige Outlook-Elemente in Repositorys hinzuzufügen, Ticket #130.
-	- Korrekturen für das Ausblenden relativer URLs für Entitäts-IDs, Ticket #129.
+	- Zuordnung der Eigenschaft ORG zu CompanyName und Department für vCards korrigiert, Ticket #127.
+	- COM-Ausnahmen beim Hinzufügen ungültiger Outlook-Elemente in Repositories werden abgefangen, Ticket #130.
+	- Auflösen maskierter Zeichen in relativen URLs für Entitäts-IDs korrigiert, Ticket #129.
 
 #### 1.5.3 ####
-- Vermeidet Nullreferenzausnahmen, die die Synchronisierung verhindert, wenn in der Konfigurationsdatei keine Proxy-Einstellungen vorhanden sind, Fehler #124.
-- Richten Sie den richtigen Mime-Text / Vcard ein, wenn Sie Kontakte platzieren.
+- NullReferenceException vermieden, die die Synchronisation verhinderte, wenn die Konfigurationsdatei keine Proxy-Einstellungen enthält, Fehler #124.
+- Beim Übertragen von Kontakten wird der richtige MIME-Typ text/vcard gesetzt.
 
 #### 1.5.2 ####
-- Löscht den Profil-Cache. Wenn der Outlook-Ordner oder der Caldav-Server-URL geändert wird, Ticket #117. Verhindert den Datenverlust und erzwingt in solchen Fällen eine neue Anfangssynchronisierung.
-- Fix für Linebreak-Probleme von OpenX-change, zusammengeführt von Pull-Request #79, danke an bjoernbusch.
+- Der Profil-Cache wird gelöscht, wenn der Outlook-Ordner oder die URL des CalDAV-Servers geändert wird, Ticket #117. Das verhindert Datenverlust und erzwingt in solchen Fällen eine neue Erstsynchronisation.
+- Probleme mit Zeilenumbrüchen bei Open-Xchange behoben, übernommen aus Pull-Request #79, danke an bjoernbusch.
 
 #### 1.5.1 ####
 - Neue Features:
-	- Unterstützung für die Proxy-Konfiguration in der GUI, um manuelle Proxy-Einstellungen festzulegen und Basic Auth- und NTLM-Proxies zuzulassen.
+	- Proxy-Konfiguration in der Benutzeroberfläche hinzugefügt. Damit lassen sich manuelle Proxy-Einstellungen sowie Proxys mit Basic Auth und NTLM verwenden.
 - Fehlerbehebungen:
-	- Verwendet ContactItemWrapper und lädt Elemente erneut, um eine zweite Synchronisierung mit einer geänderten Änderungszeit in Outlook zu vermeiden, siehe Ticket #111.
-	- Verhindert das Senden von Meeting-Antworten, wenn das Meeting selbst organisiert ist.
-	- Vermeidet unnötige Verbindungstests während der automatischen Erkennung, behebt die automatische Erkennung von Google CardDAV.
+	- ContactItemWrapper wird verwendet und Elemente werden neu geladen, um eine zweite Synchronisation durch eine veränderte Änderungszeit in Outlook zu vermeiden, siehe Ticket #111.
+	- Bei selbst organisierten Besprechungen wird keine Antwort mehr gesendet.
+	- Unnötige Verbindungstests bei der automatischen Erkennung vermieden. Das korrigiert die Erkennung für Google CardDAV.
 
 #### 1.5.0 ####
 - Neue Features:
-	- Autodiscovery für CardDAV-Adressbücher
-	- Änderungsgesteuerte Teilsynchronisierung (Terminelemente sofort nach Änderung in Outlook synchronisieren).
-	- Unterstützt den Yandex CalDAV-Server.
+	- Automatische Erkennung für CardDAV-Adressbücher.
+	- Änderungsgesteuerte Teilsynchronisation (Termine werden sofort nach einer Änderung in Outlook synchronisiert).
+	- Unterstützung für den CalDAV-Server von Yandex.
 	- Viele Verbesserungen für CardDAV.
-	- Fügt OAuth Scope für Google CardDAV hinzu.
+	- OAuth-Scope für Google CardDAV hinzugefügt.
 - Fehlerbehebungen:
-	- Korrigieren der Synchronisierung von Kontaktnotizen mit Umlauten.
-	- Deaktiviert TimeRangeFiltering, wenn der Kontaktordner ausgewählt wird.
-	- Stellt sicher, dass die FN von vcard nicht leer ist, da es ein MUST-Attribut ist (Bug #109).
-	- Mappe ZugriffKlassifizierung von Vcards.
-	- Stellt sicher, dass die vcard-UID auch in Updates nicht leer ist.
-	- Überspringt die Adressbuchsammlung selbst, wenn Vcards von Owncloud abgerufen werden.
-	- Verwendet eine vorhandene UID für Dateinamen in PUT-Anforderungen.
-	- Ruft ETAG über propfind ab, wenn es nicht im Header zurückgegeben wird, um Nullreferenz zu vermeiden.
-	- Überprüft auch das Schreibrecht beim Erkennen von Kalenderzugriffsrechten.
-	- Ordnet andere vcard-telefonnummern zu.
-	- Erkennt RevisionDate in vcard-Updates, falls verfügbar (Fehler #111).
-	- Behebt InitialEventEntityMatcher, wenn DTEnd null ist (Fehler #110).
-	- Filtert nur ContactItems in ContactRepository GetTable, um COM-Ausnahmen zu vermeiden, da derzeit keine Gruppen oder Verteilerlisten synchronisiert werden.
-	- Vermeidet Ausnahmen beim automatischen Erkennen von DoubleClick EventHandler, wenn Sie auf die Kopfzeile klicken.
+	- Synchronisation von Kontaktnotizen mit Umlauten korrigiert.
+	- TimeRangeFiltering wird deaktiviert, wenn ein Kontaktordner ausgewählt ist.
+	- Es wird sichergestellt, dass FN in vCards nicht leer ist, da es sich um ein Pflichtattribut handelt (Fehler #109).
+	- AccessClassification von vCards wird zugeordnet.
+	- Es wird sichergestellt, dass die UID von vCards auch bei Aktualisierungen nicht leer ist.
+	- Die Adressbuchsammlung selbst wird beim Abrufen von vCards aus ownCloud übersprungen.
+	- Für den Dateinamen in PUT-Anfragen wird die vorhandene UID verwendet.
+	- Das ETag wird per PROPFIND abgerufen, wenn es nicht im Header zurückgegeben wird, um eine NullReferenceException zu vermeiden.
+	- Beim Ermitteln der Zugriffsrechte auf Kalender wird auch das Schreibrecht geprüft.
+	- Weitere Telefonnummerntypen in vCards werden zugeordnet.
+	- RevisionDate wird bei vCard-Aktualisierungen berücksichtigt, falls vorhanden (Fehler #111).
+	- InitialEventEntityMatcher korrigiert, wenn DTEnd null ist (Fehler #110).
+	- In GetTable des ContactRepository wird nur nach ContactItems gefiltert, um COM-Ausnahmen zu vermeiden, da Gruppen und Verteilerlisten derzeit nicht synchronisiert werden.
+	- Ausnahme im DoubleClick-EventHandler der automatischen Erkennung beim Klick auf die Kopfzeile vermieden.
 
 #### 1.4.5 ####
-- Behebt Regex in der Problemumgehung für die DDay.iCal-Zeitzonenanalyse, sollte Bug #105 für die Synchronisierung mit Owncloud/Davdroid beheben.
-- Überarbeitung der Exdate-Generierung, um einige seltsame Elemente der Outlook Exception Collection zu umgehen, Fehler #91 und andere Wiederholungsausnahmen mit komplexen Mustern zu beheben.
+- Regex im Workaround für das Parsen von Zeitzonen in DDay.iCal korrigiert. Das sollte Fehler #105 beim Synchronisieren mit ownCloud/DAVdroid beheben.
+- Erzeugung der EXDATEs überarbeitet, um fehlende Elemente in der Exception Collection von Outlook zu umgehen. Das behebt Fehler #91 und andere Wiederholungsausnahmen mit komplexen Mustern.
 
 #### 1.4.4 ####
-- Ein weiterer Fix für die VTIMEZONE-Definition für Google, behebt hoffentlich die Fehler mit den Zeitzonen in den USA und in Moskau.
-- Fügt eine UID hinzu, wenn vCard erstellt wird. Die RFC-UID ist obligatorisch.
-- Ein weiterer Fix für Wiederholungsausnahmen und -daten für Bug #101.
-- Behandelt Ausnahmen beim Aktualisieren von Outlook-Ordnern oder beim Laden des Profils beim Start.
+- Weitere Korrektur der VTIMEZONE-Definition für Google. Das behebt hoffentlich die Probleme mit den Zeitzonen der USA und Moskaus.
+- Beim Erstellen einer vCard wird eine UID hinzugefügt, da sie laut RFC verpflichtend ist.
+- Weitere Korrektur für Wiederholungsausnahmen und EXDATEs, Fehler #101.
+- Ausnahmen beim Aktualisieren von Outlook-Ordnern und beim Laden der Profile während des Starts werden behandelt.
 
 #### 1.4.3 ####
-- Eine weitere DDay.iCal Workaround, um die TIMEZONE-Generierung für Zeitzonen mit sich ändernden DST-Regeln wie Moskau oder Kairo festzulegen.
-- bugfix: Verwendet die Zeitzonen-ID zum Vergleich und vermeidet den Export von doppelten TIMEZONE-Definitionen.
-- Optionen hizugefügt, um Keepalive nicht zu verwenden und ungültige Header zu akzeptieren.
+- Weiterer Workaround für DDay.iCal, um die Erzeugung von VTIMEZONE für Zeitzonen mit wechselnden Sommerzeitregeln wie Moskau oder Kairo zu korrigieren.
+- Fehlerbehebung: Für den Vergleich wird die Zeitzonen-ID verwendet, damit VTIMEZONE-Definitionen nicht doppelt exportiert werden.
+- Optionen hinzugefügt, um Keep-Alive abzuschalten und ungültige Header zu akzeptieren.
 
 #### 1.4.2 ####
-- Verwendet StartTimeZone und EndTimeZone von Ereignissen, wenn sie sich von der Systemzeitzone unterscheiden.
-- Ordnet Server-Zeitzonen Windows-Zeitzonen zu und legt die Zeit in StartTimeZone fest, um wiederkehrende Ereignisse zu beheben, die DST-Verschiebungen umfassen (behebt Fehler #94).
-- Behebt viele Fälle, in denen Mapping-Wiederholungsausnahmen auftreten und über DST-Änderungen oder wenn sich Outlook und Server in unterschiedlichen Zeitzonen befinden.
-- Fix für Bug #101, falsche Exdate-Berechnung.
-- Korrektur der ursprünglichen Datumsberechnung für Wiederholungsausnahmen, wenn sie sich am Vortag in UTC befinden.
-- Exportiert keine historischen Zeitzonen vor 1970.
+- StartTimeZone und EndTimeZone von Ereignissen werden verwendet, wenn sie von der Systemzeitzone abweichen.
+- Zeitzonen des Servers werden Windows-Zeitzonen zugeordnet und die Zeit in StartTimeZone gesetzt. Das korrigiert wiederkehrende Ereignisse, die über eine Zeitumstellung hinweggehen (behebt Fehler #94).
+- Viele Fälle korrigiert, in denen Wiederholungsausnahmen über Zeitumstellungen hinweg oder bei unterschiedlichen Zeitzonen von Outlook und Server falsch zugeordnet oder nicht gefunden wurden.
+- Fehler #101, falsche Berechnung der EXDATEs, behoben.
+- Berechnung von originalDate bei Wiederholungsausnahmen korrigiert, wenn diese in UTC auf den Vortag fallen.
+- Historische Zeitzonendaten vor 1970 werden nicht exportiert.
 
 #### 1.4.1 ####
-- Fügt die Zuordnung von IMAddress für Kontakte hinzu.
-- Fügt Zuordnung von Kontaktnotizen hinzu.
-- Behebt die vcard-Zuordnung für Faxnummern und andere Adressarten.
-- Fügt einen Doppelklick-Ereignishandler für die AutoErmittlung hinzu.
-- Das Verhalten von TestConnection wurde korrigiert, so dass das Abbrechen der automatischen Erkennung funktioniert.
-- Fügt das Mapping von Kontaktfotos hinzu.
+- Zuordnung von IMAddress für Kontakte hinzugefügt.
+- Zuordnung von Kontaktnotizen hinzugefügt.
+- vCard-Zuordnung für Faxnummern und den Adresstyp "Weitere" korrigiert.
+- Doppelklick in der automatischen Erkennung hinzugefügt.
+- Verhalten von TestConnection korrigiert, sodass sich die automatische Erkennung abbrechen lässt.
+- Zuordnung von Kontaktfotos hinzugefügt.
 - Zuordnung von FormattedName für Kontakte.
-- Fügt Mapping für X509-Zertifikate für Kontakte (z. B. S / MIME) zum Attribut vCard KEY hinzu.
-- Implementiert EmailAddress Mapping für Exchange-Kontakte (Typ "EX").
+- Zuordnung von X.509-Zertifikaten für Kontakte (z. B. S/MIME) zum vCard-Attribut KEY hinzugefügt.
+- Zuordnung von EmailAddress für Exchange-Kontakte (Typ "EX") implementiert.
 
 #### 1.4.0 ####
-- Anfängliche CardDAV-Unterstützung zum Synchronisieren von Kontakten (Alpha).
-- Refactoring des Autodiscovery.
-- Korrigiert Optionen und Schaltflächen für Outlook 2007.
+- Erste CardDAV-Unterstützung zum Synchronisieren von Kontakten (Alpha).
+- Automatische Erkennung überarbeitet.
+- Schaltflächen für Optionen und Über in Outlook 2007 korrigiert.
 
 #### 1.3.4 ####
-- Fügt Unterstützung für Outlook 2007 hinzu, Credits an PierreMarieBaty (Pull-Request #67).
-- Refactoring des Autodiscovery.
-- Refactoring von URL-Validierung und Testeinstellungen
-- Option hinzugefügt, um Synchronisierungseinstellungen automatisch zu korrigieren.
-- Verhindert ArgumentOutOfRangeException in der E-Mail-Teilzeichenfolge des Teilnehmers
+- Unterstützung für Outlook 2007 hinzugefügt. Danke an PierreMarieBaty (Pull-Request #67).
+- Automatische Erkennung überarbeitet.
+- URL-Validierung und Einstellungstest überarbeitet.
+- Option hinzugefügt, um Synchronisationseinstellungen automatisch zu korrigieren.
+- ArgumentOutOfRangeException beim Auslesen der E-Mail-Adresse von Teilnehmern vermieden.
 
 #### 1.3.3 ####
-- Behebt den Erinnerungszeitwert.
+- Zeitspanne der Erinnerung korrigiert.
 
 #### 1.3.2 ####
-- Behebt Erinnerungen für Google
-- Klärt die Testeinstellungen für schreibgeschützte Ressourcen und legt den Synchronisationsmodus fest
+- Erinnerungen für Google korrigiert.
+- Hinweise beim Einstellungstest für schreibgeschützte Ressourcen verständlicher formuliert. Der Synchronisationsmodus wird entsprechend gesetzt.
 
 #### 1.3.1 ####
-- Fügt einen Guard hinzu, um zu verhindern, dass ein SynchronizationWorker mehrmals ausgeführt wird.
-- Korrigiert die Prioritätszuordnung für Aufgaben.
+- Es wird verhindert, dass ein SynchronizationWorker mehrfach gleichzeitig läuft.
+- Zuordnung der Priorität für Aufgaben korrigiert.
 - Erste Implementierung wiederkehrender Aufgaben.
 
 #### 1.3.0 ####
-- Fügt Unterstützung für die automatische Erkennung von CalDAV-URLs hinzu.
-- Problemumgehung: Da DDay.iCal keine Ereignisse analysieren kann, die unsortierte TimeZoneComponents enthalten, müssen diese vor der Analyse sortiert werden.
+- Unterstützung für die automatische Erkennung von CalDAV-URLs hinzugefügt.
+- Workaround: Da DDay.iCal Ereignisse mit unsortierten TimeZoneComponents nicht parsen kann, werden diese vorher sortiert.
 
 #### 1.2.2 ####
-- Fehler in InitialEventEntityMatcher behoben, der zu einer Duplizierung von Ereignissen führte, wenn ein Profil gelöscht und neu erstellt wurde.
-- Fängt UriFormatExceptions in Teilnehmer- und Organisatorwerten aus CalDav ab.
-- Enthält eine Antwortnachricht in Ausnahmefällen, wenn ein Protokollfehler auftritt.
+- Fehler in InitialEventEntityMatcher behoben, durch den Ereignisse dupliziert wurden, wenn ein Profil gelöscht und neu angelegt wurde.
+- UriFormatExceptions bei Teilnehmer- und Organisatorwerten aus CalDAV werden abgefangen.
+- Bei Protokollfehlern enthält die Ausnahme nun die Antwort des Servers.
 
 #### 1.2.1 ####
-- HttpClient-Umleitungsproblem behoben, das Auswirkungen auf die Zimbra-Integration hatte.
+- Problem mit Weiterleitungen im HttpClient behoben, das die Zimbra-Integration betraf.
 
 #### 1.2.0 ####
-- Option hinzugefügt, um die neue Version zu ignorieren und auf das nächste Update zu warten.
-- Problemumgehung für Group Office hinzugefügt, die leere VALARMs toleriert.
-- SynchronizeNowButton während der Synchronisierung deaktiviert.
-- Deaktiviert TestConnectionButton, während der Test ausgeführt wird.
-- Richtige Entsorgung von Webnachrichten hinzugefügt.
+- Option hinzugefügt, um eine neue Version zu ignorieren und auf das nächste Update zu warten.
+- Workaround für Group-Office hinzugefügt, der leere VALARMs toleriert.
+- SynchronizeNowButton wird während der Synchronisation deaktiviert.
+- TestConnectionButton wird während eines laufenden Tests deaktiviert.
+- Ressourcen von Webnachrichten werden richtig freigegeben.
 
 #### 1.1.0 ####
 - Unterstützung für Google OAuth.
-- Führt alle Weboperationen im Hintergrund aus.
+- Alle Webzugriffe laufen im Hintergrund.
 
 #### 1.0.4 ####
-- Korrigiert den TimeRange-Filter für Ereignisse.
+- TimeRange-Filter für Ereignisse korrigiert.
 
 #### 1.0.3 ####
-- Fügt eine Funktion hinzu, die prüft, ob eine neuere Version verfügbar ist (Ticket 61).
+- Prüfung auf neuere Versionen hinzugefügt (Ticket #61).
 
 #### 1.0.2 ####
-- Bugfix: UID beim Aktualisieren eines Events beibehalten.
+- Fehlerbehebung: Die UID bleibt beim Aktualisieren eines Ereignisses erhalten.
 
 #### 0.99.16 ####
-- Filterung für Zeitbereich optional.
+- Der Zeitfilter ist nun optional.
 
 #### 0.99.15 ####
-- Implementiert app.config-Optionen zum Deaktivieren der SSL/TLS-Zertifikatüberprüfung und zum Aktivieren/Deaktivieren von SSL3/TLS12.
+- Optionen in der app.config implementiert, um die Prüfung von SSL/TLS-Zertifikaten zu deaktivieren und SSL3/TLS12 ein- oder auszuschalten.
 
 #### 0.99.14 ####
-- Verwendet BYSETPOS auch für andere Instanzen aus Outlook-Korrekturen erster/zweiter/... Wochentag/Wochenende-Tag im Monat.
+- BYSETPOS wird auch für andere Fälle aus Outlook verwendet. Das korrigiert den ersten/zweiten/... Wochentag oder Wochenendtag im Monat.
 
 #### 0.99.13 ####
-- Verwendet BYSETPOS -1, um die monatlichen/jährlichen Wiederholungen des letzten Arbeitstages in Outlook zu beheben.
-- Fügt einen UserAgent-Header zur Anforderung hinzu. (z.B. von BAIKAL benötigt).
+- BYSETPOS -1 wird verwendet, um monatliche/jährliche Wiederholungen am letzten (Arbeits-)Tag aus Outlook zu korrigieren.
+- UserAgent-Header zu Anfragen hinzugefügt (z. B. für Baïkal erforderlich).
 
 #### 0.99.12 ####
-- Behebt Fehler: Die Zuordnung ist falsch, wenn das Master-Ereignis nicht das erste Ereignis in der CalDAV-Ressource ist.
-- Behebt das Protokollierungsproblem
-- Behebt die Wiederholung von Outlook für den letzten Wochentag im Monat
+- Falsche Zuordnung behoben, wenn das Hauptereignis nicht das erste Ereignis in der CalDAV-Ressource ist.
+- Problem mit der Protokollierung behoben.
+- Wiederholung am letzten Wochentag im Monat aus Outlook korrigiert.
 
 #### 0.99.10 ####
-- Holt Etag vom Server, wenn es nicht in einer Update-Antwort enthalten ist.
-- CalDavWebClient wird aus CalDavDataAccess herausgerechnet.
+- Das ETag wird vom Server abgerufen, wenn es in der Antwort auf eine Aktualisierung fehlt.
+- CalDavWebClient aus CalDavDataAccess ausgelagert.
 
 #### 0.99.9 ####
-- Löscht den Ordner in OptionDialog.
-- Ruft GarbageCollector nach jedem Synchronizer-Lauf auf, um Probleme mit Wiederholungsausnahmen zu vermeiden.
+- Ordner werden in OptionDialog wieder freigegeben.
+- Nach jedem Synchronisationslauf wird der GarbageCollector aufgerufen, um Probleme mit Wiederholungsausnahmen zu vermeiden.
 
 #### 0.99.8 ####
-- Behebt einige Probleme mit dem Zeitlimit von Caldav, um WebRequests ordnungsgemäß zu beseitigen.
+- Einige Timeout-Probleme mit CalDAV behoben. WebRequests werden richtig freigegeben.
 
 #### 0.99.7 ####
-- Überprüft, ob die Organiseradresse leer ist, um eine COM-Ausnahme in GetMailUrl zu vermeiden.
-- Behebt die Exdate-Berechnung für verschobene Wiederholungsausnahmen.
+- Es wird geprüft, ob die Adresse des Organisators leer ist, um eine COM-Ausnahme in GetMailUrl zu vermeiden.
+- Berechnung der EXDATEs für verschobene Wiederholungsausnahmen korrigiert.
 
 #### 0.99.6 ####
-- Fängt 404-Antwort für leere Caldav-Repositorys von Synology ab.
-- Etwas generisches Refactoring.
+- 404-Antworten für leere CalDAV-Repositories von Synology werden abgefangen.
+- Allgemeine Überarbeitung des Codes.
 
 #### 0.99.4 ####
-- Entsorgt Outlook-Ordner nach dem Gebrauch.
-- Weitere Fehlerbehebungen für Wiederholungsausnahmen:
-- Wenn Outlook eine geänderte Ausnahme und eine gelöschte Ausnahme mit demselben Originaldatum bereitstellt, wird die gelöschte Ausnahme verworfen.
-- Verhindert das Überspringen von Terminausnahmen während des Verschiebens.
-- Vertauscht die Handhabung von ExeptionDates und RecurrenceIDs.
-- Klärt den Protokollierungsfehler.
-- Überprüft, ob im Ziel bereits eine neue Ausnahme vorhanden ist.
+- Outlook-Ordner werden nach der Verwendung freigegeben.
+- Weitere Korrekturen für Wiederholungsausnahmen:
+- Liefert Outlook eine geänderte und eine gelöschte Ausnahme mit demselben Originaldatum, wird die gelöschte Ausnahme verworfen.
+- Terminausnahmen werden beim Verschieben nicht mehr übersprungen.
+- Reihenfolge bei der Verarbeitung von ExceptionDates und RecurrenceIDs getauscht.
+- Protokollierte Fehlermeldung verständlicher formuliert.
+- Es wird geprüft, ob eine neue Ausnahme im Ziel bereits vorhanden ist.
 
 #### 0.99.3 ####
-- Behebt die Definition der Zeitzone.
+- Zeitzonendefinition korrigiert.
 
 #### 0.99.2 ####
-- Behebt Zeitzonenprobleme bei der Synchronisierung von Outlook mit CalDav für wiederkehrende Ereignisse.
-- Fügt den neuen CalDav-Ereignissen lokale Zeitzoneninformationen hinzu.
-- Legt das Start- und Enddatum in der lokalen Zeitzone anstelle von utc für CalDav-Ereignisse fest.
-- Behebt wiederkehrende Ereignisse, die sich über die Sommerzeit hinweg erstrecken.
-- Berechnet Exception-Daten für Wiederholungsausnahmen.
-- Behebt die Datumsberechnung für GetOccurence.
-- Beachtet BYSETPOS für monatliche und jährliche Wiederholungsregeln.
+- Zeitzonenprobleme bei der Synchronisation wiederkehrender Ereignisse von Outlook nach CalDAV behoben.
+- Neue CalDAV-Ereignisse enthalten nun Informationen zur lokalen Zeitzone.
+- Beginn und Ende von CalDAV-Ereignissen werden in lokaler Zeitzone statt in UTC gesetzt.
+- Wiederkehrende Ereignisse korrigiert, die über eine Zeitumstellung hinweggehen.
+- Berechnung der EXDATEs für Wiederholungsausnahmen korrigiert.
+- Datumsberechnung für GetOccurrence korrigiert.
+- BYSETPOS wird bei monatlichen und jährlichen Wiederholungsregeln beachtet.
 
 #### 0.99.1 ####
-- Verbesserte Überprüfung der Kalender-URL im Dialogfeld "Optionen".
+- Validierung der Kalender-URL im Optionsdialog verbessert.
 
 #### 0.99 ####
 - Korrekturen für Google.
 
 #### 0.98 ####
-- Fügt SCHEDULE-AGENT = CLIENT für den Organisator hinzu, um zu vermeiden, dass Einladungen in SOGo zweimal gesendet werden, siehe Ticket 45.
+- SCHEDULE-AGENT=CLIENT für den Organisator hinzugefügt, damit Einladungen in SOGo nicht doppelt gesendet werden, siehe Ticket #45.
 
 #### 0.97.8 ####
-- Fügt die Debug-Protokollierung für Caldav-Anforderungen hinzu.
+- Debug-Protokollierung für CalDAV-Anfragen hinzugefügt.
 
 #### 0.97.7 ####
-- Weitere Korrekturen für den Austausch von E-Mail-Adressen für Teilnehmer und eine bessere Protokollierung.
-- Fängt eine COM-Ausnahme für nicht gefundene Wiederholungsausnahmen ab.
+- Weitere Korrekturen für Exchange-E-Mail-Adressen von Teilnehmern und bessere Protokollierung.
+- COM-Ausnahme bei nicht gefundenen Wiederholungsausnahmen wird abgefangen.
 
 #### 0.97.6 ####
 - Weitere Korrekturen für GetMailUrl.
-- Verbesserte Handhabung von WebExceptions.
+- Behandlung von WebExceptions verbessert.
 
 #### 0.97.5 ####
 - Korrekturen für GetMailUrl für Exchange und GAL.
-- Behebt WebException-Ausnahmen.
-- Der Antwortheader "location" darf eine relative Uri enthalten.
+- WebException-Ausnahmen behoben.
+- Der Antwort-Header "location" darf einen relativen URI enthalten.
 
 #### 0.97.3 ####
-- Legt das Intervall für jährliche Wiederholungsregeln fest.
+- Intervall für jährliche Wiederholungsregeln korrigiert.
 
 #### 0.97.2 ####
-- Fügt einen Synchronisationskontext hinzu, falls er fehlt.
-- Korrekturen für die Task-Synchronisierung, wenn Start- und Fälligkeitsdatum gleich sind.
+- Synchronisationskontext wird hinzugefügt, falls er fehlt.
+- Aufgabensynchronisation korrigiert, wenn Beginn und Fälligkeit gleich sind.
 
 #### 0.97.1 ####
-- Vertauscht die Standardwerte für die Synchronisierungszeiträume im Dialogfeld "Optionen".
-- Fängt Ausnahmen ab, wenn die PR_SMTP_ADDRESS-Eigenschaft nicht verfügbar ist.
-- Stellt den Besprechungsstatus auf Nicht-Treffen ein, wenn nur der eigene Organisator und keine Teilnehmer anwesend sind.
+- Standardwerte der Synchronisationszeiträume im Optionsdialog getauscht.
+- Ausnahmen werden abgefangen, wenn die Eigenschaft PR_SMTP_ADDRESS nicht verfügbar ist.
+- MeetingStatus wird auf NonMeeting gesetzt, wenn es nur den eigenen Organisator und keine Teilnehmer gibt.
 
 #### 0.97 ####
-- Erste Task-Synchronisierungsunterstützung (Alpha)
-- Caldav-Anforderungen asynchron machen, Outlook-Benutzeroberfläche reagiert während Caldav-Abrufanforderungen
-- Einige Wiederholungskorrekturen
-- Verbessert die Handhabung des gesamten Fortschritts
+- Erste Unterstützung für das Synchronisieren von Aufgaben (Alpha).
+- CalDAV-Anfragen laufen asynchron, sodass Outlook während des Abrufs bedienbar bleibt.
+- Einige Korrekturen bei Wiederholungen.
+- Anzeige des Gesamtfortschritts verbessert.
 
 #### 0.96 ####
 - Korrekturen für Google.
 
 #### 0.95.1 ####
-- Behebt die Einstellung der SMTP-Adresse für Exchange-Benutzer.
+- Ermittlung der SMTP-Adresse für Exchange-Benutzer korrigiert.
 
 #### 0.95 ####
-- Implementiert 301.302 Weiterleitungen zur Unterstützung von Zimbra.
-- Fügt Validierung für Optionen hinzu.
+- Weiterleitungen mit Statuscode 301 und 302 implementiert, um Zimbra zu unterstützen.
+- Validierung der Optionen hinzugefügt.
 
 #### 0.94 ####
-- Behebt eine Ausnahme in der anfänglichen Zuordnung, wenn der Betreff oder die Zusammenfassung des Ereignisses null ist
+- Ausnahme bei der ersten Zuordnung behoben, wenn Betreff oder Zusammenfassung des Ereignisses null ist.
 
 ## Benutzerdokumentation ##
 
